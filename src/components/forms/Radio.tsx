@@ -33,5 +33,6 @@ function Radio(props: RadioProps & React.RefAttributes<PressableRef>) {
 }
 
 export default Object.assign(Radio, {
+  Context: RadioContext,
   Group: RadioGroup,
 });

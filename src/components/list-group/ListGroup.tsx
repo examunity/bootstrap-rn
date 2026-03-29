@@ -70,6 +70,7 @@ function ListGroup(props: ListGroupProps & React.RefAttributes<ViewRef>) {
 }
 
 export default Object.assign(ListGroup, {
+  Context: ListGroupContext,
   Item: ListGroupItem,
   ItemAction: ListGroupItemAction,
 });

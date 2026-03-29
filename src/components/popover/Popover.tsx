@@ -80,6 +80,7 @@ function Popover(props: PopoverProps & React.RefAttributes<ViewRef>) {
 }
 
 export default Object.assign(Popover, {
+  Context: PopoverContext,
   Arrow: PopoverArrow,
   Header: PopoverHeader,
   Body: PopoverBody,

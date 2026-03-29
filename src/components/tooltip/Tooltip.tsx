@@ -73,6 +73,7 @@ function Tooltip(props: TooltipProps & React.RefAttributes<ViewRef>) {
 }
 
 export default Object.assign(Tooltip, {
+  Context: TooltipContext,
   Arrow: TooltipArrow,
   Inner: TooltipInner,
 });

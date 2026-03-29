@@ -60,5 +60,6 @@ function Progress(props: ProgressProps & React.RefAttributes<ViewRef>) {
 }
 
 export default Object.assign(Progress, {
+  Context: ProgressContext,
   Bar: ProgressBar,
 });
