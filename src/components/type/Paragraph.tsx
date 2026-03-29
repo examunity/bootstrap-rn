@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
   `,
 });
 
-function Heading(props: ParagraphProps & React.RefAttributes<TextRef>) {
+function Paragraph(props: ParagraphProps & React.RefAttributes<TextRef>) {
   const { ref, children, lead, style, ...elementProps } = props;
 
   const classes = getStyles(styles, ['paragraph', lead && '.lead']);
@@ -37,4 +37,4 @@ function Heading(props: ParagraphProps & React.RefAttributes<TextRef>) {
   );
 }
 
-export default Heading;
+export default Paragraph;
