@@ -24,6 +24,7 @@ function Collapse(props: CollapseProps & React.RefAttributes<ViewRef>) {
 }
 
 export default Object.assign(Collapse, {
+  Context: CollapseContext,
   Provider: CollapseProvider,
   useToggle: useToggleCollapse,
 });
