@@ -8,5 +8,8 @@ export default function useScrollbarOffset() {
   return useSyncExternalStore(
     context.scrollbar.subscribe,
     context.scrollbar.getOffset,
+    // There is no scrollbar on the server. Required for server rendering, which would otherwise
+    // fail and fall back to client rendering.
+    () => 0,
   );
 }

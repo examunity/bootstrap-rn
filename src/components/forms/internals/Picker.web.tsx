@@ -2,10 +2,10 @@ import React, { useMemo } from 'react';
 import {
   // @ts-expect-error web only import
   Picker as BasePicker,
-  StyleSheet as StyleUtils,
   TextStyle,
 } from 'react-native';
 import useBackground from '../../../hooks/useBackground';
+import getColorStyle from '../../../style/getColorStyle';
 import PickerWebContext from './PickerWebContext';
 import type { PickerProps } from '../Picker';
 import type { PressableRef } from '../../Pressable';
@@ -24,13 +24,15 @@ const getOptionStyle = (
     return null;
   }
 
-  const flattenedStyle = StyleUtils.flatten(style);
+  // Options use the text color of the picker and not the placeholder color.
+  // The color might be a css class, so we return a style.
+  const result = getColorStyle(style);
 
-  if ('color' in flattenedStyle && flattenedStyle.color !== undefined) {
-    return flattenedStyle.color;
+  if (result.style) {
+    return result.style;
   }
 
-  return null;
+  return result.color ? { color: result.color } : null;
 };
 
 function Picker(props: BasePickerProps & React.RefAttributes<PressableRef>) {
@@ -54,7 +56,7 @@ function Picker(props: BasePickerProps & React.RefAttributes<PressableRef>) {
 
   const contextValue = useMemo(
     () => ({
-      optionColor: getOptionStyle(background.style, showPlaceholder),
+      optionStyle: getOptionStyle(background.style, showPlaceholder),
     }),
     [background, showPlaceholder],
   );

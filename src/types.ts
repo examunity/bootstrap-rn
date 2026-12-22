@@ -6,7 +6,7 @@ import {
   Role,
   TextInputKeyPressEvent,
 } from 'react-native';
-import { BOOTSTRAP_RN_STYLE } from './style/createStyle';
+import { BOOTSTRAP_RN_STYLE } from './style/constants';
 
 // Media
 
@@ -52,9 +52,7 @@ export type SpecialInteractionStyle<T> = {
 };
 
 export type ExtendedStyleType<T> =
-  | T
-  | SpecialInteractionStyle<T>
-  | ((state: InteractionState) => T);
+  T | SpecialInteractionStyle<T> | ((state: InteractionState) => T);
 
 export type StyleProp<T> =
   | ExtendedStyleType<T>
@@ -69,9 +67,7 @@ export type ExtendedImageStyle = ExtendedStyleType<BaseImageStyle>;
 export type ExtendedTextStyle = ExtendedStyleType<BaseTextStyle>;
 
 export type ExtendedStyle =
-  | ExtendedViewStyle
-  | ExtendedImageStyle
-  | ExtendedTextStyle;
+  ExtendedViewStyle | ExtendedImageStyle | ExtendedTextStyle;
 
 export type StyleName = string;
 

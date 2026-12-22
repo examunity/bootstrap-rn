@@ -7,6 +7,7 @@ import {
   View as BaseView,
 } from 'react-native';
 import TextStyleContext from '../style/TextStyleContext';
+import cascadeStyle from '../style/cascadeStyle';
 import useModifier from '../hooks/useModifier';
 import useAction, { UseActionProps } from '../hooks/useAction';
 import useMedia from '../hooks/useMedia';
@@ -127,10 +128,12 @@ function Pressable(props: PressableProps & React.RefAttributes<PressableRef>) {
 
   const contextValue = useMemo(
     () => ({
-      style: [
+      // Active styles override the styles incl. their interaction states, so
+      // they are resolved separately and merged afterwards.
+      style: cascadeStyle([
         resolveTextStyle({ media, interaction }),
         resolveActiveTextStyle({ media, interaction }),
-      ],
+      ]),
       hasAncestor: context && context.hasTextAncestor,
     }),
     [resolveTextStyle, resolveActiveTextStyle, media, interaction],
@@ -142,10 +145,10 @@ function Pressable(props: PressableProps & React.RefAttributes<PressableRef>) {
       {...interactionProps}
       ref={ref}
       role={getRole(actionProps)}
-      style={[
+      style={cascadeStyle([
         resolveStyle({ media, interaction }),
         resolveActiveStyle({ media, interaction }),
-      ]}
+      ])}
     >
       {hasTextStyle ? (
         <TextStyleContext.Provider value={contextValue}>

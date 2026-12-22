@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { BOOTSTRAP_RN_STYLE } from '../style/createStyle';
+import { BOOTSTRAP_RN_STYLE } from '../style/constants';
+import cascadeStyle from '../style/cascadeStyle';
 import Context from '../Context';
 import type {
   StyleProp,
@@ -72,6 +73,7 @@ export default function useStyle<T extends BaseStyle>(
     });
 
     // Put basic styles first, then interaction styles for hover, focus, pressed.
-    return [...basicStyles, ...interactionStyles];
+    // On web, the array order is applied to css classes of media queries.
+    return cascadeStyle([...basicStyles, ...interactionStyles]);
   };
 }

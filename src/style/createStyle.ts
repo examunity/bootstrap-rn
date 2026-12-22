@@ -1,26 +1,19 @@
 import { StyleSheet } from 'react-native';
-import mediaBreakpointBetween from './mixins/mediaBreakpointBetween';
-import mediaBreakpointDown from './mixins/mediaBreakpointDown';
-import mediaBreakpointOnly from './mixins/mediaBreakpointOnly';
-import mediaBreakpointUp from './mixins/mediaBreakpointUp';
-import platform from './mixins/platform';
+import mixins from './mixins';
 import type { StyleDefinition } from './transform';
+import { BOOTSTRAP_RN_STYLE } from './constants';
 import type { SpecialInteractionStyle, BaseStyle } from '../types';
-
-export const BOOTSTRAP_RN_STYLE = Symbol.for('bootstrap-rn.style');
-
-const mixins = {
-  'media-breakpoint-between': mediaBreakpointBetween,
-  'media-breakpoint-down': mediaBreakpointDown,
-  'media-breakpoint-only': mediaBreakpointOnly,
-  'media-breakpoint-up': mediaBreakpointUp,
-  platform,
-};
 
 const hasInteraction = ({ scopes }: StyleDefinition) =>
   scopes.some((scope) => scope.type === 'selector');
 
-function createStyle(definitions: StyleDefinition[]) {
+// Native: Styles are resolved at runtime based on interaction state and media.
+// On web styles are compiled to css classes instead (see createStyle.web.ts).
+function createStyle(
+  definitions: StyleDefinition[],
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  _theme?: object,
+) {
   // If there is only one definition without conditions, return.
   if (definitions.length === 1 && definitions[0].scopes.length === 0) {
     return definitions[0].declarations;

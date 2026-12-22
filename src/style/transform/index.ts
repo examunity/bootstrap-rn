@@ -3,10 +3,7 @@ import { getPropertyName, getStylesForProperty } from 'css-to-react-native';
 import rem from './rem';
 import formula from './formula';
 import rgba from './rgba';
-import backgroundSize from './properties/backgroundSize';
-import backgroundPosition from './properties/backgroundPosition';
-import backgroundPositionX from './properties/backgroundPositionX';
-import backgroundPositionY from './properties/backgroundPositionY';
+import properties from './properties';
 import type { BaseStyle } from '../../types';
 
 type Value = string | ((v: object, k: string | undefined) => string);
@@ -106,6 +103,31 @@ const resolveValue = (
   return applyTransforms(stringifiedResult as string);
 };
 
+const borderRadii = [
+  'borderTopLeftRadius',
+  'borderTopRightRadius',
+  'borderBottomRightRadius',
+  'borderBottomLeftRadius',
+];
+
+// Workaround for react-native issue #47235
+// https://github.com/facebook/react-native/issues/47235
+const roundBorderRadii = (style: object | null) => {
+  if (!style) {
+    return style;
+  }
+
+  const result: Record<string, unknown> = { ...style };
+
+  borderRadii.forEach((key) => {
+    if (typeof result[key] === 'number') {
+      result[key] = Math.round(result[key]);
+    }
+  });
+
+  return result;
+};
+
 export default function transform(
   children: Node[],
   theme: object,
@@ -132,92 +154,18 @@ export default function transform(
 
       // Only add value if value is not null.
       if (child.type === 'declaration' && value !== 'null') {
-        if (child.name === 'box-shadow') {
-          if (Platform.OS === 'web') {
-            Object.assign(definitions[0].declarations, {
-              boxShadow: value,
-            });
-          }
-        } else if (child.name === 'margin-vertical') {
-          Object.assign(definitions[0].declarations, {
-            ...getStylesForProperty('marginTop', value),
-            ...getStylesForProperty('marginBottom', value),
-          });
-        } else if (child.name === 'margin-horizontal') {
-          // Among other things workaround for react-native issue #350
-          // https://github.com/facebook/react-native/issues/350#issuecomment-375238958
-          Object.assign(definitions[0].declarations, {
-            ...getStylesForProperty('marginLeft', value),
-            ...getStylesForProperty('marginRight', value),
-          });
-        } else if (child.name === 'padding-vertical') {
-          Object.assign(definitions[0].declarations, {
-            ...getStylesForProperty('paddingTop', value),
-            ...getStylesForProperty('paddingBottom', value),
-          });
-        } else if (child.name === 'padding-horizontal') {
-          Object.assign(definitions[0].declarations, {
-            ...getStylesForProperty('paddingLeft', value),
-            ...getStylesForProperty('paddingRight', value),
-          });
-        } else if (child.name === 'background-size') {
-          Object.assign(definitions[0].declarations, backgroundSize(value));
-        } else if (child.name === 'background-position') {
-          Object.assign(definitions[0].declarations, backgroundPosition(value));
-        } else if (child.name === 'background-position-x') {
-          Object.assign(
-            definitions[0].declarations,
-            backgroundPositionX(value),
-          );
-        } else if (child.name === 'background-position-y') {
-          Object.assign(
-            definitions[0].declarations,
-            backgroundPositionY(value),
-          );
-        } else if (
-          child.name === 'border-color' &&
-          value.split(' ').length === 1
-        ) {
-          // Workaround for react-native issue #19981
-          // https://github.com/facebook/react-native/issues/19981
-          Object.assign(definitions[0].declarations, {
-            borderColor: value,
-          });
-        } else {
-          const style = getStylesForProperty(
-            getPropertyName(child.name),
-            value,
-          );
+        const transformProperty = properties[child.name];
 
-          // Workaround for react-native issue #47235
-          // https://github.com/facebook/react-native/issues/47235
-          if (Platform.OS === 'ios') {
-            if (style.borderTopLeftRadius) {
-              style.borderTopLeftRadius = Math.round(
-                style.borderTopLeftRadius as number,
-              );
-            }
-            if (style.borderTopRightRadius) {
-              style.borderTopRightRadius = Math.round(
-                style.borderTopRightRadius as number,
-              );
-            }
-            if (style.borderBottomRightRadius) {
-              style.borderBottomRightRadius = Math.round(
-                style.borderBottomRightRadius as number,
-              );
-            }
-            if (style.borderBottomLeftRadius) {
-              style.borderBottomLeftRadius = Math.round(
-                style.borderBottomLeftRadius as number,
-              );
-            }
-          }
+        // TODO: Pre-process css-to-react-native transformation, so that we only
+        // need to insert theme variables here.
+        const style = transformProperty
+          ? transformProperty(value)
+          : getStylesForProperty(getPropertyName(child.name), value);
 
-          // TODO: Pre-process css-to-react-native transformation, so that we only
-          // need to insert theme variables here.
-          Object.assign(definitions[0].declarations, style);
-        }
+        Object.assign(
+          definitions[0].declarations,
+          Platform.OS === 'ios' ? roundBorderRadii(style) : style,
+        );
       }
     }
 

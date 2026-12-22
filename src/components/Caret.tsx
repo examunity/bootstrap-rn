@@ -1,9 +1,10 @@
 import React, { useContext } from 'react';
-import { I18nManager, StyleSheet as StyleUtils } from 'react-native';
+import { I18nManager } from 'react-native';
 import View, { ViewProps, ViewRef } from './View';
 import StyleSheet from '../style/StyleSheet';
 import { getStyles } from '../utils';
 import css from '../style/css';
+import getColorStyle from '../style/getColorStyle';
 import TextStyleContext, {
   TextStyleContextType,
 } from '../style/TextStyleContext';
@@ -15,16 +16,18 @@ export interface CaretProps extends ViewProps {
   direction?: CaretDirectionTypes;
 }
 
+// On web the text color might be a css class. In that case the class is
+// applied to the caret and its border uses currentcolor.
 const getColor = (context: TextStyleContextType | null) => {
   if (context && context.style) {
-    const flattenedStyle = StyleUtils.flatten(context.style);
+    const result = getColorStyle(context.style);
 
-    if (flattenedStyle.color) {
-      return flattenedStyle.color;
+    if (result.color) {
+      return result as { color: string; style?: object };
     }
   }
 
-  return StyleSheet.value('body-color');
+  return { color: StyleSheet.value('body-color') as string };
 };
 
 const getBorderColorStyle = (color: string, direction: CaretDirectionTypes) => {
@@ -92,6 +95,7 @@ function Caret(props: CaretProps & React.RefAttributes<ViewRef>) {
   const context = useContext(TextStyleContext);
 
   const classes = getStyles(styles, ['caret', `caret-${direction}`]);
+  const contextColor = getColor(context);
 
   return (
     <View
@@ -99,7 +103,8 @@ function Caret(props: CaretProps & React.RefAttributes<ViewRef>) {
       ref={ref}
       style={[
         classes,
-        getBorderColorStyle(color || getColor(context), direction),
+        !color && contextColor.style,
+        getBorderColorStyle(color || contextColor.color, direction),
         style,
       ]}
     />

@@ -1,8 +1,7 @@
 import React from 'react';
-import type { ColorValue } from 'react-native';
 
 type PickerWebContextType = {
-  optionColor: ColorValue | null;
+  optionStyle: object | null;
 };
 
 const PickerWebContext = React.createContext<PickerWebContextType | null>(null);

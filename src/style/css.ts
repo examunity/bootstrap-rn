@@ -12,7 +12,7 @@ export default function css(
   const result = (theme: object, key: string) => {
     const transformed = transform(ast.children, theme, { key });
 
-    return createStyle(transformed);
+    return createStyle(transformed, theme);
   };
 
   result.ast = ast;

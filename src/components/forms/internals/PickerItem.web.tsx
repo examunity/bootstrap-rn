@@ -1,7 +1,7 @@
 import React from 'react';
 import {
-  // @ts-expect-error web only import
-  Picker as WebPicker,
+  // @ts-expect-error import is available
+  unstable_createElement as createElement,
 } from 'react-native';
 import useForcedContext from '../../../hooks/useForcedContext';
 import PickerWebContext from './PickerWebContext';
@@ -16,17 +16,17 @@ export interface PickerItemProps extends ViewProps {
 function PickerItem(props: PickerItemProps & React.RefAttributes<ViewRef>) {
   const { ref, label, value, disabled = false } = props;
 
-  const { optionColor } = useForcedContext(PickerWebContext);
+  const { optionStyle } = useForcedContext(PickerWebContext);
 
-  return (
-    <WebPicker.Item
-      ref={ref}
-      label={label}
-      value={value}
-      disabled={disabled}
-      color={optionColor}
-    />
-  );
+  // Render option directly instead of using Picker.Item, which only supports
+  // a color value, but the option style might be a css class.
+  return createElement('option', {
+    ref,
+    children: label,
+    value,
+    disabled,
+    style: optionStyle,
+  });
 }
 
 export default PickerItem;
