@@ -23,8 +23,8 @@
   "scripts": {
     "check-types": "tsc --noEmit",
     "build": "bob build",
-    "prepare": "packsy validate && yarn build",
-    "lint": "packsy pre-commit && yarn check-types"
+    "prepare": "packsy validate && npm run build",
+    "lint": "packsy pre-commit && npm run check-types"
   },
   "files": [
     "src",
