@@ -58,9 +58,11 @@ import useActive from './hooks/useActive';
 
 StyleSheet.build(
   // Test custom theme variables.
-  makeTheme(/* css`
+  makeTheme(
+    /* css`
     $primary: blue;
-  ` */),
+  ` */
+  ),
 );
 
 const utilities = StyleSheet.create(
@@ -179,7 +181,7 @@ function App() {
   return (
     <Router>
       <BackHandlerSetup />
-      <Provider utilities={utilities} modifiers={modifiers} ssrViewport="lg">
+      <Provider utilities={utilities} modifiers={modifiers}>
         <View style={{ backgroundColor: 'black', flex: 1 }}>
           <Body>
             <StatusBar barStyle="light-content" />

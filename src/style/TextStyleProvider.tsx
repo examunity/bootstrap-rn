@@ -16,6 +16,7 @@ function TextStyleProvider(props: TextStyleProviderProps) {
     () => ({
       style: parentContext ? [parentContext.style, style] : style,
       hasTextAncestor: !!(parentContext && parentContext.hasTextAncestor),
+      ancestorStyle: parentContext?.ancestorStyle,
     }),
     [parentContext, style],
   );

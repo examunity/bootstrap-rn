@@ -1,4 +1,5 @@
 import React, { useContext, useRef } from 'react';
+import { Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import StyleSheet from '../../style/StyleSheet';
 import css from '../../style/css';
@@ -8,6 +9,10 @@ import { GRID_BREAKPOINTS } from '../../theme/proxies';
 import { infix, next } from '../../theme/breakpoints';
 import { getStyles, each, concatRefs } from '../../utils';
 import useMedia from '../../hooks/useMedia';
+import useForcedContext from '../../hooks/useForcedContext';
+import Context from '../../Context';
+import { getUncheckedMedia } from '../../style/media';
+import Breakpoint from '../Breakpoint';
 import NavbarContext from '../navbar/NavbarContext';
 import BackdropHandler from '../helpers/BackdropHandler';
 import useOffcanvas from './useOffcanvas';
@@ -147,7 +152,8 @@ function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
     ...elementProps
   } = props;
 
-  const media = useMedia();
+  const media = getUncheckedMedia(useMedia());
+  const { getViewport } = useForcedContext(Context);
   const navbar = useContext(NavbarContext);
 
   const offcanvasRef = useRef<ViewRef>(null);
@@ -173,22 +179,38 @@ function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
   ]); */
   const textClasses = getStyles(styles, ['.offcanvas-content --text']);
 
-  // Render children without modal for navbar.
-  if (
-    navbar &&
-    navbar.expand &&
-    (navbar.expand === true || media.up(navbar.expand))
-  ) {
-    return (
-      <View
-        {...elementProps}
-        ref={ref}
-        style={[classes, style]}
-        textStyle={[textClasses, textStyle]}
-      >
-        {children}
-      </View>
-    );
+  const navbarElement = navbar?.expand && (
+    <View
+      {...elementProps}
+      ref={ref}
+      style={[classes, style]}
+      textStyle={[textClasses, textStyle]}
+    >
+      {children}
+    </View>
+  );
+
+  // Render children without modal for expanded navbar.
+  if (navbar?.expand === true) {
+    return navbarElement;
+  }
+
+  if (navbar?.expand) {
+    if (Platform.OS !== 'web') {
+      if (media.up(navbar.expand)) {
+        return navbarElement;
+      }
+    } else if (
+      // On web css media queries decide whether the navbar is expanded,
+      // because the viewport is unknown before mounting (server-side
+      // rendering). This also keeps the element tree the same after mounting.
+      // Only a visible offcanvas of a collapsed navbar is rendered as dialog.
+      getViewport() === null ||
+      !visible ||
+      media.up(navbar.expand)
+    ) {
+      return <Breakpoint up={navbar.expand}>{navbarElement}</Breakpoint>;
+    }
   }
 
   if (!visible) {

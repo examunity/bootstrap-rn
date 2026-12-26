@@ -1,6 +1,7 @@
 import React, { useContext, useMemo } from 'react';
 import { View as BaseView, ViewProps as BaseViewProps } from 'react-native';
 import TextStyleContext from '../style/TextStyleContext';
+import getViewTextContext from '../style/getViewTextContext';
 import useMedia from '../hooks/useMedia';
 import useStyle from '../hooks/useStyle';
 import type {
@@ -23,18 +24,19 @@ function View(props: ViewProps & React.RefAttributes<ViewRef>) {
 
   const media = useMedia();
   const context = useContext(TextStyleContext);
+  const inherited = getViewTextContext(context);
 
   const resolveStyle = useStyle(style, styleName);
-  const resolveTextStyle = useStyle([context?.style, textStyle]);
+  const resolveTextStyle = useStyle([inherited.style, textStyle]);
 
-  const hasTextStyle = context?.style || textStyle;
+  const hasTextStyle = inherited.required || textStyle;
 
   const contextValue = useMemo(
     () => ({
       style: resolveTextStyle({ media }),
-      hasAncestor: context?.hasTextAncestor,
+      hasTextAncestor: inherited.hasTextAncestor,
     }),
-    [resolveTextStyle, media, context],
+    [resolveTextStyle, media, inherited.hasTextAncestor],
   );
 
   return (

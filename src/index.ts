@@ -7,6 +7,7 @@ import Provider from './Provider';
 import useScrollbarOffset from './hooks/useScrollbarOffset';
 import useMedia from './hooks/useMedia';
 import useStyle from './hooks/useStyle';
+import useViewport from './hooks/useViewport';
 
 export {
   css,
@@ -18,6 +19,7 @@ export {
   useScrollbarOffset,
   useMedia,
   useStyle,
+  useViewport,
 };
 
 export * from './theme/functions';
@@ -35,6 +37,9 @@ export type { BadgeProps } from './components/badge/Badge';
 export { default as Breadcrumb } from './components/breadcrumb/Breadcrumb';
 export type { BreadcrumbProps } from './components/breadcrumb/Breadcrumb';
 export type { BreadcrumbItemProps } from './components/breadcrumb/BreadcrumbItem';
+
+export { default as Breakpoint } from './components/Breakpoint';
+export type { BreakpointProps, BreakpointRange } from './components/Breakpoint';
 
 export { default as ButtonGroup } from './components/button-group/ButtonGroup';
 export type { ButtonGroupProps } from './components/button-group/ButtonGroup';

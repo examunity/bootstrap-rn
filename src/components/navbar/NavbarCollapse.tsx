@@ -1,4 +1,5 @@
 import React from 'react';
+import { Platform } from 'react-native';
 import StyleSheet from '../../style/StyleSheet';
 import css from '../../style/css';
 import View, { ViewProps, ViewRef } from '../View';
@@ -7,6 +8,8 @@ import { GRID_BREAKPOINTS } from '../../theme/proxies';
 import { infix, next } from '../../theme/breakpoints';
 import { getStyles, each } from '../../utils';
 import useMedia from '../../hooks/useMedia';
+import { getUncheckedMedia } from '../../style/media';
+import Breakpoint from '../Breakpoint';
 import NavbarContext from './NavbarContext';
 
 export interface NavbarCollapseProps extends ViewProps {}
@@ -45,17 +48,28 @@ function NavbarCollapse(
       `.navbar-expand${expand === true ? '' : `-${expand}`} .navbar-collapse`,
   ]);
 
-  const show = expanded || (expand && (expand === true || media.up(expand)));
-
-  if (!show) {
-    return null;
-  }
-
-  return (
+  const element = (
     <View {...elementProps} ref={ref} style={[classes, style]}>
       {children}
     </View>
   );
+
+  if (expanded || expand === true) {
+    return element;
+  }
+
+  if (!expand) {
+    return null;
+  }
+
+  // On web css media queries decide whether it is expanded, because the
+  // viewport is unknown before mounting (server-side rendering). This also
+  // keeps the element tree the same after mounting.
+  if (Platform.OS === 'web') {
+    return <Breakpoint up={expand}>{element}</Breakpoint>;
+  }
+
+  return getUncheckedMedia(media).up(expand) ? element : null;
 }
 
 export default NavbarCollapse;

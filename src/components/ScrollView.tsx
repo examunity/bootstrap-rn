@@ -4,6 +4,7 @@ import {
   ScrollViewProps as BaseScrollViewProps,
 } from 'react-native';
 import TextStyleContext from '../style/TextStyleContext';
+import getViewTextContext from '../style/getViewTextContext';
 import useMedia from '../hooks/useMedia';
 import useStyle from '../hooks/useStyle';
 import type {
@@ -40,19 +41,20 @@ function ScrollView(
 
   const media = useMedia();
   const context = useContext(TextStyleContext);
+  const inherited = getViewTextContext(context);
 
   const resolveContentContainerStyle = useStyle(contentContainerStyle);
   const resolveStyle = useStyle(style, styleName);
-  const resolveTextStyle = useStyle([context && context.style, textStyle]);
+  const resolveTextStyle = useStyle([inherited.style, textStyle]);
 
-  const hasTextStyle = (context && context.style) || textStyle;
+  const hasTextStyle = inherited.required || textStyle;
 
   const contextValue = useMemo(
     () => ({
       style: resolveTextStyle({ media }),
-      hasAncestor: context && context.hasTextAncestor,
+      hasTextAncestor: inherited.hasTextAncestor,
     }),
-    [resolveTextStyle, context, media],
+    [resolveTextStyle, media, inherited.hasTextAncestor],
   );
 
   return (

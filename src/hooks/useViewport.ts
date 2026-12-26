@@ -1,71 +1,16 @@
-import { useState, useEffect } from 'react';
-import { Dimensions, Platform, ScaledSize } from 'react-native';
-import StyleSheet from '../style/StyleSheet';
+import Context from '../Context';
+import useForcedContext from './useForcedContext';
 import type { Viewport } from '../types';
 
-interface Breakpoints {
-  sm: number;
-  md: number;
-  lg: number;
-  xl: number;
-  xxl: number;
-}
+// Returns the current viewport (e.g. "md") or null before mounting (on web and
+// native, like useMedia), because the viewport is unknown during server-side
+// rendering on web. Use it to check whether the media handler (see useMedia)
+// can be used, e.g. viewport !== null && media.up('lg'), or to defer logic
+// until mounting. Use css media queries (e.g. media-breakpoint-* mixins or the
+// Breakpoint component) for content that depends on the viewport in the
+// initial render instead.
+export default function useViewport(): Viewport | null {
+  const { getViewport, isMounted } = useForcedContext(Context);
 
-type DimensionType = { window: ScaledSize };
-
-const calculateViewport = (breakpoints: Breakpoints, width: number) => {
-  if (width < breakpoints.sm) {
-    return 'xs';
-  }
-  if (width < breakpoints.md) {
-    return 'sm';
-  }
-  if (width < breakpoints.lg) {
-    return 'md';
-  }
-  if (width < breakpoints.xl) {
-    return 'lg';
-  }
-  if (width < breakpoints.xxl) {
-    return 'xl';
-  }
-  return 'xxl';
-};
-
-const getWidth = (dimensions: DimensionType) => {
-  // Use web api on web because of issue #38:
-  // https://github.com/examunity/bootstrap-rn/issues/38
-  if (Platform.OS === 'web') {
-    return Math.max(
-      document.documentElement.clientWidth || 0,
-      window.innerWidth || 0,
-    );
-  }
-
-  return dimensions.window.width;
-};
-
-export default function useViewport(initialViewport: Viewport) {
-  const [viewport, setViewport] = useState(initialViewport);
-  const breakpoints = StyleSheet.value('grid-breakpoints');
-
-  const handleChange = (dimensions: DimensionType) => {
-    const width = getWidth(dimensions);
-    const nextViewport = calculateViewport(breakpoints, width);
-
-    setViewport(nextViewport);
-  };
-
-  useEffect(() => {
-    // Initially determine viewport after mounting.
-    handleChange({ window: Dimensions.get('window') });
-
-    const subscription = Dimensions.addEventListener('change', handleChange);
-
-    return () => {
-      subscription.remove();
-    };
-  }, []);
-
-  return viewport;
+  return isMounted() ? getViewport() : null;
 }

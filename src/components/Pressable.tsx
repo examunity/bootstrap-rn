@@ -7,7 +7,9 @@ import {
   View as BaseView,
 } from 'react-native';
 import TextStyleContext from '../style/TextStyleContext';
+import getViewTextContext from '../style/getViewTextContext';
 import cascadeStyle from '../style/cascadeStyle';
+import { getGroupStyles } from '../style/groupStyle';
 import useModifier from '../hooks/useModifier';
 import useAction, { UseActionProps } from '../hooks/useAction';
 import useMedia from '../hooks/useMedia';
@@ -115,28 +117,39 @@ function Pressable(props: PressableProps & React.RefAttributes<PressableRef>) {
 
   const media = useMedia();
   const context = useContext(TextStyleContext);
+  const inherited = getViewTextContext(context);
 
   const resolveStyle = useStyle(style, styleName);
   const resolveActiveStyle = useStyle(active && activeStyle);
-  const resolveTextStyle = useStyle([context && context.style, textStyle]);
+  const resolveTextStyle = useStyle([inherited.style, textStyle]);
   const resolveActiveTextStyle = useStyle(active && activeTextStyle);
 
   const { interaction, interactionProps } = useInteractionState(elementProps);
 
-  const hasTextStyle = (context && context.style) || textStyle;
+  const hasTextStyle = inherited.required || textStyle;
   const wrappedChildren = applyCaret(children, caret);
+
+  // Active styles override the styles incl. their interaction states, so they
+  // are resolved separately and merged afterwards. On web the pressable passes
+  // the values of text styles with interaction states to its text by custom
+  // properties (groupStyle).
+  const [groupStyle, groupTextStyle] = useMemo(
+    () =>
+      getGroupStyles(
+        cascadeStyle([
+          resolveTextStyle({ media, interaction }),
+          resolveActiveTextStyle({ media, interaction }),
+        ]),
+      ),
+    [resolveTextStyle, resolveActiveTextStyle, media, interaction],
+  );
 
   const contextValue = useMemo(
     () => ({
-      // Active styles override the styles incl. their interaction states, so
-      // they are resolved separately and merged afterwards.
-      style: cascadeStyle([
-        resolveTextStyle({ media, interaction }),
-        resolveActiveTextStyle({ media, interaction }),
-      ]),
-      hasAncestor: context && context.hasTextAncestor,
+      style: groupTextStyle,
+      hasTextAncestor: inherited.hasTextAncestor,
     }),
-    [resolveTextStyle, resolveActiveTextStyle, media, interaction],
+    [groupTextStyle, inherited.hasTextAncestor],
   );
 
   return (
@@ -146,6 +159,7 @@ function Pressable(props: PressableProps & React.RefAttributes<PressableRef>) {
       ref={ref}
       role={getRole(actionProps)}
       style={cascadeStyle([
+        groupStyle,
         resolveStyle({ media, interaction }),
         resolveActiveStyle({ media, interaction }),
       ])}

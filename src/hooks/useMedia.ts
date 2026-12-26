@@ -1,28 +1,23 @@
+import { useMemo } from 'react';
 import Context from '../Context';
-import StyleSheet from '../style/StyleSheet';
+import { createMediaHandler } from '../style/media';
 import useForcedContext from './useForcedContext';
 import type { MediaHandler } from '../types';
 
-export default function useMedia() {
-  const context = useForcedContext(Context);
+// Returns a media handler with breakpoint ranges like Bootstrap's mixins (see
+// createMediaHandler). It throws if used before mounting (on web and native),
+// because the viewport is unknown during server-side rendering on web. Check
+// with useViewport whether it can be used yet. Use css media queries (e.g.
+// media-breakpoint-* mixins or the Breakpoint component) for the initial render
+// instead.
+export default function useMedia(): MediaHandler {
+  const { getViewport, isMounted } = useForcedContext(Context);
 
-  const viewport = context.getViewport();
-  const breakpoints = StyleSheet.value('grid-breakpoints');
+  const viewport = getViewport();
+  const mounted = isMounted();
 
-  const breakpointKeys = Object.keys(breakpoints);
-
-  return {
-    up(point) {
-      return breakpointKeys.indexOf(viewport) >= breakpointKeys.indexOf(point);
-    },
-    down(point) {
-      return breakpointKeys.indexOf(viewport) <= breakpointKeys.indexOf(point);
-    },
-    only(point) {
-      return viewport === point;
-    },
-    between(lower, upper) {
-      return this.up(lower) && this.down(upper);
-    },
-  } as MediaHandler;
+  return useMemo(
+    () => createMediaHandler(viewport, mounted),
+    [viewport, mounted],
+  );
 }

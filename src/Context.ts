@@ -23,7 +23,10 @@ export type BootstrapRNContextType = {
     subscribe: (listener: () => void) => () => void;
     getOffset: () => number;
   };
-  getViewport(): Viewport;
+  // The viewport is null until mounted on web, because it is unknown during
+  // server-side rendering and hydration. On native it is known immediately.
+  getViewport(): Viewport | null;
+  isMounted(): boolean;
 };
 
 const Context = React.createContext<BootstrapRNContextType | null>(null);

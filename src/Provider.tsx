@@ -1,24 +1,23 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import useViewport from './hooks/useViewport';
+import useWindowViewport from './hooks/useWindowViewport';
 import useScrollbarEffects from './hooks/useScrollbarEffects';
 import Context, { Modifiers } from './Context';
-import type { ExtendedStyle, Viewport } from './types';
+import type { ExtendedStyle } from './types';
 
 type ProviderProps = {
   children: React.ReactNode;
   utilities?: Record<string, ExtendedStyle>;
   modifiers?: Modifiers;
-  ssrViewport: Viewport;
 };
 
-function Provider({
-  children,
-  utilities = {},
-  modifiers = {},
-  ssrViewport,
-}: ProviderProps) {
-  const viewport = useViewport(ssrViewport);
+function Provider({ children, utilities = {}, modifiers = {} }: ProviderProps) {
+  const viewport = useWindowViewport();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const scrollbar = useScrollbarEffects();
 
@@ -30,8 +29,11 @@ function Provider({
       getViewport() {
         return viewport;
       },
+      isMounted() {
+        return mounted;
+      },
     }),
-    [utilities, modifiers, scrollbar, viewport],
+    [utilities, modifiers, scrollbar, viewport, mounted],
   );
 
   return (

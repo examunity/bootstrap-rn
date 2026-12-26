@@ -1,9 +1,15 @@
 import React, { useContext, useMemo } from 'react';
-import { Text as BaseText, TextProps as BaseTextProps } from 'react-native';
+import {
+  Platform,
+  Text as BaseText,
+  TextProps as BaseTextProps,
+} from 'react-native';
+import type { StyleProp as BaseStyleProp, TextStyle } from 'react-native';
 import StyleSheet from '../style/StyleSheet';
 import css from '../style/css';
 import useMedia from '../hooks/useMedia';
 import TextStyleContext from '../style/TextStyleContext';
+import { getInheritedTextStyle } from '../style/getViewTextContext';
 import { getStyles } from '../utils';
 import { THEME_COLORS } from '../theme/proxies';
 import useStyle from '../hooks/useStyle';
@@ -92,19 +98,39 @@ function Text(props: TextProps & React.RefAttributes<TextRef>) {
     getStyleName(styleName, color),
   );
 
+  const resolvedStyle = resolveStyle({ media });
+
+  // Nested texts inherit the style natively, but the texts of views inside the
+  // text don't. So on native the views pass it on to their texts (see
+  // getViewTextContext), incl. the styles inherited from text ancestors, but
+  // only the properties that css inherits on web. Not needed on web (css).
+  const ancestorStyle =
+    Platform.OS === 'web'
+      ? undefined
+      : getInheritedTextStyle([
+          context?.hasTextAncestor ? context.ancestorStyle : null,
+          resolvedStyle as BaseStyleProp<TextStyle>,
+        ]);
+
   const contextValue = useMemo(
     () => ({
       style: null,
       hasTextAncestor: true,
+      ancestorStyle,
     }),
-    [],
+    [ancestorStyle],
   );
 
   const element = (
-    <BaseText {...elementProps} ref={ref} style={resolveStyle({ media })} />
+    <BaseText {...elementProps} ref={ref} style={resolvedStyle} />
   );
 
-  if (context && context.hasTextAncestor && !context.style) {
+  if (
+    Platform.OS === 'web' &&
+    context &&
+    context.hasTextAncestor &&
+    !context.style
+  ) {
     return element;
   }
 
