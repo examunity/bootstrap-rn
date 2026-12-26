@@ -9,10 +9,18 @@ import { getStyles, each } from '../../utils';
 import NavbarContext, { NavbarContextProps } from '../navbar/NavbarContext';
 import NavContext, { NavVariant } from './NavContext';
 import NavLink from './NavLink';
+import NavScroll from './NavScroll';
+import CardHeaderContext from '../card/CardHeaderContext';
 import TabContext, { TabContextProps } from './TabContext';
 
 export interface NavProps extends ViewProps {
   variant?: NavVariant;
+  // Links fill the available space, proportionally (fill) or with equal widths
+  // (justified).
+  fill?: boolean;
+  justified?: boolean;
+  // Limits the height of the nav inside of a collapsed navbar.
+  scrollable?: boolean;
 }
 
 const styles = StyleSheet.create({
@@ -28,6 +36,20 @@ const styles = StyleSheet.create({
     border-bottom-width: $nav-tabs-border-width;
     border-style: solid;
     border-color: $nav-tabs-border-color;
+  `,
+  '.nav-underline': css`
+    gap: $nav-underline-gap;
+  `,
+  // Card styles
+  '.card-header-tabs': css`
+    margin-right: -0.5 * $card-cap-padding-x;
+    margin-bottom: -$card-cap-padding-y;
+    margin-left: -0.5 * $card-cap-padding-x;
+    border-bottom-width: 0;
+  `,
+  '.card-header-pills': css`
+    margin-right: -0.5 * $card-cap-padding-x;
+    margin-left: -0.5 * $card-cap-padding-x;
   `,
   // Navbar styles
   '.navbar-nav': css`
@@ -62,14 +84,28 @@ const getRole = (
 };
 
 function Nav(props: NavProps & React.RefAttributes<ViewRef>) {
-  const { ref, children, variant, style, ...elementProps } = props;
+  const {
+    ref,
+    children,
+    variant,
+    fill = false,
+    justified = false,
+    scrollable = false,
+    style,
+    ...elementProps
+  } = props;
 
   const navbar = useContext(NavbarContext);
   const tabbable = useContext(TabContext);
+  const cardHeader = useContext(CardHeaderContext);
 
   const classes = getStyles(styles, [
     !navbar && '.nav',
     variant === 'tabs' && '.nav-tabs',
+    variant === 'underline' && '.nav-underline',
+    // Card styles
+    cardHeader && variant === 'tabs' && '.card-header-tabs',
+    cardHeader && variant === 'pills' && '.card-header-pills',
     // Navbar styles
     navbar && '.navbar-nav',
     navbar &&
@@ -82,11 +118,14 @@ function Nav(props: NavProps & React.RefAttributes<ViewRef>) {
   const contextValue = useMemo(
     () => ({
       variant,
+      fill,
+      justified,
+      cardHeader,
     }),
-    [variant],
+    [variant, fill, justified, cardHeader],
   );
 
-  return (
+  const element = (
     <View
       {...elementProps}
       ref={ref}
@@ -96,6 +135,12 @@ function Nav(props: NavProps & React.RefAttributes<ViewRef>) {
       <NavContext.Provider value={contextValue}>{children}</NavContext.Provider>
     </View>
   );
+
+  if (scrollable && navbar) {
+    return <NavScroll expand={navbar.expand}>{element}</NavScroll>;
+  }
+
+  return element;
 }
 
 export default Object.assign(Nav, {

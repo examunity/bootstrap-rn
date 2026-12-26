@@ -8,6 +8,8 @@ import FormCheckLabel from './FormCheckLabel';
 
 export interface FormCheckProps extends ViewProps {
   reverse?: boolean;
+  // Adds space for the next one in the same row.
+  inline?: boolean;
   disabled?: boolean;
   valid?: boolean;
   invalid?: boolean;
@@ -29,6 +31,10 @@ const styles = StyleSheet.create({
   '.form-check-reverse --text': css`
     text-align: right;
   `,
+  '.form-check-inline': css`
+    // display: inline-block;
+    margin-right: $form-check-inline-margin-end;
+  `,
   '.form-switch.form-check': css`
     // padding-left: $form-switch-padding-start;
   `,
@@ -39,6 +45,7 @@ function FormCheck(props: FormCheckProps & React.RefAttributes<ViewRef>) {
     ref,
     children,
     reverse = false,
+    inline = false,
     disabled = false,
     valid = false,
     invalid = false,
@@ -50,6 +57,7 @@ function FormCheck(props: FormCheckProps & React.RefAttributes<ViewRef>) {
   const classes = getStyles(styles, [
     '.form-check',
     reverse && '.form-check-reverse',
+    inline && '.form-check-inline',
   ]);
   const textClasses = getStyles(styles, [
     reverse && '.form-check-reverse --text',

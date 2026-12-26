@@ -65,8 +65,7 @@ const extractTextStyles = (
 
 type GetTextProps = {
   children:
-    | React.ReactElement<PickerItemProps>
-    | React.ReactElement<PickerItemProps>[];
+    React.ReactElement<PickerItemProps> | React.ReactElement<PickerItemProps>[];
   selectedValue?: string | null | undefined;
 };
 

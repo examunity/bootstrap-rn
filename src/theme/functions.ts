@@ -58,7 +58,7 @@ const luminance = (color: string) => {
 
 // Return opaque color
 // opaque(#fff, rgba(0, 0, 0, .5)) => #808080
-const opaque = (background: string, foreground: string) => {
+export const opaque = (background: string, foreground: string) => {
   const foregroundRgba = RgbaValue.parse(foreground);
   return mix(rgba(foregroundRgba, 1), background, opacity(foregroundRgba));
 };

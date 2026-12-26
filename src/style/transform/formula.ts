@@ -2,8 +2,9 @@ import { calculate } from '../math';
 
 // A number has at least one digit, so that words like space-evenly don't match.
 const number = '(\\d*\\.?\\d+(?:[Ee][+-]?\\d+)?)';
+// Like in Sass, "1px -1px" are two values, but "1px - 1px" and "1px-1px" are not.
 const formulaRE = new RegExp(
-  `([+-]+)?${number}(rem|px|%)?\\s*(\\+|-|\\*|%)\\s*([+-]+)?${number}(rem|px|%)?`,
+  `([+-]+)?${number}(rem|px|%)?(?!\\s+[+-][\\d.])\\s*(\\+|-|\\*|%)\\s*([+-]+)?${number}(rem|px|%)?`,
   'g',
 );
 

@@ -11,7 +11,9 @@ import {
   Code,
   View,
   Card,
+  Dropdown,
 } from 'bootstrap-rn';
+import Sample from './Sample';
 
 const exampleCode =
   '<>\n' +
@@ -147,6 +149,40 @@ function SampleButtonGroup() {
           <Code styleName="text-warning">{ButtonToolbarCode}</Code>
         </Card.Footer>
       </Card>
+
+      <Sample title="Vertical and split button">
+        <View styleName="flex-row gap-3">
+          <ButtonGroup vertical>
+            <Button>
+              <Text>First</Text>
+            </Button>
+            <Button>
+              <Text>Second button</Text>
+            </Button>
+            <Button>
+              <Text>Third</Text>
+            </Button>
+          </ButtonGroup>
+          <Dropdown>
+            <ButtonGroup>
+              <Button color="danger">
+                <Text>Split</Text>
+              </Button>
+              <Button
+                color="danger"
+                split
+                toggle={Dropdown}
+                aria-label="Toggle menu"
+              />
+            </ButtonGroup>
+            <Dropdown.Menu>
+              <Dropdown.Item>
+                <Text>Action</Text>
+              </Dropdown.Item>
+            </Dropdown.Menu>
+          </Dropdown>
+        </View>
+      </Sample>
     </>
   );
 }

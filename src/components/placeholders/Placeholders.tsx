@@ -1,30 +1,15 @@
 import React from 'react';
-import StyleSheet from '../../style/StyleSheet';
-import css from '../../style/css';
-import { getStyles } from '../../utils';
-import View, { ViewProps, ViewRef } from '../View';
+import type { ViewProps, ViewRef } from '../View';
+import PlaceholdersView from './internals/PlaceholdersView';
+import type { PlaceholderAnimation } from './PlaceholderAnimation';
 
-export interface PlaceholdersProps extends ViewProps {}
+export interface PlaceholdersProps extends ViewProps {
+  animation?: PlaceholderAnimation;
+}
 
-const styles = StyleSheet.create({
-  '.placeholders': css``,
-});
-
+// Animates all placeholders inside of it.
 function Placeholders(props: PlaceholdersProps & React.RefAttributes<ViewRef>) {
-  const { ref, children, style, ...elementProps } = props;
-
-  const classes = getStyles(styles, ['.placeholders']);
-
-  return (
-    <View {...elementProps} ref={ref} style={[classes, style]}>
-      {children}
-    </View>
-  );
+  return <PlaceholdersView {...props} />;
 }
 
 export default Placeholders;
-
-/*
-$placeholder-opacity-max:           .5;
-$placeholder-opacity-min:           .2;
-*/

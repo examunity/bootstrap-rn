@@ -5,20 +5,29 @@ import css from '../../style/css';
 import View, { ViewProps, ViewRef } from '../View';
 import { getStyles, each } from '../../utils';
 import {
+  GRID_BREAKPOINTS,
   THEME_COLORS,
   THEME_COLORS_BG_SUBTLE,
   THEME_COLORS_BORDER_SUBTLE,
   THEME_COLORS_TEXT,
 } from '../../theme/proxies';
+import { infix } from '../../theme/breakpoints';
 import useForcedContext from '../../hooks/useForcedContext';
 import ListContext from '../helpers/ListContext';
-import ListGroupContext from './ListGroupContext';
+import ListGroupContext, { ListGroupHorizontal } from './ListGroupContext';
+import ListGroupItemContent from './ListGroupItemContent';
 
 export interface ListGroupItemProps extends ViewProps {
   color?: keyof typeof THEME_COLORS;
   active?: boolean;
   disabled?: boolean;
 }
+
+type Position = {
+  first: boolean;
+  last: boolean;
+  active: boolean;
+};
 
 export const styles = StyleSheet.create({
   '.list-group-item': css`
@@ -62,6 +71,44 @@ export const styles = StyleSheet.create({
     margin-top: -$list-group-border-width;
     border-top-width: $list-group-border-width;
   `,
+  '.list-group-numbered > .list-group-item': css`
+    flex-direction: row; // added for bootstrap-rn
+  `,
+  ...each(GRID_BREAKPOINTS, (breakpoint) => {
+    const name = `.list-group-horizontal${infix(breakpoint)} > .list-group-item`;
+
+    return {
+      [`${name}:first-child:not(:last-child)`]: css`
+        @include media-breakpoint-up(${breakpoint}) {
+          border-bottom-left-radius: $list-group-border-radius;
+          border-top-right-radius: 0;
+        }
+      `,
+      [`${name}:last-child:not(:first-child)`]: css`
+        @include media-breakpoint-up(${breakpoint}) {
+          border-top-right-radius: $list-group-border-radius;
+          border-bottom-left-radius: 0;
+        }
+      `,
+      [`${name}.active`]: css`
+        @include media-breakpoint-up(${breakpoint}) {
+          margin-top: 0;
+        }
+      `,
+      [`${name} + .list-group-item`]: css`
+        @include media-breakpoint-up(${breakpoint}) {
+          border-top-width: $list-group-border-width;
+          border-left-width: 0;
+        }
+      `,
+      [`${name} + .list-group-item.active`]: css`
+        @include media-breakpoint-up(${breakpoint}) {
+          margin-left: -$list-group-border-width;
+          border-left-width: $list-group-border-width;
+        }
+      `,
+    };
+  }),
   '.list-group-item-flush': css`
     border-top-left-radius: 0; // added for bootstrap-rn
     border-top-right-radius: 0; // added for bootstrap-rn
@@ -96,6 +143,27 @@ export const styles = StyleSheet.create({
   })),
 });
 
+export const getHorizontalClasses = (
+  horizontal: ListGroupHorizontal | undefined,
+  { first, last, active }: Position,
+) => {
+  if (!horizontal) {
+    return [];
+  }
+
+  const name = `.list-group-horizontal${
+    horizontal === true ? '' : infix(horizontal)
+  } > .list-group-item`;
+
+  return [
+    first && !last && `${name}:first-child:not(:last-child)`,
+    last && !first && `${name}:last-child:not(:first-child)`,
+    active && `${name}.active`,
+    !first && `${name} + .list-group-item`,
+    !first && active && `${name} + .list-group-item.active`,
+  ];
+};
+
 function ListGroupItem(
   props: ListGroupItemProps & React.RefAttributes<ViewRef>,
 ) {
@@ -111,7 +179,7 @@ function ListGroupItem(
   } = props;
 
   const { first, last } = useForcedContext(ListContext);
-  const { flush } = useForcedContext(ListGroupContext);
+  const { flush, numbered, horizontal } = useForcedContext(ListGroupContext);
 
   const classes = getStyles(styles, [
     '.list-group-item',
@@ -123,6 +191,8 @@ function ListGroupItem(
     active && color && `.list-group-item-${color}.active`,
     !first && '.list-group-item + .list-group-item',
     !first && active && '.list-group-item + .list-group-item.active',
+    numbered && '.list-group-numbered > .list-group-item',
+    ...getHorizontalClasses(horizontal, { first, last, active }),
     flush && '.list-group-item-flush',
     flush && last && '.list-group-item-flush:last-child',
     !first &&
@@ -149,7 +219,7 @@ function ListGroupItem(
       style={[classes, style]}
       textStyle={[textClasses, textStyle]}
     >
-      {children}
+      <ListGroupItemContent>{children}</ListGroupItemContent>
     </View>
   );
 }

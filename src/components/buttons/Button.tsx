@@ -11,7 +11,10 @@ import css from '../../style/css';
 import { getStyles, each } from '../../utils';
 import { getButtonVariant } from './buttonVariant';
 import useToggleButton from './useToggleButton';
+import useInputGroup from '../forms/useInputGroup';
 import ListContext from '../helpers/ListContext';
+import Caret from '../Caret';
+import Text from '../Text';
 import type { ThemeVariables } from '../../types';
 
 type ButtonThemeColors = keyof typeof THEME_COLORS | 'link';
@@ -20,6 +23,8 @@ export interface ButtonProps extends PressableProps {
   color?: ButtonThemeColors;
   size?: 'lg' | 'sm';
   outline?: boolean;
+  // Shows only the caret, for a separate toggle next to a button.
+  split?: boolean;
   active?: boolean;
   disabled?: boolean;
 }
@@ -203,7 +208,10 @@ const styles = StyleSheet.create({
       text-decoration-line: $link-hover-decoration;
     }
 
-    // No need for an active state here
+    &:active {
+      color: $btn-link-hover-color; // added for bootstrap-rn, there is no hover on native
+      text-decoration-color: $btn-link-hover-color; // added for bootstrap-rn
+    }
   `,
   '.btn-link.disabled --text': css`
     color: $btn-link-disabled-color;
@@ -253,7 +261,33 @@ const styles = StyleSheet.create({
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
   `,
+  '.btn-group-vertical > .btn': css`
+    width: 100%;
+  `,
+  '.btn-group-vertical > .btn:not(:first-child)': css`
+    margin-top: -$btn-border-width;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  `,
+  '.btn-group-vertical > .btn:not(:last-child)': css`
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  `,
+  '.dropdown-toggle-split': css`
+    padding-right: $btn-padding-x * 0.75;
+    padding-left: $btn-padding-x * 0.75;
+  `,
+  '.btn-sm + .dropdown-toggle-split': css`
+    padding-right: $btn-padding-x-sm * 0.75;
+    padding-left: $btn-padding-x-sm * 0.75;
+  `,
+  '.btn-lg + .dropdown-toggle-split': css`
+    padding-right: $btn-padding-x-lg * 0.75;
+    padding-left: $btn-padding-x-lg * 0.75;
+  `,
 });
+
+const caretStyle = { marginLeft: 0, marginRight: 0 };
 
 const getVariant = (color: ButtonThemeColors, outline?: boolean) => {
   if (outline) {
@@ -282,6 +316,8 @@ function Button(props: ButtonProps & React.RefAttributes<PressableRef>) {
     color = 'primary',
     size,
     outline = false,
+    split = false,
+    caret,
     active = false,
     disabled = false,
     style,
@@ -299,17 +335,29 @@ function Button(props: ButtonProps & React.RefAttributes<PressableRef>) {
   const listItem = useContext(ListContext);
   const group = useContext(ButtonGroupContext);
 
+  const inputGroup = useInputGroup('btn');
+
+  // A button group has priority over the input group around it.
+  const sizeGroup = group ?? inputGroup;
+  const large = hasSize('lg', sizeGroup, size);
+  const small = hasSize('sm', sizeGroup, size);
+  const groupName = group?.vertical ? '.btn-group-vertical' : '.btn-group';
+
   const classes = getStyles(styles, [
     '.btn',
     getVariant(color, outline),
     disabled && '.btn.disabled',
     disabled && `${getVariant(color, outline)}.disabled`,
-    hasSize('lg', group, size) && '.btn-lg',
-    hasSize('sm', group, size) && '.btn-sm',
+    large && '.btn-lg',
+    small && '.btn-sm',
+    split && '.dropdown-toggle-split',
+    split && small && '.btn-sm + .dropdown-toggle-split',
+    split && large && '.btn-lg + .dropdown-toggle-split',
     group && '.btn-group > .btn',
     group && active && '.btn-group > .btn.active',
-    group && !listItem?.first && '.btn-group > .btn:not(:first-child)',
-    group && !listItem?.last && '.btn-group > .btn:not(:last-child)',
+    group?.vertical && '.btn-group-vertical > .btn',
+    group && !listItem?.first && `${groupName} > .btn:not(:first-child)`,
+    group && !listItem?.last && `${groupName} > .btn:not(:last-child)`,
   ]);
 
   const activeClasses = getStyles(styles, [
@@ -320,8 +368,8 @@ function Button(props: ButtonProps & React.RefAttributes<PressableRef>) {
     '.btn --text',
     `${getVariant(color, outline)} --text`,
     disabled && `${getVariant(color, outline)}.disabled --text`,
-    hasSize('lg', group, size) && '.btn-lg --text',
-    hasSize('sm', group, size) && '.btn-sm --text',
+    large && '.btn-lg --text',
+    small && '.btn-sm --text',
   ]);
 
   const activeTextClasses = getStyles(styles, [
@@ -332,14 +380,26 @@ function Button(props: ButtonProps & React.RefAttributes<PressableRef>) {
     <Pressable
       {...elementProps}
       ref={ref}
+      caret={split ? false : caret}
       active={active}
       disabled={disabled}
-      style={[...classes, style]}
+      style={[...classes, ...(group ? [] : inputGroup.classes), style]}
       activeStyle={[...activeClasses, activeStyle]}
       textStyle={[...textClasses, textStyle]}
       activeTextStyle={[...activeTextClasses, activeTextStyle]}
     >
       {children}
+      {split && (
+        <>
+          {/* A text without width, so that the button has the same height. */}
+          <Text>{'\u200B'}</Text>
+          <Caret
+            direction={typeof caret === 'object' ? caret.direction : 'down'}
+            color={typeof caret === 'object' ? caret.color : undefined}
+            style={caretStyle}
+          />
+        </>
+      )}
     </Pressable>
   );
 }

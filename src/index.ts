@@ -28,8 +28,16 @@ export * from './types';
 
 // components
 
+export { default as Accordion } from './components/accordion/Accordion';
+export type { AccordionProps } from './components/accordion/Accordion';
+export type { AccordionBodyProps } from './components/accordion/AccordionBody';
+export type { AccordionHeaderProps } from './components/accordion/AccordionHeader';
+export type { AccordionItemProps } from './components/accordion/AccordionItem';
+
 export { default as Alert } from './components/alert/Alert';
 export type { AlertProps } from './components/alert/Alert';
+export type { AlertHeadingProps } from './components/alert/AlertHeading';
+export type { AlertLinkProps } from './components/alert/AlertLink';
 
 export { default as Badge } from './components/badge/Badge';
 export type { BadgeProps } from './components/badge/Badge';
@@ -53,6 +61,7 @@ export type { UseToggleButtonProps } from './components/buttons/useToggleButton'
 
 export { default as Blockquote } from './components/type/Blockquote';
 export type { BlockquoteProps } from './components/type/Blockquote';
+export type { BlockquoteFooterProps } from './components/type/BlockquoteFooter';
 
 export { default as Body } from './components/Body';
 export type { BodyProps } from './components/Body';
@@ -61,7 +70,21 @@ export { default as Card } from './components/card/Card';
 export type { CardProps } from './components/card/Card';
 export type { CardBodyProps } from './components/card/CardBody';
 export type { CardFooterProps } from './components/card/CardFooter';
+export type { CardGroupProps } from './components/card/CardGroup';
 export type { CardHeaderProps } from './components/card/CardHeader';
+export type { CardImageProps } from './components/card/CardImage';
+export type { CardImageOverlayProps } from './components/card/CardImageOverlay';
+export type { CardSubtitleProps } from './components/card/CardSubtitle';
+export type { CardTextProps } from './components/card/CardText';
+export type { CardTitleProps } from './components/card/CardTitle';
+
+export { default as Carousel } from './components/carousel/Carousel';
+export type {
+  CarouselLabels,
+  CarouselProps,
+} from './components/carousel/Carousel';
+export type { CarouselCaptionProps } from './components/carousel/CarouselCaption';
+export type { CarouselItemProps } from './components/carousel/CarouselItem';
 
 export { default as Caret } from './components/Caret';
 export type { CaretProps } from './components/Caret';
@@ -104,6 +127,14 @@ export type { DisplayHeadingProps } from './components/type/DisplayHeading';
 export { default as Feedback } from './components/forms/Feedback';
 export type { FeedbackProps } from './components/forms/Feedback';
 
+export { default as Figure } from './components/images/Figure';
+export type { FigureProps } from './components/images/Figure';
+export type { FigureCaptionProps } from './components/images/FigureCaption';
+export type { FigureImageProps } from './components/images/FigureImage';
+
+export { default as FloatingLabel } from './components/forms/FloatingLabel';
+export type { FloatingLabelProps } from './components/forms/FloatingLabel';
+
 export { default as FormCheck } from './components/forms/FormCheck';
 export type { FormCheckProps } from './components/forms/FormCheck';
 export type { FormCheckLabelProps } from './components/forms/FormCheckLabel';
@@ -117,8 +148,16 @@ export type { FormTextProps } from './components/forms/FormText';
 export { default as Heading } from './components/Heading';
 export type { HeadingProps } from './components/Heading';
 
+export { default as IconLink } from './components/icon-link/IconLink';
+export type { IconLinkProps } from './components/icon-link/IconLink';
+export type { IconLinkIconProps } from './components/icon-link/IconLinkIcon';
+
 export { default as Input } from './components/forms/Input';
 export type { InputProps } from './components/forms/Input';
+
+export { default as InputGroup } from './components/forms/InputGroup';
+export type { InputGroupProps } from './components/forms/InputGroup';
+export type { InputGroupTextProps } from './components/forms/InputGroupText';
 
 export { default as injectPopover } from './components/popover/injectPopover';
 export type { InjectPopoverProps } from './components/popover/injectPopover';
@@ -134,6 +173,10 @@ export type { ImageBackgroundProps } from './components/ImageBackground';
 
 export { default as Label } from './components/Label';
 export type { LabelProps } from './components/Label';
+
+export { default as List } from './components/type/List';
+export type { ListProps } from './components/type/List';
+export type { ListItemProps } from './components/type/ListItem';
 
 export { default as ListGroup } from './components/list-group/ListGroup';
 export type { ListGroupProps } from './components/list-group/ListGroup';
@@ -177,6 +220,9 @@ export { default as Picker } from './components/forms/Picker';
 export type { PickerProps } from './components/forms/Picker';
 export type { PickerItemProps } from './components/forms/PickerItem';
 
+export { default as Placeholder } from './components/placeholders/Placeholder';
+export type { PlaceholderProps } from './components/placeholders/Placeholder';
+
 export { default as Placeholders } from './components/placeholders/Placeholders';
 export type { PlaceholdersProps } from './components/placeholders/Placeholders';
 
@@ -209,6 +255,12 @@ export { default as Radio } from './components/forms/Radio';
 export type { RadioProps } from './components/forms/Radio';
 export type { RadioGroupProps } from './components/forms/RadioGroup';
 
+export { default as Range } from './components/forms/Range';
+export type { RangeProps } from './components/forms/Range';
+
+export { default as Ratio } from './components/ratio/Ratio';
+export type { RatioProps } from './components/ratio/Ratio';
+
 export { default as Row } from './components/grid/Row';
 export type { RowProps } from './components/grid/Row';
 
@@ -218,8 +270,20 @@ export type { SwitchProps } from './components/forms/Switch';
 export { default as Spinner } from './components/spinners/Spinner';
 export type { SpinnerProps } from './components/spinners/Spinner';
 
+export { default as Stack } from './components/stacks/Stack';
+export type { StackProps } from './components/stacks/Stack';
+
 export { default as ScrollView } from './components/ScrollView';
 export type { ScrollViewProps } from './components/ScrollView';
+
+export { default as Table } from './components/table/Table';
+export type { TableProps } from './components/table/Table';
+export type { TableBodyProps } from './components/table/TableBody';
+export type { TableCellProps } from './components/table/TableCell';
+export type { TableFootProps } from './components/table/TableFoot';
+export type { TableHeadProps } from './components/table/TableHead';
+export type { TableHeaderCellProps } from './components/table/TableHeaderCell';
+export type { TableRowProps } from './components/table/TableRow';
 
 export { default as Tab } from './components/nav/Tab';
 export type { TabContextProps } from './components/nav/TabContext';
@@ -245,6 +309,9 @@ export type { TextProps } from './components/Text';
 
 export { default as TextInput } from './components/TextInput';
 export type { TextInputProps } from './components/TextInput';
+
+export { default as VerticalRule } from './components/vertical-rule/VerticalRule';
+export type { VerticalRuleProps } from './components/vertical-rule/VerticalRule';
 
 export { default as View } from './components/View';
 export type { ViewProps } from './components/View';

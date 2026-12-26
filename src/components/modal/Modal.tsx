@@ -1,14 +1,16 @@
 import React, { useRef } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import StyleSheet from '../../style/StyleSheet';
-import { concatRefs, getStyles } from '../../utils';
+import { concatRefs, each, getStyles } from '../../utils';
+import { GRID_BREAKPOINTS } from '../../theme/proxies';
 import css from '../../style/css';
 import ScrollView, { ScrollViewRef, ScrollViewProps } from '../ScrollView';
 import View, { ViewRef } from '../View';
 import Dialog from '../helpers/Dialog';
 import BackdropHandler from '../helpers/BackdropHandler';
 import useModal from './useModal';
-import ModalContext from './ModalContext';
+import ModalContext, { ModalFullscreen } from './ModalContext';
+import getFullscreenName, { getBreakpointName } from './getFullscreenName';
 import ModalHeader from './ModalHeader';
 import ModalTitle from './ModalTitle';
 import ModalBody from './ModalBody';
@@ -17,7 +19,9 @@ import { ExtendedTextStyle, ExtendedViewStyle, StyleProp } from '../../types';
 
 export interface ModalProps extends ScrollViewProps {
   visible: boolean;
-  size?: 'sm' | 'lg' | 'xl';
+  size?: 'sm' | 'lg' | 'xl' | 'xxl';
+  // Covers the whole window, optionally only below a breakpoint.
+  fullscreen?: ModalFullscreen;
   backdrop?: boolean | 'static';
   scrollable?: boolean;
   centered?: boolean;
@@ -144,6 +148,34 @@ const styles = StyleSheet.create({
       max-width: $modal-xl;
     }
   `,
+  '.modal-xxl': css`
+    @include media-breakpoint-up(lg) {
+      max-width: $modal-lg;
+    }
+    @include media-breakpoint-up(xl) {
+      max-width: $modal-xl;
+    }
+    @include media-breakpoint-up(xxl) {
+      max-width: $modal-xxl;
+    }
+  `,
+  ...each(GRID_BREAKPOINTS, (breakpoint) => ({
+    [getBreakpointName(breakpoint)]: css`
+      @include media-breakpoint-down(${breakpoint}) {
+        flex-grow: 1; // height: 100%;
+        width: 100%; // 100vw;
+        max-width: 100%; // none;
+        margin: 0;
+      }
+    `,
+    [`${getBreakpointName(breakpoint)} .modal-content`]: css`
+      @include media-breakpoint-down(${breakpoint}) {
+        flex-grow: 1; // height: 100%;
+        border-width: 0;
+        border-radius: 0;
+      }
+    `,
+  })),
 });
 
 function Modal(
@@ -154,6 +186,7 @@ function Modal(
     children,
     visible,
     size,
+    fullscreen = false,
     backdrop = true,
     scrollable = false,
     centered = false,
@@ -172,7 +205,9 @@ function Modal(
 
   const insets = useSafeAreaInsets();
 
-  const modal = useModal(scrollable);
+  const modal = useModal(scrollable, fullscreen);
+
+  const fullscreenName = getFullscreenName(fullscreen);
 
   const backdropClasses = getStyles(styles, ['.modal-backdrop']);
   const classes = getStyles(styles, ['.modal']);
@@ -181,12 +216,15 @@ function Modal(
     size === 'sm' && '.modal-sm',
     size === 'lg' && '.modal-lg',
     size === 'xl' && '.modal-xl',
+    size === 'xxl' && '.modal-xxl',
     scrollable && '.modal-dialog-scrollable',
     centered && '.modal-dialog-centered',
+    fullscreenName,
   ]);
   const contentClasses = getStyles(styles, [
     '.modal-content',
     scrollable && '.modal-dialog-scrollable .modal-content',
+    fullscreenName && `${fullscreenName} .modal-content`,
   ]);
   const contentTextClasses = getStyles(styles, ['.modal-content --text']);
 

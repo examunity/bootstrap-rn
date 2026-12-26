@@ -138,6 +138,10 @@ const dark = {
     to: 'white',
     reason: 'Bootstrap inverts the icon with a filter.',
   },
+  'carousel-control-color': {
+    to: 'black',
+    reason: 'Bootstrap inverts the icons with a filter.',
+  },
   'modal-content-border-color': {
     to: 'border-color-translucent-dark',
     reason: 'The value of the light theme is replaced (see variables).',

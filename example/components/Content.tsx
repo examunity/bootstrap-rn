@@ -11,7 +11,9 @@ import {
   Row,
   Col,
   Card,
+  List,
 } from 'bootstrap-rn';
+import Sample from './Sample';
 
 const cardmargin = 'mb-3';
 
@@ -217,6 +219,37 @@ function Content() {
           </Code>
         </Card.Footer>
       </Card>
+
+      <Sample title="Lists">
+        <List>
+          <List.Item>
+            <Text>First</Text>
+          </List.Item>
+          <List.Item>
+            <Text>Second</Text>
+          </List.Item>
+        </List>
+        <List ordered>
+          <List.Item>
+            <Text>First</Text>
+          </List.Item>
+          <List.Item>
+            <Text>Second</Text>
+          </List.Item>
+        </List>
+        <List variant="inline">
+          <List.Item>
+            <Text>First</Text>
+          </List.Item>
+          <List.Item>
+            <Text>Second</Text>
+          </List.Item>
+        </List>
+        <Blockquote>
+          <Text>A quote with a source.</Text>
+        </Blockquote>
+        <Blockquote.Footer>Someone famous</Blockquote.Footer>
+      </Sample>
     </>
   );
   /* eslint-enable */

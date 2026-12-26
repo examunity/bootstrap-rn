@@ -2,7 +2,11 @@ import React from 'react';
 import StyleSheet from '../../style/StyleSheet';
 import View, { ViewProps, ViewRef } from '../View';
 import css from '../../style/css';
-import { getStyles } from '../../utils';
+import { getStyles, each } from '../../utils';
+import { GRID_BREAKPOINTS } from '../../theme/proxies';
+import useForcedContext from '../../hooks/useForcedContext';
+import ModalContext from './ModalContext';
+import getFullscreenName, { getBreakpointName } from './getFullscreenName';
 
 export interface ModalHeaderProps extends ViewProps {}
 
@@ -19,12 +23,27 @@ const styles = StyleSheet.create({
     border-top-left-radius: $modal-content-inner-border-radius;
     border-top-right-radius: $modal-content-inner-border-radius;
   `,
+  ...each(GRID_BREAKPOINTS, (breakpoint) => ({
+    [`${getBreakpointName(breakpoint)} .modal-header`]: css`
+      @include media-breakpoint-down(${breakpoint}) {
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+      }
+    `,
+  })),
 });
 
 function ModalHeader(props: ModalHeaderProps & React.RefAttributes<ViewRef>) {
   const { ref, children, style, ...elementProps } = props;
 
-  const classes = getStyles(styles, ['.modal-header']);
+  const { fullscreen } = useForcedContext(ModalContext);
+
+  const fullscreenName = getFullscreenName(fullscreen);
+
+  const classes = getStyles(styles, [
+    '.modal-header',
+    fullscreenName && `${fullscreenName} .modal-header`,
+  ]);
 
   return (
     <View {...elementProps} ref={ref} style={[classes, style]}>

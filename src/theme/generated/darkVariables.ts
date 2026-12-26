@@ -61,6 +61,7 @@ const darkVariables: Record<string, string> = {
   'btn-close-filter': 'btn-close-filter-dark',
   'code-color': 'code-color-dark',
   'btn-close-color': 'white',
+  'carousel-control-color': 'black',
   'modal-content-border-color': 'border-color-translucent-dark',
   'navbar-light-toggler-icon-bg': 'navbar-dark-toggler-icon-bg',
 };

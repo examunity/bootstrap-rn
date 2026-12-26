@@ -1,11 +1,13 @@
 import React from 'react';
 import css from '../../style/css';
-import { getStyles } from '../../utils';
+import { getStyles, each } from '../../utils';
+import { GRID_BREAKPOINTS } from '../../theme/proxies';
 import useForcedContext from '../../hooks/useForcedContext';
 import StyleSheet from '../../style/StyleSheet';
 import View, { ViewRef } from '../View';
 import ScrollView, { ScrollViewRef, ScrollViewProps } from '../ScrollView';
 import ModalContext from './ModalContext';
+import getFullscreenName, { getBreakpointName } from './getFullscreenName';
 
 export interface ModalBodyProps extends ScrollViewProps {}
 
@@ -19,6 +21,13 @@ const styles = StyleSheet.create({
     // flex: 1 1 auto;
     padding: $modal-inner-padding;
   `,
+  ...each(GRID_BREAKPOINTS, (breakpoint) => ({
+    [`${getBreakpointName(breakpoint)} .modal-body`]: css`
+      @include media-breakpoint-down(${breakpoint}) {
+        flex-grow: 1; // added for bootstrap-rn
+      }
+    `,
+  })),
 });
 
 function ModalBody(
@@ -27,9 +36,14 @@ function ModalBody(
   const { ref, children, style, contentContainerStyle, ...elementProps } =
     props;
 
-  const { scrollable } = useForcedContext(ModalContext);
+  const { scrollable, fullscreen } = useForcedContext(ModalContext);
 
-  const classes = getStyles(styles, ['.modal-body']);
+  const fullscreenName = getFullscreenName(fullscreen);
+
+  const classes = getStyles(styles, [
+    '.modal-body',
+    fullscreenName && `${fullscreenName} .modal-body`,
+  ]);
 
   const FlexView = scrollable ? ScrollView : View;
 

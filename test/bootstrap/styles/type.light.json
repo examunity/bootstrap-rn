@@ -208,6 +208,374 @@
       "line-height": "30px"
     }
   },
+  "initialism": {
+    "text": {
+      "color": "rgba(33,37,41,1)",
+      "font-size": "14px",
+      "font-weight": "400",
+      "line-height": "21px",
+      "text-transform": "uppercase"
+    }
+  },
+  "blockquote-footer": {
+    "footer": {
+      "margin-top": "-16px",
+      "margin-bottom": "16px",
+      "color": "rgba(108,117,125,1)",
+      "font-size": "14px",
+      "font-weight": "400",
+      "line-height": "21px"
+    }
+  },
+  "ul": {
+    "list": {
+      "margin-bottom": "16px",
+      "padding-left": "32px"
+    },
+    "first": {
+      "color": "rgba(33,37,41,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "second": {
+      "color": "rgba(33,37,41,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "ol": {
+    "list": {
+      "margin-bottom": "16px",
+      "padding-left": "32px"
+    },
+    "first": {
+      "color": "rgba(33,37,41,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "second": {
+      "color": "rgba(33,37,41,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "list-unstyled": {
+    "list": {
+      "margin-bottom": "16px",
+      "color": "rgba(33,37,41,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "first": {
+      "color": "rgba(33,37,41,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "second": {
+      "color": "rgba(33,37,41,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "list-inline": {
+    "list": {
+      "margin-bottom": "16px",
+      "color": "rgba(33,37,41,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "first": {
+      "margin-right": "8px",
+      "color": "rgba(33,37,41,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "second": {
+      "color": "rgba(33,37,41,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "link-primary": {
+    "text": {
+      "color": "rgba(13,110,253,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(13,110,253,1)"
+    }
+  },
+  "link-primary:hover": {
+    "text": {
+      "color": "rgba(10,88,202,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(10,88,202,1)"
+    }
+  },
+  "link-primary:focus": {
+    "text": {
+      "color": "rgba(10,88,202,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(10,88,202,1)"
+    }
+  },
+  "link-secondary": {
+    "text": {
+      "color": "rgba(108,117,125,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(108,117,125,1)"
+    }
+  },
+  "link-secondary:hover": {
+    "text": {
+      "color": "rgba(86,94,100,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(86,94,100,1)"
+    }
+  },
+  "link-secondary:focus": {
+    "text": {
+      "color": "rgba(86,94,100,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(86,94,100,1)"
+    }
+  },
+  "link-success": {
+    "text": {
+      "color": "rgba(25,135,84,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(25,135,84,1)"
+    }
+  },
+  "link-success:hover": {
+    "text": {
+      "color": "rgba(20,108,67,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(20,108,67,1)"
+    }
+  },
+  "link-success:focus": {
+    "text": {
+      "color": "rgba(20,108,67,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(20,108,67,1)"
+    }
+  },
+  "link-info": {
+    "text": {
+      "color": "rgba(13,202,240,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(13,202,240,1)"
+    }
+  },
+  "link-info:hover": {
+    "text": {
+      "color": "rgba(61,213,243,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(61,213,243,1)"
+    }
+  },
+  "link-info:focus": {
+    "text": {
+      "color": "rgba(61,213,243,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(61,213,243,1)"
+    }
+  },
+  "link-warning": {
+    "text": {
+      "color": "rgba(255,193,7,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(255,193,7,1)"
+    }
+  },
+  "link-warning:hover": {
+    "text": {
+      "color": "rgba(255,205,57,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(255,205,57,1)"
+    }
+  },
+  "link-warning:focus": {
+    "text": {
+      "color": "rgba(255,205,57,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(255,205,57,1)"
+    }
+  },
+  "link-danger": {
+    "text": {
+      "color": "rgba(220,53,69,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(220,53,69,1)"
+    }
+  },
+  "link-danger:hover": {
+    "text": {
+      "color": "rgba(176,42,55,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(176,42,55,1)"
+    }
+  },
+  "link-danger:focus": {
+    "text": {
+      "color": "rgba(176,42,55,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(176,42,55,1)"
+    }
+  },
+  "link-light": {
+    "text": {
+      "color": "rgba(248,249,250,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(248,249,250,1)"
+    }
+  },
+  "link-light:hover": {
+    "text": {
+      "color": "rgba(249,250,251,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(249,250,251,1)"
+    }
+  },
+  "link-light:focus": {
+    "text": {
+      "color": "rgba(249,250,251,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(249,250,251,1)"
+    }
+  },
+  "link-dark": {
+    "text": {
+      "color": "rgba(33,37,41,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(33,37,41,1)"
+    }
+  },
+  "link-dark:hover": {
+    "text": {
+      "color": "rgba(26,30,33,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(26,30,33,1)"
+    }
+  },
+  "link-dark:focus": {
+    "text": {
+      "color": "rgba(26,30,33,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(26,30,33,1)"
+    }
+  },
+  "link-body-emphasis": {
+    "text": {
+      "color": "rgba(0,0,0,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(0,0,0,1)"
+    }
+  },
+  "link-body-emphasis:hover": {
+    "text": {
+      "color": "rgba(0,0,0,0.75)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(0,0,0,0.75)"
+    }
+  },
+  "link-body-emphasis:focus": {
+    "text": {
+      "color": "rgba(0,0,0,0.75)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(0,0,0,0.75)"
+    }
+  },
   "placeholders": {
     "placeholders": {
       "color": "rgba(33,37,41,1)",

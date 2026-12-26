@@ -65,6 +65,13 @@ const EVENTS = {
   active: ['onPressIn', 'onPressOut'],
 } as const;
 
+// The component is wrapped with memo, but the elements have the inner type.
+const PressableType = (Pressable as unknown as { type: React.ComponentType })
+  .type;
+
+// Texts and views have no states on native.
+const STATELESS = /^(a$|alert-link|link-|page-link$|pagination$|table-active)/;
+
 // The focus ring is only visible on web.
 const hasState = (state: State): state is keyof typeof EVENTS =>
   state in EVENTS;
@@ -108,9 +115,10 @@ describe.each(['light', 'dark'] as const)('%s theme', (mode) => {
             .filter((state) => state === 'default' || hasState(state))
             .flatMap((state) => {
               const events = hasState(state) ? EVENTS[state] : null;
-              const pressable = renderer.root.findAllByType(Pressable)[0];
+              const pressable = renderer.root.findAllByType(PressableType)[0];
 
               if (events && !pressable) {
+                expect(item.name).toMatch(STATELESS);
                 return [];
               }
 

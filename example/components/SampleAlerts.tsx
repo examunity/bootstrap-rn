@@ -8,7 +8,10 @@ import {
   Col,
   Code,
   Card,
+  Paragraph,
+  CloseButton,
 } from 'bootstrap-rn';
+import Sample from './Sample';
 
 const cardmargin = 'mb-3';
 
@@ -123,6 +126,16 @@ function SampleAlerts() {
           </Code>
         </Card.Footer>
       </Card>
+
+      <Sample title="Heading, link and close button">
+        <Alert color="success" dismissible>
+          <Alert.Heading>Well done!</Alert.Heading>
+          <Paragraph styleName="mb-0">
+            Text with <Alert.Link>a link</Alert.Link>.
+          </Paragraph>
+          <CloseButton />
+        </Alert>
+      </Sample>
     </>
   );
 }

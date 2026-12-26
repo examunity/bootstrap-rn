@@ -2107,6 +2107,210 @@
       "line-height": "24px"
     }
   },
+  "navbar-nav-scroll ": {
+    "nav": {
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "link": {
+      "padding-top": "8px",
+      "padding-bottom": "8px",
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "navbar-nav-scroll navbar-expand": {
+    "nav": {
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "link": {
+      "padding-top": "8px",
+      "padding-right": "8px",
+      "padding-bottom": "8px",
+      "padding-left": "8px",
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "navbar-nav-scroll navbar-expand-sm@xs": {
+    "nav": {
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "link": {
+      "padding-top": "8px",
+      "padding-bottom": "8px",
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "navbar-nav-scroll navbar-expand-sm@sm": {
+    "nav": {
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "link": {
+      "padding-top": "8px",
+      "padding-right": "8px",
+      "padding-bottom": "8px",
+      "padding-left": "8px",
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "navbar-nav-scroll navbar-expand-md@sm": {
+    "nav": {
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "link": {
+      "padding-top": "8px",
+      "padding-bottom": "8px",
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "navbar-nav-scroll navbar-expand-md@md": {
+    "nav": {
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "link": {
+      "padding-top": "8px",
+      "padding-right": "8px",
+      "padding-bottom": "8px",
+      "padding-left": "8px",
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "navbar-nav-scroll navbar-expand-lg@md": {
+    "nav": {
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "link": {
+      "padding-top": "8px",
+      "padding-bottom": "8px",
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "navbar-nav-scroll navbar-expand-lg@lg": {
+    "nav": {
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "link": {
+      "padding-top": "8px",
+      "padding-right": "8px",
+      "padding-bottom": "8px",
+      "padding-left": "8px",
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "navbar-nav-scroll navbar-expand-xl@lg": {
+    "nav": {
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "link": {
+      "padding-top": "8px",
+      "padding-bottom": "8px",
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "navbar-nav-scroll navbar-expand-xl@xl": {
+    "nav": {
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "link": {
+      "padding-top": "8px",
+      "padding-right": "8px",
+      "padding-bottom": "8px",
+      "padding-left": "8px",
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "navbar-nav-scroll navbar-expand-xxl@xl": {
+    "nav": {
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "link": {
+      "padding-top": "8px",
+      "padding-bottom": "8px",
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "navbar-nav-scroll navbar-expand-xxl@xxl": {
+    "nav": {
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "link": {
+      "padding-top": "8px",
+      "padding-right": "8px",
+      "padding-bottom": "8px",
+      "padding-left": "8px",
+      "color": "rgba(0,0,0,0.65)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
   "navbar offcanvas navbar-expand": {
     "offcanvas": {
       "color": "rgba(33,37,41,1)",

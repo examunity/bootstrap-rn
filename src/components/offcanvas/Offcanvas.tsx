@@ -16,7 +16,7 @@ import Breakpoint from '../Breakpoint';
 import NavbarContext from '../navbar/NavbarContext';
 import BackdropHandler from '../helpers/BackdropHandler';
 import useOffcanvas from './useOffcanvas';
-import OffcanvasContext from './OffcanvasContext';
+import OffcanvasContext, { OffcanvasExpand } from './OffcanvasContext';
 import OffcanvasHeader from './OffcanvasHeader';
 import OffcanvasTitle from './OffcanvasTitle';
 import OffcanvasBody from './OffcanvasBody';
@@ -26,6 +26,9 @@ export interface OffcanvasProps extends ViewProps {
   placement?: 'top' | 'bottom' | 'start' | 'end';
   backdrop?: boolean | 'static';
   scroll?: boolean;
+  // Shows the content outside of the offcanvas from a breakpoint on. Inside of
+  // a navbar the breakpoint of the navbar is used.
+  expand?: OffcanvasExpand;
   onClose?: () => void;
 }
 
@@ -146,6 +149,7 @@ function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
     placement = 'top',
     backdrop = true,
     scroll = false,
+    expand,
     onClose: handleClose,
     style,
     textStyle,
@@ -161,7 +165,7 @@ function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
 
   const insets = useSafeAreaInsets();
 
-  const offcanvas = useOffcanvas();
+  const offcanvas = useOffcanvas(navbar ? undefined : expand);
 
   const backdropClasses = getStyles(styles, ['.offcanvas-backdrop']);
   const classes = getStyles(styles, [
@@ -189,6 +193,25 @@ function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
       {children}
     </View>
   );
+
+  if (!navbar && expand) {
+    const expandedElement = (
+      <View {...elementProps} ref={ref} style={style} textStyle={textStyle}>
+        <OffcanvasContext.Provider value={offcanvas}>
+          {children}
+        </OffcanvasContext.Provider>
+      </View>
+    );
+
+    if (Platform.OS !== 'web') {
+      if (media.up(expand)) {
+        return expandedElement;
+      }
+    } else if (getViewport() === null || !visible || media.up(expand)) {
+      // See the expanded navbar below.
+      return <Breakpoint up={expand}>{expandedElement}</Breakpoint>;
+    }
+  }
 
   // Render children without modal for expanded navbar.
   if (navbar?.expand === true) {

@@ -72,10 +72,37 @@ export default function measure({
     return { 'text-decoration-line': 'none' };
   };
 
+  const getChannels = (color: string) => {
+    const [r, g, b, a = 1] = (color.split(')')[0].match(/[\d.]+/g) ?? []).map(
+      Number,
+    );
+    return { rgb: [r, g, b], a };
+  };
+
+  // Tables use an inset shadow to color their cells on top of the background.
+  // Returns the visible color.
+  const getBackground = (style: CSSStyleDeclaration): Styles => {
+    const { backgroundColor, boxShadow } = style;
+
+    if (!boxShadow.endsWith(' 0px 0px 0px 9999px inset')) {
+      return { 'background-color': backgroundColor, 'box-shadow': boxShadow };
+    }
+
+    const background = getChannels(backgroundColor);
+    const shadow = getChannels(boxShadow);
+    const channels = background.rgb.map((channel, i) =>
+      Math.round(channel * (1 - shadow.a) + shadow.rgb[i] * shadow.a),
+    );
+
+    return {
+      'background-color': `rgb(${channels.join(', ')})`,
+      'box-shadow': 'none',
+    };
+  };
+
   const getBoxStyles = (style: CSSStyleDeclaration): Styles => {
     const result: Styles = {
-      'background-color': style.backgroundColor,
-      'box-shadow': style.boxShadow,
+      ...getBackground(style),
       opacity: style.opacity,
     };
 

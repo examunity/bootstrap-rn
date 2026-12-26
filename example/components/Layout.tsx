@@ -45,6 +45,12 @@ function Layout({ mode, onToggleMode }: LayoutProps) {
               <ListGroup.ItemAction to="/forms">
                 <Text>Forms</Text>
               </ListGroup.ItemAction>
+              <ListGroup.ItemAction to="/form-layouts">
+                <Text>Form layouts</Text>
+              </ListGroup.ItemAction>
+              <ListGroup.ItemAction to="/accordion">
+                <Text>Accordion</Text>
+              </ListGroup.ItemAction>
               <ListGroup.ItemAction to="/alerts">
                 <Text>Alerts</Text>
               </ListGroup.ItemAction>
@@ -63,6 +69,9 @@ function Layout({ mode, onToggleMode }: LayoutProps) {
               <ListGroup.ItemAction to="/cards">
                 <Text>Cards</Text>
               </ListGroup.ItemAction>
+              <ListGroup.ItemAction to="/carousel">
+                <Text>Carousel</Text>
+              </ListGroup.ItemAction>
               <ListGroup.ItemAction to="/collapse">
                 <Text>Collapse</Text>
               </ListGroup.ItemAction>
@@ -71,6 +80,9 @@ function Layout({ mode, onToggleMode }: LayoutProps) {
               </ListGroup.ItemAction>
               <ListGroup.ItemAction to="/grid">
                 <Text>Grid</Text>
+              </ListGroup.ItemAction>
+              <ListGroup.ItemAction to="/helpers">
+                <Text>Helpers</Text>
               </ListGroup.ItemAction>
               <ListGroup.ItemAction to="/images">
                 <Text>Images</Text>
@@ -104,6 +116,9 @@ function Layout({ mode, onToggleMode }: LayoutProps) {
               </ListGroup.ItemAction>
               <ListGroup.ItemAction to="/spinners">
                 <Text>Spinners</Text>
+              </ListGroup.ItemAction>
+              <ListGroup.ItemAction to="/table">
+                <Text>Table</Text>
               </ListGroup.ItemAction>
               <ListGroup.ItemAction to="/toasts">
                 <Text>Toasts</Text>

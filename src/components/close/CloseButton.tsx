@@ -3,6 +3,7 @@ import css from '../../style/css';
 import { getStyles } from '../../utils';
 import StyleSheet from '../../style/StyleSheet';
 import Pressable, { PressableProps, PressableRef } from '../Pressable';
+import AlertContext from '../alert/AlertContext';
 import ModalContext from '../modal/ModalContext';
 import OffcanvasContext from '../offcanvas/OffcanvasContext';
 import useMedia from '../../hooks/useMedia';
@@ -61,6 +62,22 @@ const styles = StyleSheet.create({
     user-select: none;
     opacity: $btn-close-disabled-opacity;
   `,
+  // Alert styles
+  '.alert-dismissible .btn-close': css`
+    $padding-y: $alert-padding-y * 1.25;
+    $additional-width: $alert-padding-x * 2;
+    $additional-height: $padding-y * 2;
+
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2; // $stretched-link-z-index + 1
+    padding: $padding-y $alert-padding-x;
+
+    // Workaround for missing box-sizing in react native.
+    width: $btn-close-width + $additional-width;
+    height: $btn-close-height + $additional-height;
+  `,
   // Modal styles
   '.modal-header .btn-close': css`
     padding: $modal-header-padding-y * 0.5 $modal-header-padding-x * 0.5;
@@ -100,12 +117,15 @@ function CloseButton(
 
   const media = useMedia();
 
+  const alert = useContext(AlertContext);
   const modal = useContext(ModalContext);
   const offcanvas = useContext(OffcanvasContext);
 
   const classes = getStyles(styles, [
     '.btn-close',
     disabled && '.btn-close.disabled',
+    // Alert styles
+    alert?.dismissible && '.alert-dismissible .btn-close',
     // Modal styles
     modal && '.modal-header .btn-close',
     // Offcanvas styles

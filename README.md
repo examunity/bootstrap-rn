@@ -4,7 +4,7 @@ Bootstrap RN is a design framework for React Native. The library is inspired by 
 
 ## Bootstrap version
 
-Bootstrap RN follows Bootstrap **5.3.9**. Variables, maps and utilities are generated from the Sass files of Bootstrap. Not all components of Bootstrap exist yet, see [test/bootstrap/missing.ts](test/bootstrap/missing.ts) for the missing ones.
+Bootstrap RN follows Bootstrap **5.3.9**. Variables, maps and utilities are generated from the Sass files of Bootstrap. All components of Bootstrap are available, except the color input and Scrollspy. The few classes without a counterpart are listed with a reason in [test/bootstrap/missing.ts](test/bootstrap/missing.ts).
 
 ## Dark theme
 
@@ -43,6 +43,11 @@ The styles are the same as in Bootstrap as far as React Native supports them. Kn
 
 - Box shadows, and with them focus rings, are only supported on web.
 - Inputs have no validation icons.
+- There is no color input, as React Native has none, and no Scrollspy, which has no styles of its own and only follows the scroll position with JavaScript.
+- All columns of a table have the same width. Set `flex` or `width` on the cells of a column to change it. A `responsive` table needs a `minWidth`, otherwise its columns shrink instead of scrolling.
+- Images don't get their height from the file. Set a size, or an `aspectRatio` together with `fluid`.
+- Most components change without a transition, e.g. an accordion opens at once. Carousels, placeholders, striped progress bars and spinners are animated.
+- The `wave` animation of placeholders is drawn with the background color of the body on iOS and Android, so it is visible on other backgrounds.
 - React Native has no `em` and `vh` units, so these sizes are calculated from the font size or fixed.
 - There are no CSS variables. Override the variables of the theme instead.
 

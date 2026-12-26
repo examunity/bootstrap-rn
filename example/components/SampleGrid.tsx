@@ -9,6 +9,7 @@ import {
   View,
   Card,
 } from 'bootstrap-rn';
+import Sample from './Sample';
 
 const exampleCode =
   '<>\n' +
@@ -190,6 +191,34 @@ function SampleGrid() {
           <Code styleName="text-warning">{exampleCode}</Code>
         </Card.Footer>
       </Card>
+
+      <Sample title="Equal columns, offsets and gutters">
+        <Row styleName="mb-3">
+          <Col styleName="border">
+            <Text>Equal</Text>
+          </Col>
+          <Col styleName="border">
+            <Text>Equal</Text>
+          </Col>
+          <Col styleName="border">
+            <Text>Equal</Text>
+          </Col>
+        </Row>
+        <Row styleName="mb-3">
+          <Col size={4} offset={4} styleName="border">
+            <Text>Offset 4</Text>
+          </Col>
+        </Row>
+        <Row cols={1} colsMd={3} gutter={3}>
+          {[1, 2, 3, 4, 5, 6].map((item) => (
+            <Col key={item}>
+              <View styleName="border p-2">
+                <Text>{item}</Text>
+              </View>
+            </Col>
+          ))}
+        </Row>
+      </Sample>
     </>
   );
 }

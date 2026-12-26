@@ -60,6 +60,7 @@ const SIZES = {
   md: 'sizeMd',
   lg: 'sizeLg',
   xl: 'sizeXl',
+  xxl: 'sizeXxl',
 } as const;
 
 const ranges = viewports.flatMap((lower, i) =>

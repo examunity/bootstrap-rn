@@ -12,6 +12,7 @@ import {
   Code,
   Card,
 } from 'bootstrap-rn';
+import Sample from './Sample';
 
 const styles = StyleSheet.create({
   progressContainer: css`
@@ -122,6 +123,17 @@ function SampleProgress() {
           <Code styleName="text-warning">{exampleCode}</Code>
         </Card.Footer>
       </Card>
+
+      <Sample title="Striped and animated">
+        <Progress styleName="mb-3">
+          <Progress.Bar value={25} striped />
+        </Progress>
+        <Progress styleName="mb-3">
+          <Progress.Bar value={75} striped animated styleName="bg-success">
+            75%
+          </Progress.Bar>
+        </Progress>
+      </Sample>
     </>
   );
 }

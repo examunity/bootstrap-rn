@@ -10,9 +10,14 @@ import {
   Radio,
   Switch,
   Text,
+  View,
 } from '../../../src';
 import type { InputProps, PickerProps } from '../../../src';
-import { borderRadii, focusRingDifference } from '../helpers';
+import {
+  borderRadii,
+  focusRingDifference,
+  nativeInputDifference,
+} from '../helpers';
 import type { Case, CaseFile } from '../types';
 
 const FOCUS: Case['states'] = ['focus'];
@@ -182,6 +187,59 @@ const file: CaseFile = {
         </FormLabel>
       ),
     },
+    ...sizes.map((size): Case => ({
+      name: `form-control-plaintext ${size ?? ''}`,
+      html: `<input readonly class="form-control-plaintext ${
+        size ? `form-control-${size}` : ''
+      }" value="Text" data-testid="input">`,
+      element: <Input plaintext size={size} value="Text" testID="input" />,
+    })),
+    ...sizes.map((size): Case => ({
+      name: `col-form-label${size ? `-${size}` : ''}`,
+      html: `<label class="col-form-label ${
+        size ? `col-form-label-${size}` : ''
+      }" data-testid="label">Text</label>`,
+      inline: true,
+      element: (
+        <FormLabel column={size ?? true} testID="label">
+          <Text>Text</Text>
+        </FormLabel>
+      ),
+    })),
+    {
+      name: 'form-check-inline',
+      html: `
+        <div class="form-check form-check-inline" data-testid="check">
+          <input class="form-check-input" type="checkbox">
+          <label class="form-check-label">Text</label>
+        </div>
+      `,
+      properties: { check: ['margin-right', 'margin-bottom', 'min-height'] },
+      element: (
+        <FormCheck inline testID="check">
+          <Checkbox value={false} />
+          <FormCheck.Label>
+            <Text>Text</Text>
+          </FormCheck.Label>
+        </FormCheck>
+      ),
+    },
+    ...validations.map((state): Case => ({
+      name: `${state}-tooltip`,
+      html: `
+        <div style="position: relative; height: 40px">
+          <div class="is-${state}"></div>
+          <div class="${state}-tooltip" data-testid="tooltip">Text</div>
+        </div>
+      `,
+      element: (
+        <View style={{ height: 40 }}>
+          <Feedback type={state} tooltip testID="tooltip">
+            Text
+          </Feedback>
+        </View>
+      ),
+    })),
     {
       name: 'form-text',
       html: `<div class="form-text" data-testid="text">Text</div>`,
@@ -215,15 +273,7 @@ const file: CaseFile = {
       reason: 'Not all supported React Native versions have percentage radii.',
     },
   ],
-  nativeDifferences: [
-    {
-      property: 'line-height',
-      cases: /^form-control/,
-      part: /^input$/,
-      reason:
-        'A line height moves the text of inputs on iOS, so it is only set for multiline inputs.',
-    },
-  ],
+  nativeDifferences: [nativeInputDifference],
 };
 
 export default file;

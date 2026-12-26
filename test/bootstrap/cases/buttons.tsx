@@ -103,6 +103,52 @@ const file: CaseFile = {
     group('btn-group-sm', 'btn-group-sm', 'sm'),
     group('btn-group-lg', 'btn-group-lg', 'lg'),
     {
+      name: 'btn-group-vertical',
+      inline: true,
+      html: `
+        <div class="btn-group-vertical">
+          <button class="btn btn-primary" data-testid="first">First</button>
+          <button class="btn btn-primary" data-testid="second">Longer button</button>
+          <button class="btn btn-primary active" data-testid="last">Last</button>
+        </div>
+      `,
+      element: (
+        <ButtonGroup vertical>
+          <Button testID="first">
+            <Text>First</Text>
+          </Button>
+          <Button testID="second">
+            <Text>Longer button</Text>
+          </Button>
+          <Button active testID="last">
+            <Text>Last</Text>
+          </Button>
+        </ButtonGroup>
+      ),
+    },
+    ...([undefined, 'sm', 'lg'] as const).map((size): Case => {
+      const className = size ? `btn-${size}` : '';
+
+      return {
+        name: `dropdown-toggle-split ${className}`,
+        inline: true,
+        html: `
+          <div class="btn-group">
+            <button class="btn btn-primary ${className}" data-testid="button">Text</button>
+            <button class="btn btn-primary ${className} dropdown-toggle dropdown-toggle-split" data-testid="toggle"><span class="visually-hidden">Toggle</span></button>
+          </div>
+        `,
+        element: (
+          <ButtonGroup>
+            <Button size={size} testID="button">
+              <Text>Text</Text>
+            </Button>
+            <Button size={size} split testID="toggle" />
+          </ButtonGroup>
+        ),
+      };
+    }),
+    {
       name: 'btn-toolbar',
       html: `
         <div class="btn-toolbar" data-testid="toolbar">
@@ -122,7 +168,15 @@ const file: CaseFile = {
       ),
     },
   ],
-  differences: [{ ...focusRingDifference, cases: /^btn-link$/ }],
+  differences: [
+    { ...focusRingDifference, cases: /^btn-link$/ },
+    {
+      property: 'width',
+      cases: /^dropdown-toggle-split btn-lg$/,
+      part: /^toggle$/,
+      reason: 'The caret has the same size in all buttons.',
+    },
+  ],
 };
 
 export default file;

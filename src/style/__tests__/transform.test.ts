@@ -182,6 +182,27 @@ describe('transform', () => {
       });
     });
 
+    it('does not subtract negative values of a list', () => {
+      expect(declarations('margin: 0 -8px;')).toEqual({
+        marginTop: 0,
+        marginRight: -8,
+        marginBottom: 0,
+        marginLeft: -8,
+      });
+      expect(declarations('margin-top: 10px - 8px;')).toEqual({ marginTop: 2 });
+      expect(declarations('margin-top: 10px-8px;')).toEqual({ marginTop: 2 });
+    });
+
+    it('keeps the order of transforms', () => {
+      expect(
+        declarations(
+          'transform: scale(0.85) translateY(-0.5rem)\n rotate(45deg);',
+        ),
+      ).toEqual({
+        transform: [{ scale: 0.85 }, { translateY: -8 }, { rotate: '45deg' }],
+      });
+    });
+
     it('ignores box shadows on native', () => {
       expect(run('box-shadow: 0 0 1px red;')).toEqual([]);
     });

@@ -1,10 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
+import type { BlurEvent, FocusEvent } from 'react-native';
 import StyleSheet from '../../style/StyleSheet';
 import css from '../../style/css';
 import TextInput, { TextInputProps, TextInputRef } from '../TextInput';
 import { getStyles, each } from '../../utils';
 import useModifier from '../../hooks/useModifier';
 import { FORM_VALIDATION_STATES } from '../../theme/proxies';
+import useFloatingLabel from './useFloatingLabel';
+import useInputGroup from './useInputGroup';
 import type {
   FormValidationState,
   ThemeVariables,
@@ -20,6 +23,8 @@ export interface InputProps extends UseFormFieldProps, TextInputProps {
   invalid?: boolean;
   readOnly?: boolean;
   selectTextOnFocus?: boolean;
+  // Shows a read only value as plain text.
+  plaintext?: boolean;
 }
 
 // Known issues:
@@ -153,6 +158,53 @@ const styles = StyleSheet.create({
       line-height: $input-font-size-lg * $line-height-base; // added for bootstrap-rn
     }
   `,
+  '.form-control-plaintext': css`
+    // display: block;
+    width: 100%;
+    min-height: $input-height; // added for bootstrap-rn
+    padding: $input-padding-y 0;
+    margin-bottom: 0; // match inputs if this class comes on inputs with default margins
+    font-family: $input-font-family; // added for bootstrap-rn
+    font-size: $input-font-size; // added for bootstrap-rn
+    font-weight: $input-font-weight; // added for bootstrap-rn
+    @include platform(web) {
+      line-height: $input-font-size * $input-line-height;
+    }
+    color: $input-plaintext-color;
+    background-color: transparent;
+    border: 0 solid transparent;
+    border-top-width: $input-border-width;
+    border-bottom-width: $input-border-width;
+
+    &:focus {
+      @include platform(web) {
+        outline-style: none; // outline: 0;
+      }
+    }
+  `,
+  '.form-control-plaintext.form-control-sm': css`
+    padding-right: 0;
+    padding-left: 0;
+  `,
+  '.form-control-plaintext.form-control-lg': css`
+    padding-right: 0;
+    padding-left: 0;
+  `,
+  '.form-floating > .form-control': css`
+    height: $form-floating-height;
+    min-height: $form-floating-height;
+    padding: $form-floating-padding-y $form-floating-padding-x;
+    @include platform(web) {
+      line-height: $input-font-size * $form-floating-line-height;
+    }
+  `,
+  '.form-floating > textarea.form-control': css`
+    line-height: $input-font-size * $form-floating-line-height; // added for bootstrap-rn
+  `,
+  '.form-floating > .form-control:not(:placeholder-shown)': css`
+    padding-top: $form-floating-input-padding-t;
+    padding-bottom: $form-floating-input-padding-b;
+  `,
   ...each(FORM_VALIDATION_STATES, (state, data: FormValidationState) => ({
     [`.form-control:${state}`]: css`
       border-color: ${(t: ThemeVariables) => data(t).color};
@@ -176,20 +228,41 @@ function Input(props: InputProps & React.RefAttributes<TextInputRef>) {
 
   const {
     ref,
-    size,
+    size: inputSize,
+    onFocus,
+    onBlur,
+    onChangeText,
     placeholderTextColor = StyleSheet.value('input-placeholder-color'),
     multiline = false,
     disabled = false,
     valid = false,
     invalid = false,
-    readOnly = false,
+    plaintext = false,
+    readOnly = plaintext,
     selectTextOnFocus = false,
     style,
     ...elementProps
   } = modifierProps;
 
+  const { value, defaultValue, autoFocus = false } = elementProps;
+
+  const [focused, setFocused] = useState(autoFocus);
+  const [text, setText] = useState(defaultValue ?? '');
+
+  const floating = plaintext || focused || (value ?? text) !== '';
+
+  const floatingLabel = useFloatingLabel({
+    floating,
+    multiline,
+    disabled,
+    plaintext,
+  });
+
+  const { size: groupSize, classes: groupClasses } = useInputGroup('input');
+  const size = inputSize ?? groupSize;
+
   const classes = getStyles(styles, [
-    '.form-control',
+    plaintext ? '.form-control-plaintext' : '.form-control',
     disabled && '.form-control.disabled',
     size === 'sm' && '.form-control-sm',
     size === 'lg' && '.form-control-lg',
@@ -199,20 +272,42 @@ function Input(props: InputProps & React.RefAttributes<TextInputRef>) {
     multiline && 'textarea.form-control',
     multiline && size === 'sm' && 'textarea.form-control-sm',
     multiline && size === 'lg' && 'textarea.form-control-lg',
+    plaintext && size && `.form-control-plaintext.form-control-${size}`,
+    floatingLabel && '.form-floating > .form-control',
+    floatingLabel && multiline && '.form-floating > textarea.form-control',
+    floatingLabel &&
+      floating &&
+      '.form-floating > .form-control:not(:placeholder-shown)',
     valid && '.form-control:valid',
     invalid && '.form-control:invalid',
   ]);
 
   return (
     <TextInput
+      aria-label={floatingLabel?.label}
       {...elementProps}
       ref={ref}
-      placeholderTextColor={placeholderTextColor}
+      onFocus={(event: FocusEvent) => {
+        setFocused(true);
+        onFocus?.(event);
+      }}
+      onBlur={(event: BlurEvent) => {
+        setFocused(false);
+        onBlur?.(event);
+      }}
+      onChangeText={(nextText: string) => {
+        setText(nextText);
+        onChangeText?.(nextText);
+      }}
+      // The floating label is shown instead of the placeholder.
+      placeholderTextColor={
+        floatingLabel ? 'transparent' : placeholderTextColor
+      }
       multiline={multiline}
       disabled={disabled}
       readOnly={disabled ? true : readOnly}
       selectTextOnFocus={disabled ? false : selectTextOnFocus}
-      style={[classes, style]}
+      style={[classes, groupClasses, style]}
     />
   );
 }

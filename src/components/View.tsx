@@ -19,37 +19,41 @@ export interface ViewProps extends Omit<BaseViewProps, 'style'> {
   styleName?: StyleName;
 }
 
-function View(props: ViewProps & React.RefAttributes<ViewRef>) {
-  const { ref, children, style, textStyle, styleName, ...elementProps } = props;
+export const createView = (Component: React.ElementType) =>
+  function View(props: ViewProps & React.RefAttributes<ViewRef>) {
+    const { ref, children, style, textStyle, styleName, ...elementProps } =
+      props;
 
-  const media = useMedia();
-  const context = useContext(TextStyleContext);
-  const inherited = getViewTextContext(context);
+    const media = useMedia();
+    const context = useContext(TextStyleContext);
+    const inherited = getViewTextContext(context);
 
-  const resolveStyle = useStyle(style, styleName);
-  const resolveTextStyle = useStyle([inherited.style, textStyle]);
+    const resolveStyle = useStyle(style, styleName);
+    const resolveTextStyle = useStyle([inherited.style, textStyle]);
 
-  const hasTextStyle = inherited.required || textStyle;
+    const hasTextStyle = inherited.required || textStyle;
 
-  const contextValue = useMemo(
-    () => ({
-      style: resolveTextStyle({ media }),
-      hasTextAncestor: inherited.hasTextAncestor,
-    }),
-    [resolveTextStyle, media, inherited.hasTextAncestor],
-  );
+    const contextValue = useMemo(
+      () => ({
+        style: resolveTextStyle({ media }),
+        hasTextAncestor: inherited.hasTextAncestor,
+      }),
+      [resolveTextStyle, media, inherited.hasTextAncestor],
+    );
 
-  return (
-    <BaseView {...elementProps} ref={ref} style={resolveStyle({ media })}>
-      {hasTextStyle ? (
-        <TextStyleContext.Provider value={contextValue}>
-          {children}
-        </TextStyleContext.Provider>
-      ) : (
-        children
-      )}
-    </BaseView>
-  );
-}
+    return (
+      <Component {...elementProps} ref={ref} style={resolveStyle({ media })}>
+        {hasTextStyle ? (
+          <TextStyleContext.Provider value={contextValue}>
+            {children}
+          </TextStyleContext.Provider>
+        ) : (
+          children
+        )}
+      </Component>
+    );
+  };
+
+const View = createView(BaseView);
 
 export default View;

@@ -10,6 +10,7 @@ import {
   View,
   Card,
 } from 'bootstrap-rn';
+import Sample from './Sample';
 
 const exampleCode =
   '<>\n' +
@@ -192,6 +193,30 @@ function SampleListGroup() {
           <Code styleName="text-warning">{exampleCodeAction}</Code>
         </Card.Footer>
       </Card>
+
+      <Sample title="Numbered and horizontal">
+        <ListGroup numbered styleName="mb-3">
+          {['First', 'Second', 'Third'].map((name) => (
+            <ListGroup.Item key={name}>
+              <Text>{name}</Text>
+            </ListGroup.Item>
+          ))}
+        </ListGroup>
+        <ListGroup horizontal styleName="mb-3">
+          {['First', 'Second', 'Third'].map((name) => (
+            <ListGroup.Item key={name} active={name === 'Second'}>
+              <Text>{name}</Text>
+            </ListGroup.Item>
+          ))}
+        </ListGroup>
+        <ListGroup horizontal="md">
+          {['First', 'Second', 'Third'].map((name) => (
+            <ListGroup.ItemAction key={name}>
+              <Text>{name}</Text>
+            </ListGroup.ItemAction>
+          ))}
+        </ListGroup>
+      </Sample>
     </>
   );
 }

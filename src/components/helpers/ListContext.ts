@@ -2,6 +2,8 @@ import React from 'react';
 
 type ListContextProps = {
   nth: (value: number) => boolean;
+  // Position in the list, starting with 1.
+  position: number;
   first: boolean;
   last: boolean;
   length: number;

@@ -92,6 +92,8 @@ export type StyleUtility = {
 export type FormValidationState = (t: ThemeVariables) => {
   color: string;
   icon: string;
+  'tooltip-color': string;
+  'tooltip-bg-color': string;
 };
 
 // Overlay

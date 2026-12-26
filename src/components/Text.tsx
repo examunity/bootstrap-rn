@@ -31,6 +31,7 @@ export interface TextProps extends Omit<BaseTextProps, 'style'> {
   mark?: boolean;
   bold?: boolean;
   italic?: boolean;
+  initialism?: boolean;
   style?: StyleProp<ExtendedTextStyle>;
   styleName?: StyleName;
 }
@@ -56,6 +57,11 @@ const styles = StyleSheet.create({
     padding: $mark-padding;
     background-color: $mark-bg;
   `,
+  '.initialism': css`
+    font-size: $initialism-font-size;
+    line-height: $initialism-font-size * $line-height-base; // added for bootstrap-rn
+    text-transform: uppercase;
+  `,
 });
 
 const getStyleName = (styleName?: StyleName, color?: ThemeColors) => {
@@ -71,6 +77,7 @@ function Text(props: TextProps & React.RefAttributes<TextRef>) {
     color, // will be deprecated soon
     bold = false,
     italic = false,
+    initialism = false,
     mark = false,
     small = false,
     style,
@@ -86,6 +93,7 @@ function Text(props: TextProps & React.RefAttributes<TextRef>) {
     italic && 'italic',
     small && 'small',
     mark && 'mark',
+    initialism && '.initialism',
   ]);
 
   const resolveStyle = useStyle(

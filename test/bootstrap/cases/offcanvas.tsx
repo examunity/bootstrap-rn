@@ -1,15 +1,21 @@
 import React from 'react';
 import { CloseButton, Offcanvas, Text } from '../../../src';
-import { borderColors, closeDifference } from '../helpers';
+import {
+  borderColors,
+  breakpoints,
+  closeDifference,
+  getPrevious,
+} from '../helpers';
 import type { Case, CaseFile } from '../types';
 
 const placements = ['start', 'end', 'top', 'bottom'] as const;
 
 const file: CaseFile = {
-  cases: placements.map((placement): Case => ({
-    name: `offcanvas-${placement}`,
-    viewports: ['xs', 'xl'],
-    html: `
+  cases: [
+    ...placements.map((placement): Case => ({
+      name: `offcanvas-${placement}`,
+      viewports: ['xs', 'xl'],
+      html: `
         <div class="offcanvas-backdrop show" data-testid="backdrop"></div>
         <div class="offcanvas offcanvas-${placement} show" data-testid="offcanvas">
           <div class="offcanvas-header" data-testid="header">
@@ -21,19 +27,73 @@ const file: CaseFile = {
           </div>
         </div>
       `,
-    element: (
-      <Offcanvas placement={placement} visible testID="offcanvas">
-        <Offcanvas.Header testID="header">
-          <Offcanvas.Title testID="title">Title</Offcanvas.Title>
-          <CloseButton testID="close" />
-        </Offcanvas.Header>
-        <Offcanvas.Body>
-          <Text testID="text">Text</Text>
-        </Offcanvas.Body>
-      </Offcanvas>
-    ),
-    parts: { backdrop: 'offcanvas/-1/-1' },
-  })),
+      element: (
+        <Offcanvas placement={placement} visible testID="offcanvas">
+          <Offcanvas.Header testID="header">
+            <Offcanvas.Title testID="title">Title</Offcanvas.Title>
+            <CloseButton testID="close" />
+          </Offcanvas.Header>
+          <Offcanvas.Body>
+            <Text testID="text">Text</Text>
+          </Offcanvas.Body>
+        </Offcanvas>
+      ),
+      parts: { backdrop: 'offcanvas/-1/-1' },
+    })),
+    ...breakpoints.map((breakpoint): Case => ({
+      name: `offcanvas-${breakpoint}`,
+      viewports: [breakpoint],
+      html: `
+      <div class="offcanvas-${breakpoint} offcanvas-end" data-testid="offcanvas">
+        <div class="offcanvas-header" data-testid="header">
+          <h5 class="offcanvas-title">Title</h5>
+        </div>
+        <div class="offcanvas-body">
+          <div data-testid="text">Text</div>
+        </div>
+      </div>
+    `,
+      element: (
+        <Offcanvas expand={breakpoint} placement="end" testID="offcanvas">
+          <Offcanvas.Header testID="header">
+            <Offcanvas.Title>Title</Offcanvas.Title>
+          </Offcanvas.Header>
+          <Offcanvas.Body>
+            <Text testID="text">Text</Text>
+          </Offcanvas.Body>
+        </Offcanvas>
+      ),
+    })),
+    ...breakpoints.map((breakpoint): Case => ({
+      name: `offcanvas-${breakpoint} (collapsed)`,
+      viewports: [getPrevious(breakpoint)],
+      html: `
+      <div class="offcanvas-${breakpoint} offcanvas-end show" data-testid="offcanvas">
+        <div class="offcanvas-header" data-testid="header">
+          <h5 class="offcanvas-title">Title</h5>
+        </div>
+        <div class="offcanvas-body">
+          <div data-testid="text">Text</div>
+        </div>
+      </div>
+    `,
+      element: (
+        <Offcanvas
+          expand={breakpoint}
+          placement="end"
+          visible
+          testID="offcanvas"
+        >
+          <Offcanvas.Header testID="header">
+            <Offcanvas.Title>Title</Offcanvas.Title>
+          </Offcanvas.Header>
+          <Offcanvas.Body>
+            <Text testID="text">Text</Text>
+          </Offcanvas.Body>
+        </Offcanvas>
+      ),
+    })),
+  ],
   differences: [
     closeDifference,
     {

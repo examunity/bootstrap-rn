@@ -29,8 +29,10 @@ const DARK_DIFFERENCES = [
   'form-range-thumb-focus-box-shadow',
   'navbar-light-icon-color',
   'btn-link-focus-shadow-rgb',
-  // Uses the overridden btn-close-color.
+  // Use the overridden btn-close-color and carousel-control-color.
   'btn-close-bg',
+  'carousel-control-prev-icon-bg',
+  'carousel-control-next-icon-bg',
 ];
 
 // { spacers: { 1: '4px' } } => { 'spacers/1': '4px' }

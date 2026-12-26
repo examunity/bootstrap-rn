@@ -61,6 +61,19 @@ export const nativeDropdownDifference: Difference = {
     'The menu is positioned with JavaScript and hidden until it is measured.',
 };
 
+export const nativeInputDifference: Difference = {
+  property: 'line-height',
+  part: /^(input|single)$/,
+  reason:
+    'A line height moves the text of inputs on iOS, so it is only set for multiline inputs.',
+};
+
+export const nativeFloatingDifference: Difference = {
+  property: ['color', 'line-height'],
+  part: /^floating$/,
+  reason: 'The first text of the element is the input instead of the label.',
+};
+
 export const nativeShadowDifference: Difference = {
   property: 'box-shadow',
   reason: 'Box shadows are only supported on web.',

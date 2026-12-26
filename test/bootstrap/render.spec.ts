@@ -188,33 +188,7 @@ const openPages = async (
   return { pages, errors };
 };
 
-for (const mode of ['light', 'dark'] as const) {
-  for (const file of caseFileNames) {
-    test(`${file} (${mode})`, async ({ context }, { config }) => {
-      const { pages, errors } = await openPages(context, mode);
-      const { cases, differences } = await pages[1].evaluate(
-        (name) => window.api.getCases(name),
-        file,
-      );
-      const { styles, results } = await measureAll(pages, file, cases);
-
-      if (config.updateSnapshots !== 'none') {
-        writeStyles(file, mode, styles);
-      }
-
-      expect(errors).toEqual([]);
-      expect(
-        checkDifferences(results, differences.map(parseDifference), mode),
-        'Differences to Bootstrap',
-      ).toEqual([]);
-      expect(
-        readStyles(file, mode),
-        'Saved styles of Bootstrap (npm run test:render -- --update-snapshots)',
-      ).toEqual(styles);
-    });
-  }
-}
-
+// The slowest test is the first one, so that the others run at the same time.
 test('all styles and classes have a case', async ({ context }) => {
   test.slow();
 
@@ -244,3 +218,30 @@ test('all styles and classes have a case', async ({ context }) => {
     .soft(getMissingStyles(defined, used), 'Styles of bootstrap-rn')
     .toEqual([]);
 });
+
+for (const mode of ['light', 'dark'] as const) {
+  for (const file of caseFileNames) {
+    test(`${file} (${mode})`, async ({ context }, { config }) => {
+      const { pages, errors } = await openPages(context, mode);
+      const { cases, differences } = await pages[1].evaluate(
+        (name) => window.api.getCases(name),
+        file,
+      );
+      const { styles, results } = await measureAll(pages, file, cases);
+
+      if (config.updateSnapshots !== 'none') {
+        writeStyles(file, mode, styles);
+      }
+
+      expect(errors).toEqual([]);
+      expect(
+        checkDifferences(results, differences.map(parseDifference), mode),
+        'Differences to Bootstrap',
+      ).toEqual([]);
+      expect(
+        readStyles(file, mode),
+        'Saved styles of Bootstrap (npm run test:render -- --update-snapshots)',
+      ).toEqual(styles);
+    });
+  }
+}

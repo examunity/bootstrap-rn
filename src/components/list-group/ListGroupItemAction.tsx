@@ -7,9 +7,10 @@ import { getStyles, each } from '../../utils';
 import { THEME_COLORS, THEME_COLORS_BORDER_SUBTLE } from '../../theme/proxies';
 import useModifier from '../../hooks/useModifier';
 import useForcedContext from '../../hooks/useForcedContext';
-import { styles as baseStyles } from './ListGroupItem';
+import { getHorizontalClasses, styles as baseStyles } from './ListGroupItem';
 import ListContext from '../helpers/ListContext';
 import ListGroupContext from './ListGroupContext';
+import ListGroupItemContent from './ListGroupItemContent';
 import type { UseTabbableProps } from '../../types';
 
 export interface ListGroupItemActionProps
@@ -19,6 +20,7 @@ export interface ListGroupItemActionProps
 
 const actionStyles = StyleSheet.create({
   '.list-group-item-action': css`
+    flex-shrink: 1; // added for bootstrap-rn
     width: 100%; // For "<button>"s (anchors become 100% by default though)
 
     // Hover state
@@ -104,7 +106,7 @@ function ListGroupItemAction(
   } = modifierProps;
 
   const { first, last } = useForcedContext(ListContext);
-  const { flush } = useForcedContext(ListGroupContext);
+  const { flush, numbered, horizontal } = useForcedContext(ListGroupContext);
 
   const styles = { ...baseStyles, ...actionStyles };
 
@@ -118,6 +120,8 @@ function ListGroupItemAction(
     disabled && '.list-group-item.disabled',
     !first && '.list-group-item + .list-group-item',
     !first && active && '.list-group-item + .list-group-item.active',
+    numbered && '.list-group-numbered > .list-group-item',
+    ...getHorizontalClasses(horizontal, { first, last, active }),
     flush && '.list-group-item-flush',
     flush && last && '.list-group-item-flush:last-child',
     !first &&
@@ -158,7 +162,7 @@ function ListGroupItemAction(
       textStyle={[...textClasses, textStyle]}
       activeTextStyle={[...activeTextClasses, activeTextStyle]}
     >
-      {children}
+      <ListGroupItemContent>{children}</ListGroupItemContent>
     </Pressable>
   );
 }

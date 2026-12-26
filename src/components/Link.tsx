@@ -3,24 +3,43 @@ import type { MouseEvent } from 'react-native';
 import StyleSheet from '../style/StyleSheet';
 import css from '../style/css';
 import Text, { TextProps, TextRef } from './Text';
-import { getStyles } from '../utils';
+import { getStyles, each } from '../utils';
+import { THEME_COLORS } from '../theme/proxies';
+import { colorContrast, shadeColor, tintColor } from '../theme/functions';
+import { rgba } from '../style/functions';
 import useModifier from '../hooks/useModifier';
 import useAction, { UseActionProps } from '../hooks/useAction';
 import useMedia from '../hooks/useMedia';
 import useStyle from '../hooks/useStyle';
 import useInteractionState from '../hooks/useInteractionState';
 import { getRole } from './Pressable';
-import { UseActionableProps } from '../types';
+import type { StyleValue, ThemeVariables, UseActionableProps } from '../types';
 
 // We need to omit onPress here, because onPress can be null on UseActionableProps, but cannot be null on TextProps.
 export interface LinkProps
   extends
     Omit<UseActionProps, 'onPress'>,
     Omit<UseActionableProps, 'onPress'>,
-    TextProps {
+    Omit<TextProps, 'color'> {
+  color?: TextProps['color'] | 'body-emphasis';
   onMouseEnter?: (event?: MouseEvent) => void;
   onMouseLeave?: (event?: MouseEvent) => void;
 }
+
+type Value = (t: ThemeVariables) => StyleValue;
+
+const getHoverColor =
+  (value: Value): Value =>
+  (t) =>
+    (colorContrast(value)(t) === t['color-contrast-light']
+      ? shadeColor
+      : tintColor)(
+      value,
+      t['link-shade-percentage'],
+    )(t);
+
+const getEmphasisHoverColor: Value = (t) =>
+  rgba(t['body-emphasis-color'], 0.75);
 
 const styles = StyleSheet.create({
   link: css`
@@ -34,7 +53,38 @@ const styles = StyleSheet.create({
       text-decoration-line: $link-hover-decoration;
     }
   `,
+  ...each(THEME_COLORS, (color, value) => ({
+    [`.link-${color}`]: css`
+      color: ${value};
+      text-decoration-color: ${value};
+
+      &:hover {
+        color: ${getHoverColor(value)};
+        text-decoration-color: ${getHoverColor(value)};
+      }
+      &:focus {
+        color: ${getHoverColor(value)};
+        text-decoration-color: ${getHoverColor(value)};
+      }
+    `,
+  })),
+  '.link-body-emphasis': css`
+    color: $body-emphasis-color;
+    text-decoration-color: $body-emphasis-color;
+
+    &:hover {
+      color: ${getEmphasisHoverColor};
+      text-decoration-color: ${getEmphasisHoverColor};
+    }
+    &:focus {
+      color: ${getEmphasisHoverColor};
+      text-decoration-color: ${getEmphasisHoverColor};
+    }
+  `,
 });
+
+const isLinkColor = (color: LinkProps['color']) =>
+  !!color && (color in THEME_COLORS || color === 'body-emphasis');
 
 function Link(props: LinkProps & React.RefAttributes<TextRef>) {
   const modifierProps = useModifier('useActionable', props);
@@ -53,13 +103,17 @@ function Link(props: LinkProps & React.RefAttributes<TextRef>) {
     onHoverOut,
     onMouseEnter: handleMouseEnter = () => {},
     onMouseLeave: handleMouseLeave = () => {},
+    color,
     style,
     ...elementProps
   } = actionProps;
 
   const media = useMedia();
 
-  const classes = getStyles(styles, ['link']);
+  const classes = getStyles(styles, [
+    'link',
+    isLinkColor(color) && `.link-${color}`,
+  ]);
 
   const resolveStyle = useStyle([classes, style]);
 
@@ -86,6 +140,8 @@ function Link(props: LinkProps & React.RefAttributes<TextRef>) {
         handleMouseLeaveInteraction(event);
       }}
       ref={ref}
+      // Other colors have no hover state.
+      color={isLinkColor(color) ? undefined : (color as TextProps['color'])}
       role={getRole(actionProps)}
       accessible
       style={resolveStyle({

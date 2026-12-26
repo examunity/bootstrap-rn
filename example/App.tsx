@@ -30,6 +30,8 @@ import Layout from './components/Layout';
 import Content from './components/Content';
 import Forms from './components/Forms';
 import FormikForms from './components/FormikForms';
+import FormLayouts from './components/FormLayouts';
+import SampleAccordion from './components/SampleAccordion';
 import SampleAlerts from './components/SampleAlerts';
 import SampleBadges from './components/SampleBadges';
 import SampleButtons from './components/SampleButtons';
@@ -37,6 +39,7 @@ import SampleButtonGroup from './components/SampleButtonGroup';
 import SampleBreadcrumb from './components/SampleBreadcrumb';
 import SampleCards from './components/SampleCards';
 import SampleGrid from './components/SampleGrid';
+import SampleHelpers from './components/SampleHelpers';
 import SampleImages from './components/SampleImages';
 import SampleListGroup from './components/SampleListGroup';
 import SampleModal from './components/SampleModal';
@@ -47,10 +50,12 @@ import SamplePopovers from './components/SamplePopovers';
 import SampleProgress from './components/SampleProgress';
 import SamplePlaceholders from './components/SamplePlaceholders';
 import SampleSpinners from './components/SampleSpinners';
+import SampleTable from './components/SampleTable';
 import SampleToasts from './components/SampleToasts';
 import SampleTooltips from './components/SampleTooltips';
 import SampleOffcanvas from './components/SampleOffcanvas';
 import SampleDropdown from './components/SampleDropdown';
+import SampleCarousel from './components/SampleCarousel';
 import SampleCollapse from './components/SampleCollapse';
 import Utilities from './components/Utilities';
 import useLink from './hooks/useLink';
@@ -207,15 +212,19 @@ function App() {
               >
                 <Route index element={<Content />} />
                 <Route path="forms" element={<Forms />} />
+                <Route path="form-layouts" element={<FormLayouts />} />
+                <Route path="accordion" element={<SampleAccordion />} />
                 <Route path="alerts" element={<SampleAlerts />} />
                 <Route path="badges" element={<SampleBadges />} />
                 <Route path="breadcrumb" element={<SampleBreadcrumb />} />
                 <Route path="buttons" element={<SampleButtons />} />
                 <Route path="button-group" element={<SampleButtonGroup />} />
                 <Route path="cards" element={<SampleCards />} />
+                <Route path="carousel" element={<SampleCarousel />} />
                 <Route path="collapse" element={<SampleCollapse />} />
                 <Route path="dropdown" element={<SampleDropdown />} />
                 <Route path="grid" element={<SampleGrid />} />
+                <Route path="helpers" element={<SampleHelpers />} />
                 <Route path="images" element={<SampleImages />} />
                 <Route path="list-group" element={<SampleListGroup />} />
                 <Route path="modal" element={<SampleModal />} />
@@ -227,6 +236,7 @@ function App() {
                 <Route path="popovers" element={<SamplePopovers />} />
                 <Route path="progress" element={<SampleProgress />} />
                 <Route path="spinners" element={<SampleSpinners />} />
+                <Route path="table" element={<SampleTable />} />
                 <Route path="toasts" element={<SampleToasts />} />
                 <Route path="tooltips" element={<SampleTooltips />} />
                 <Route path="utilities" element={<Utilities />} />

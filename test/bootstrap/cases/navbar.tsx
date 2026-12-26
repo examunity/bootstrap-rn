@@ -182,6 +182,27 @@ const dropdown = (expand: Expand, viewports?: Case['viewports']): Case => ({
   ),
 });
 
+const scroll = (expand: Expand, viewports?: Case['viewports']): Case => ({
+  name: `navbar-nav-scroll ${getClassName(expand)}`,
+  viewports,
+  html: `
+    <nav class="navbar ${getClassName(expand)}">
+      <div class="navbar-nav navbar-nav-scroll" data-testid="nav">
+        <a class="nav-link" href="#" data-testid="link">Link</a>
+      </div>
+    </nav>
+  `,
+  element: (
+    <Navbar expand={expand}>
+      <Nav scrollable testID="nav">
+        <Nav.Link testID="link">
+          <Text>Link</Text>
+        </Nav.Link>
+      </Nav>
+    </Navbar>
+  ),
+});
+
 const offcanvas = (expand: Expand, viewports?: Case['viewports']): Case => ({
   name: `navbar offcanvas ${getClassName(expand)}`,
   viewports,
@@ -227,6 +248,11 @@ const file: CaseFile = {
     dropdown(true),
     ...breakpoints.map((breakpoint) =>
       dropdown(breakpoint, [getPrevious(breakpoint), breakpoint]),
+    ),
+    scroll(undefined),
+    scroll(true),
+    ...breakpoints.map((breakpoint) =>
+      scroll(breakpoint, [getPrevious(breakpoint), breakpoint]),
     ),
     offcanvas(true),
     ...breakpoints.map((breakpoint) => offcanvas(breakpoint, [breakpoint])),

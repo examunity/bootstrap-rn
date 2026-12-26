@@ -5,93 +5,28 @@ type Entry = { classes: RegExp; reason: string };
 // Classes of Bootstrap that bootstrap-rn doesn't have. Remove an entry after
 // adding a case for it.
 const missingClasses: Entry[] = [
-  // Components and variants that could be added.
-  {
-    classes: /^accordion|^collapsed$/,
-    reason: 'Accordion does not exist yet.',
-  },
-  {
-    classes: /^carousel|^pointer-event$/,
-    reason: 'Carousel does not exist yet.',
-  },
-  { classes: /^(table|caption-top)/, reason: 'Table does not exist yet.' },
-  {
-    classes: /^(input-group|has-validation)/,
-    reason: 'Input group does not exist yet.',
-  },
-  { classes: /^form-floating$/, reason: 'Floating labels do not exist yet.' },
-  { classes: /^form-range$/, reason: 'Range does not exist yet.' },
-  {
-    classes:
-      /^(form-control-(plaintext|color)|col-form-label|form-check-inline)/,
-    reason: 'These variants of the form components do not exist yet.',
-  },
-  {
-    classes: /^(in)?valid-tooltip$/,
-    reason: 'Validation tooltips do not exist yet.',
-  },
-  {
-    classes: /^card-(title|subtitle|text|link|img|group|header-)/,
-    reason: 'These parts of Card do not exist yet.',
-  },
-  {
-    classes: /^nav-(underline|fill|justified)$/,
-    reason: 'These variants of Nav do not exist yet.',
-  },
-  {
-    classes: /^navbar-nav-scroll$/,
-    reason: 'Scrolling of the navbar does not exist yet.',
-  },
-  {
-    classes: /^pagination-(sm|lg)$/,
-    reason: 'Pagination has no sizes yet.',
-  },
-  {
-    classes: /^progress-(stacked|bar-)/,
-    reason: 'These variants of Progress do not exist yet.',
-  },
-  {
-    classes: /^list-group-(numbered|horizontal)/,
-    reason: 'These variants of ListGroup do not exist yet.',
-  },
-  {
-    classes: /^alert-(heading|link|dismissible)$/,
-    reason: 'These parts of Alert do not exist yet.',
-  },
-  {
-    classes: /^modal-(fullscreen|xxl)/,
-    reason: 'These sizes of Modal do not exist yet.',
-  },
-  {
-    classes: /^offcanvas-(sm|md|lg|xl|xxl)$/,
-    reason: 'Responsive offcanvas exists only inside of Navbar.',
-  },
-  {
-    classes: /^(btn-group-vertical|dropdown-toggle-split)$/,
-    reason: 'These variants of ButtonGroup do not exist yet.',
-  },
-  {
-    classes: /^(dropup|dropdown)-center$/,
-    reason: 'Centered dropdowns do not exist yet.',
-  },
-  { classes: /^placeholder/, reason: 'Placeholder does not exist yet.' },
-  {
-    classes: /^(img|figure)/,
-    reason: 'Styles for images and figures do not exist yet.',
-  },
-  {
-    classes: /^(list-(unstyled|inline)|initialism|blockquote-footer)/,
-    reason: 'These text styles do not exist yet.',
-  },
-  {
-    classes: /^col(-(sm|md|lg|xl))?$|^col-xxl|^offset|^row-cols|^g[xy]?-/,
-    reason: 'Not supported by Row and Col yet.',
-  },
-  {
-    classes: /^(text-bg|link|icon-link|ratio|[hv]stack|vr$|bi$)/,
-    reason: 'These helpers do not exist yet.',
-  },
   // Different in React Native.
+  {
+    classes: /^form-control-color$/,
+    reason: 'React Native has no input for colors.',
+  },
+  {
+    classes: /^card-link$/,
+    reason: 'Adds only a space between links, use Stack with a gap instead.',
+  },
+  {
+    classes: /^(link-opacity|link-offset|link-underline)/,
+    reason:
+      'Requires custom properties. Use the style textDecorationLine or a color with an alpha channel.',
+  },
+  {
+    classes: /^(collapsed|accordion-collapse|pointer-event)$/,
+    reason: 'Selectors for JavaScript, replaced by props.',
+  },
+  {
+    classes: /^carousel-(dark|item-)/,
+    reason: 'Replaced by the dark theme and the animations of React Native.',
+  },
   {
     classes: /^(btn-check|btn-close-white|dropdown-menu-dark)$/,
     reason: 'Deprecated, or replaced by useToggle and the dark theme.',
@@ -142,8 +77,17 @@ const missingClasses: Entry[] = [
 // Styles of bootstrap-rn without a case.
 const missingStyles: Entry[] = [
   {
-    classes: /^\.(col$|col-(sm|md|lg|xl|xxl)$|col-xxl-|offset)/,
-    reason: 'Can not be used, as Col has no props for them yet.',
+    classes: /^\.table(-\w+)? > cell:hover|^\.icon-link-hover:hover/,
+    reason:
+      'Only in use while hovering, see the cases table-active and icon-link-hover.',
+  },
+  {
+    classes: /^\.offset-0$/,
+    reason: 'Bootstrap has no class for the default value.',
+  },
+  {
+    classes: /^\.form-range(:focus::thumb|::thumb:active)$/,
+    reason: 'The styles of the thumb can not be read from the browser.',
   },
   {
     classes: /^\.offcanvas-dialog|^\.form-switch\.form-check$/,

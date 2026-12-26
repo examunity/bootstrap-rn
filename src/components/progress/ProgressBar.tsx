@@ -6,9 +6,13 @@ import View, { ViewProps, ViewRef } from '../View';
 import { getStyles } from '../../utils';
 import useForcedContext from '../../hooks/useForcedContext';
 import ProgressContext from './ProgressContext';
+import ProgressStripes from './ProgressStripes';
 
 export interface ProgressBarProps extends ViewProps {
   value: number;
+  striped?: boolean;
+  // Animates the stripes.
+  animated?: boolean;
 }
 
 const styles = StyleSheet.create({
@@ -35,7 +39,16 @@ const getPercentage = (value: number, min: number, max: number) => {
 };
 
 function ProgressBar(props: ProgressBarProps & React.RefAttributes<ViewRef>) {
-  const { ref, children, value, style, textStyle, ...elementProps } = props;
+  const {
+    ref,
+    children,
+    value,
+    striped = false,
+    animated = false,
+    style,
+    textStyle,
+    ...elementProps
+  } = props;
 
   const { min, max } = useForcedContext(ProgressContext);
 
@@ -54,6 +67,7 @@ function ProgressBar(props: ProgressBarProps & React.RefAttributes<ViewRef>) {
       aria-valuemax={max}
       style={[classes, style, { width: `${getPercentage(value, min, max)}%` }]}
     >
+      {(striped || animated) && <ProgressStripes animated={animated} />}
       {children && <Text style={[textClasses, textStyle]}>{children}</Text>}
     </View>
   );

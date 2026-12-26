@@ -2,8 +2,7 @@ import { StyleSheet as BaseStyleSheet } from 'react-native';
 import type { ExtendedStyle, BaseStyle, ThemeVariables } from '../types';
 
 type StyleSourceEntry =
-  | ((theme: object, key: string) => ExtendedStyle)
-  | ExtendedStyle;
+  ((theme: object, key: string) => ExtendedStyle) | ExtendedStyle;
 
 type NamedExtendedStyles<T extends string> = {
   [K in T]: ExtendedStyle;

@@ -1,0 +1,42 @@
+{
+  "placeholder": {
+    "placeholder": {
+      "background-color": "rgba(222,226,230,1)",
+      "opacity": "0.5"
+    }
+  },
+  "placeholder-xs": {
+    "placeholder": {
+      "background-color": "rgba(222,226,230,1)",
+      "opacity": "0.5"
+    }
+  },
+  "placeholder-sm": {
+    "placeholder": {
+      "background-color": "rgba(222,226,230,1)",
+      "opacity": "0.5"
+    }
+  },
+  "placeholder-lg": {
+    "placeholder": {
+      "background-color": "rgba(222,226,230,1)",
+      "opacity": "0.5"
+    }
+  },
+  "placeholder-glow": {
+    "placeholders": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "placeholder-wave": {
+    "placeholders": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  }
+}

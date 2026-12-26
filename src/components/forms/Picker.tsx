@@ -9,6 +9,8 @@ import { escapeSvg } from '../../theme/functions';
 import useStyle from '../../hooks/useStyle';
 import useModifier from '../../hooks/useModifier';
 import BasePicker from './internals/Picker';
+import useFloatingLabel from './useFloatingLabel';
+import useInputGroup from './useInputGroup';
 import PickerItem, { PickerItemProps } from './PickerItem';
 import type {
   FormValidationState,
@@ -95,6 +97,18 @@ const styles = StyleSheet.create({
     line-height: $form-select-font-size-lg * $form-select-line-height; // added for bootstrap-rn
     border-radius: $form-select-border-radius-lg;
   `,
+  // Set padding-right to accommodate the dropdown indicator.
+  '.input-group-(sm|lg) > .form-select': css`
+    padding-right: $form-select-padding-x + $form-select-indicator-padding;
+  `,
+  '.form-floating > .form-select': css`
+    height: $form-floating-height;
+    min-height: $form-floating-height;
+    padding-top: $form-floating-input-padding-t;
+    padding-bottom: $form-floating-input-padding-b;
+    padding-left: $form-floating-padding-x;
+    line-height: $form-select-font-size * $form-floating-line-height;
+  `,
   ...each(FORM_VALIDATION_STATES, (state, data: FormValidationState) => ({
     [`.form-select:${state}`]: css`
       border-color: ${(t: ThemeVariables) => data(t).color};
@@ -122,7 +136,7 @@ function Picker(props: PickerProps & React.RefAttributes<PressableRef>) {
     onFocus = () => {},
     onBlur = () => {},
     placeholderTextColor = StyleSheet.value('input-placeholder-color'),
-    size,
+    size: pickerSize,
     disabled = false,
     valid = false,
     invalid = false,
@@ -135,20 +149,33 @@ function Picker(props: PickerProps & React.RefAttributes<PressableRef>) {
   const media = useMedia();
   const [focused, setFocused] = useState(autoFocus);
 
+  const floatingLabel = useFloatingLabel({
+    floating: true,
+    multiline: false,
+    disabled,
+    plaintext: false,
+  });
+
+  const { size: groupSize, classes: groupClasses } = useInputGroup('input');
+  const size = pickerSize ?? groupSize;
+
   const classes = getStyles(styles, [
     'select',
     '.form-select',
     disabled && '.form-select.disabled',
     size === 'sm' && '.form-select-sm',
     size === 'lg' && '.form-select-lg',
+    groupSize && '.input-group-(sm|lg) > .form-select',
+    floatingLabel && '.form-floating > .form-select',
     valid && '.form-select:valid',
     invalid && '.form-select:invalid',
   ]);
 
-  const resolveStyle = useStyle([classes, style], styleName);
+  const resolveStyle = useStyle([classes, groupClasses, style], styleName);
 
   return (
     <BasePicker
+      aria-label={floatingLabel?.label}
       {...elementProps}
       ref={ref}
       placeholderTextColor={placeholderTextColor}

@@ -129,6 +129,71 @@ const styles = StyleSheet.create({
       color: $nav-pills-link-active-color; // added for bootstyl
     }
   `,
+  '.nav-underline .nav-link': css`
+    padding-right: 0;
+    padding-left: 0;
+    border-bottom-width: $nav-underline-border-width;
+    border-style: solid;
+    border-color: transparent;
+
+    &:hover {
+      border-color: $nav-link-hover-color; // currentcolor
+    }
+    &:focus {
+      border-color: $nav-link-hover-color; // currentcolor
+    }
+  `,
+  '.nav-underline .nav-link.active': css`
+    border-color: $nav-underline-link-active-color; // currentcolor
+
+    &:hover {
+      border-color: $nav-underline-link-active-color; // added for bootstrap-rn
+    }
+    &:focus {
+      border-color: $nav-underline-link-active-color; // added for bootstrap-rn
+    }
+  `,
+  '.nav-underline .nav-link.active --text': css`
+    font-weight: $font-weight-bold;
+    color: $nav-underline-link-active-color;
+
+    &:hover {
+      color: $nav-underline-link-active-color; // added for bootstrap-rn
+    }
+    &:focus {
+      color: $nav-underline-link-active-color; // added for bootstrap-rn
+    }
+  `,
+  '.nav-fill > .nav-link': css`
+    flex: 1 1 auto;
+    justify-content: center; // added for bootstrap-rn
+  `,
+  '.nav-fill > .nav-link --text': css`
+    text-align: center;
+  `,
+  '.nav-justified > .nav-link': css`
+    flex-grow: 1;
+    flex-shrink: 1; // added for bootstrap-rn
+    flex-basis: 0;
+    justify-content: center; // added for bootstrap-rn
+  `,
+  '.nav-justified > .nav-link --text': css`
+    text-align: center;
+  `,
+  // Card styles
+  '.card-header-tabs .nav-link.active': css`
+    background-color: $card-bg;
+    border-bottom-color: $card-bg;
+
+    &:hover {
+      background-color: $card-bg; // added for bootstrap-rn
+      border-bottom-color: $card-bg; // added for bootstrap-rn
+    }
+    &:focus {
+      background-color: $card-bg; // added for bootstrap-rn
+      border-bottom-color: $card-bg; // added for bootstrap-rn
+    }
+  `,
   // Navbar styles
   '.navbar-nav .nav-link': css`
     padding-right: 0;
@@ -205,13 +270,15 @@ function NavLink(props: NavLinkProps & React.RefAttributes<PressableRef>) {
     ...elementProps
   } = modifierProps;
 
-  const { variant } = useForcedContext(NavContext);
+  const { variant, fill, justified, cardHeader } = useForcedContext(NavContext);
   const navbar = useContext(NavbarContext);
 
   const classes = getStyles(styles, [
     '.nav-link',
     disabled && '.nav-link.disabled',
     variant && `.nav-${variant} .nav-link`,
+    fill && '.nav-fill > .nav-link',
+    justified && '.nav-justified > .nav-link',
     variant === 'tabs' && disabled && '.nav-tabs .nav-link.disabled',
     // Navbar styles
     navbar && '.navbar-nav .nav-link',
@@ -228,6 +295,8 @@ function NavLink(props: NavLinkProps & React.RefAttributes<PressableRef>) {
 
   const activeClasses = getStyles(styles, [
     variant && `.nav-${variant} .nav-link.active`,
+    // Card styles
+    cardHeader && variant === 'tabs' && '.card-header-tabs .nav-link.active',
     // Navbar styles
     navbar && `.navbar-${navbar.variant} .navbar-nav .nav-link.active`,
   ]);
@@ -236,6 +305,8 @@ function NavLink(props: NavLinkProps & React.RefAttributes<PressableRef>) {
     '.nav-link --text',
     disabled && '.nav-link.disabled --text',
     variant && `.nav-${variant} .nav-link --text`,
+    fill && '.nav-fill > .nav-link --text',
+    justified && '.nav-justified > .nav-link --text',
     variant === 'tabs' && disabled && '.nav-tabs .nav-link.disabled --text',
     // Navbar styles
     navbar && '.navbar-nav .nav-link --text',

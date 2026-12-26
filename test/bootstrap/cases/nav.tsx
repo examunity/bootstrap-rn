@@ -52,11 +52,34 @@ const nav = (className: string, variant: NavProps['variant']): Case[] => [
   },
 ];
 
+const layout = (className: string, props: NavProps): Case => ({
+  name: className,
+  html: `
+    <nav class="nav nav-pills ${className}" data-testid="nav">
+      <a class="nav-link active" href="#" data-testid="first">First</a>
+      <a class="nav-link" href="#" data-testid="second">Much longer nav link</a>
+    </nav>
+  `,
+  element: (
+    <Nav variant="pills" {...props} testID="nav">
+      <Nav.Link active testID="first">
+        <Text>First</Text>
+      </Nav.Link>
+      <Nav.Link testID="second">
+        <Text>Much longer nav link</Text>
+      </Nav.Link>
+    </Nav>
+  ),
+});
+
 const file: CaseFile = {
   cases: [
     ...nav('', undefined),
     ...nav('nav-tabs', 'tabs'),
     ...nav('nav-pills', 'pills'),
+    ...nav('nav-underline', 'underline'),
+    layout('nav-fill', { fill: true }),
+    layout('nav-justified', { justified: true }),
     {
       name: 'tab-content',
       html: `

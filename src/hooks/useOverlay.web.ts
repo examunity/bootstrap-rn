@@ -63,15 +63,13 @@ const transformReferenceProps =
   (handle: UseInteractionsReturn['getReferenceProps']) =>
   (
     props:
-      | (HTMLProps<Element> & { onPress?: (event: unknown) => void })
-      | undefined,
+      (HTMLProps<Element> & { onPress?: (event: unknown) => void }) | undefined,
   ) => {
     const handlePress = props?.onPress;
     const { onClick, ...referenceProps } = handle(props);
 
     const handleClick = onClick as
-      | ((event: GestureResponderEvent) => void)
-      | undefined;
+      ((event: GestureResponderEvent) => void) | undefined;
 
     return {
       ...referenceProps,

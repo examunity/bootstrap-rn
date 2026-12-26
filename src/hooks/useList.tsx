@@ -1,11 +1,17 @@
 import React from 'react';
 import ListContext from '../components/helpers/ListContext';
 
+type IsItem = (child: React.ReactElement) => boolean;
+
 type Cache = {
   count: number;
 };
 
-const wrapChildren = (children: React.ReactNode, cache: Cache) =>
+const wrapChildren = (
+  children: React.ReactNode,
+  cache: Cache,
+  isItem: IsItem,
+) =>
   React.Children.map(children, (child) => {
     if (child === null) {
       return null;
@@ -17,9 +23,13 @@ const wrapChildren = (children: React.ReactNode, cache: Cache) =>
 
       return (
         <React.Fragment key={child.key}>
-          {wrapChildren(element, cache)}
+          {wrapChildren(element, cache, isItem)}
         </React.Fragment>
       );
+    }
+
+    if (React.isValidElement(child) && !isItem(child)) {
+      return child;
     }
 
     if (React.isValidElement(child) && typeof child === 'object') {
@@ -34,6 +44,7 @@ const wrapChildren = (children: React.ReactNode, cache: Cache) =>
             nth(value: number) {
               return pos === value;
             },
+            position: pos,
             get first() {
               return pos === 1;
             },
@@ -54,6 +65,11 @@ const wrapChildren = (children: React.ReactNode, cache: Cache) =>
     return null;
   });
 
-export default function useList(children?: React.ReactNode) {
-  return wrapChildren(children, { count: 0 });
+// Children that are not an item (e.g. messages) are not counted, so they don't
+// affect the first and last item.
+export default function useList(
+  children?: React.ReactNode,
+  isItem: IsItem = () => true,
+) {
+  return wrapChildren(children, { count: 0 }, isItem);
 }

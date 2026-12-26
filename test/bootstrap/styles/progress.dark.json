@@ -20,5 +20,45 @@
       "line-height": "18px",
       "text-align": "center"
     }
+  },
+  "progress-stacked": {
+    "progress": {
+      "background-color": "rgba(52,58,64,1)",
+      "border-top-left-radius": "6px",
+      "border-top-right-radius": "6px",
+      "border-bottom-right-radius": "6px",
+      "border-bottom-left-radius": "6px",
+      "color": "rgba(255,255,255,1)",
+      "font-size": "12px",
+      "font-weight": "400",
+      "line-height": "18px",
+      "text-align": "center"
+    },
+    "first": {
+      "background-color": "rgba(13,110,253,1)",
+      "color": "rgba(255,255,255,1)",
+      "font-size": "12px",
+      "font-weight": "400",
+      "line-height": "18px",
+      "text-align": "center"
+    },
+    "second": {
+      "background-color": "rgba(13,110,253,1)",
+      "color": "rgba(255,255,255,1)",
+      "font-size": "12px",
+      "font-weight": "400",
+      "line-height": "18px",
+      "text-align": "center"
+    }
+  },
+  "progress-bar-striped": {
+    "bar": {
+      "background-color": "rgba(13,110,253,1)",
+      "color": "rgba(255,255,255,1)",
+      "font-size": "12px",
+      "font-weight": "400",
+      "line-height": "18px",
+      "text-align": "center"
+    }
   }
 }

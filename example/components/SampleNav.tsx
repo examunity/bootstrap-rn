@@ -13,6 +13,7 @@ import {
   View,
   Card,
 } from 'bootstrap-rn';
+import Sample from './Sample';
 
 const navVariantTabs =
   '<>\n' +
@@ -250,6 +251,33 @@ function SampleNav() {
           <Code styleName="text-warning">{tab}</Code>
         </Card.Footer>
       </Card>
+
+      <Sample title="Underline, fill and justified">
+        <Nav variant="underline" styleName="mb-3">
+          <Nav.Link active>
+            <Text>Active</Text>
+          </Nav.Link>
+          <Nav.Link>
+            <Text>Link</Text>
+          </Nav.Link>
+        </Nav>
+        <Nav variant="pills" fill styleName="mb-3">
+          <Nav.Link active>
+            <Text>Active</Text>
+          </Nav.Link>
+          <Nav.Link>
+            <Text>Much longer nav link</Text>
+          </Nav.Link>
+        </Nav>
+        <Nav variant="pills" justified>
+          <Nav.Link active>
+            <Text>Active</Text>
+          </Nav.Link>
+          <Nav.Link>
+            <Text>Much longer nav link</Text>
+          </Nav.Link>
+        </Nav>
+      </Sample>
     </>
   );
 }

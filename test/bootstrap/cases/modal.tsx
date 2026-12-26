@@ -1,7 +1,13 @@
 import React from 'react';
 import { CloseButton, Modal, Text } from '../../../src';
 import type { ModalProps } from '../../../src';
-import { borderColors, closeDifference, sides } from '../helpers';
+import {
+  borderColors,
+  breakpoints,
+  closeDifference,
+  getPrevious,
+  sides,
+} from '../helpers';
 import type { Case, CaseFile } from '../types';
 
 const modal = (
@@ -59,6 +65,16 @@ const file: CaseFile = {
     modal('modal-sm', 'modal-sm', { size: 'sm' }, ['xs', 'sm']),
     modal('modal-lg', 'modal-lg', { size: 'lg' }, ['md', 'lg']),
     modal('modal-xl', 'modal-xl', { size: 'xl' }, ['md', 'lg', 'xl']),
+    modal('modal-xxl', 'modal-xxl', { size: 'xxl' }, ['lg', 'xl', 'xxl']),
+    modal('modal-fullscreen', 'modal-fullscreen', { fullscreen: true }),
+    ...breakpoints.map((breakpoint) =>
+      modal(
+        `modal-fullscreen-${breakpoint}-down`,
+        `modal-fullscreen-${breakpoint}-down`,
+        { fullscreen: `${breakpoint}-down` },
+        [getPrevious(breakpoint), breakpoint],
+      ),
+    ),
     modal('modal-dialog-centered', 'modal-dialog-centered', { centered: true }),
     modal('modal-dialog-scrollable', 'modal-dialog-scrollable', {
       scrollable: true,

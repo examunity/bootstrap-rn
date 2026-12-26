@@ -160,8 +160,8 @@ function SamplePagination() {
         <Card.Body>
           <Container>
             <Row>
-              <Col size={6}>
-                <Pagination>
+              <Col size={12} sizeXl={6}>
+                <Pagination size="sm">
                   <Pagination.Item>
                     <Text>0</Text>
                   </Pagination.Item>
@@ -179,8 +179,8 @@ function SamplePagination() {
                   </Pagination.Item>
                 </Pagination>
               </Col>
-              <Col size={6}>
-                <Pagination>
+              <Col size={12} sizeXl={6}>
+                <Pagination size="lg">
                   <Pagination.Item>
                     <Text>0</Text>
                   </Pagination.Item>

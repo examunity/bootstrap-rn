@@ -4,6 +4,7 @@ import StyleSheet from '../../style/StyleSheet';
 import css from '../../style/css';
 import View, { ViewProps, ViewRef } from '../View';
 import { getStyles } from '../../utils';
+import BlockquoteFooter from './BlockquoteFooter';
 
 export interface BlockquoteProps extends ViewProps {}
 
@@ -41,4 +42,6 @@ function Blockquote(props: BlockquoteProps & React.RefAttributes<ViewRef>) {
   );
 }
 
-export default Blockquote;
+export default Object.assign(Blockquote, {
+  Footer: BlockquoteFooter,
+});

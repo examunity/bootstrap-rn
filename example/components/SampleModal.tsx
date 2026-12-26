@@ -42,6 +42,7 @@ const exampleCode =
 
 function SampleModal() {
   const [modalVisible, setModalVisible] = useState(false);
+  const [fullscreenVisible, setFullscreenVisible] = useState(false);
 
   return (
     <>
@@ -113,6 +114,26 @@ function SampleModal() {
               <Text>Show Modal</Text>
             </Button>
 
+            <Button
+              color="secondary"
+              onPress={() => setFullscreenVisible(true)}
+              styleName="mt-3"
+            >
+              <Text>Show fullscreen modal (below md)</Text>
+            </Button>
+            <Modal
+              fullscreen="md-down"
+              visible={fullscreenVisible}
+              onClose={() => setFullscreenVisible(false)}
+            >
+              <Modal.Header>
+                <Modal.Title>Fullscreen</Modal.Title>
+                <CloseButton onPress={() => setFullscreenVisible(false)} />
+              </Modal.Header>
+              <Modal.Body>
+                <Text>This modal covers small screens.</Text>
+              </Modal.Body>
+            </Modal>
             <Modal
               visible={modalVisible}
               onClose={() => setModalVisible((value) => !value)}

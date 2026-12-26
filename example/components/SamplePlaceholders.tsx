@@ -7,7 +7,9 @@ import {
   Row,
   Col,
   Placeholders,
+  Placeholder,
 } from 'bootstrap-rn';
+import Sample from './Sample';
 
 function SamplePlaceholders() {
   return (
@@ -49,9 +51,17 @@ function SamplePlaceholders() {
       {/* END PROPS -----------------------------------------------------  */}
 
       <Heading size={2}>Placeholders</Heading>
-      <Placeholders>
-        <Text>Placeholders</Text>
-      </Placeholders>
+
+      {([undefined, 'glow', 'wave'] as const).map((animation) => (
+        <Sample key={animation ?? 'none'} title={animation ?? 'Placeholder'}>
+          <Placeholders animation={animation}>
+            <Placeholder size="lg" styleName="w-50" />
+            <Placeholder styleName="w-75" />
+            <Placeholder size="sm" styleName="w-100" />
+            <Placeholder size="xs" styleName="w-25 bg-primary" />
+          </Placeholders>
+        </Sample>
+      ))}
     </>
   );
 }

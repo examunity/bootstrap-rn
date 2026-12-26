@@ -238,5 +238,253 @@
       "font-weight": "400",
       "line-height": "24px"
     }
+  },
+  "alert-link (primary)": {
+    "link": {
+      "color": "rgba(5,44,101,1)",
+      "font-size": "16px",
+      "font-weight": "700",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(5,44,101,1)"
+    }
+  },
+  "alert-link (primary):hover": {
+    "link": {
+      "color": "rgba(5,44,101,1)",
+      "font-size": "16px",
+      "font-weight": "700",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(5,44,101,1)"
+    }
+  },
+  "alert-link (secondary)": {
+    "link": {
+      "color": "rgba(43,47,50,1)",
+      "font-size": "16px",
+      "font-weight": "700",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(43,47,50,1)"
+    }
+  },
+  "alert-link (secondary):hover": {
+    "link": {
+      "color": "rgba(43,47,50,1)",
+      "font-size": "16px",
+      "font-weight": "700",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(43,47,50,1)"
+    }
+  },
+  "alert-link (success)": {
+    "link": {
+      "color": "rgba(10,54,34,1)",
+      "font-size": "16px",
+      "font-weight": "700",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(10,54,34,1)"
+    }
+  },
+  "alert-link (success):hover": {
+    "link": {
+      "color": "rgba(10,54,34,1)",
+      "font-size": "16px",
+      "font-weight": "700",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(10,54,34,1)"
+    }
+  },
+  "alert-link (info)": {
+    "link": {
+      "color": "rgba(5,81,96,1)",
+      "font-size": "16px",
+      "font-weight": "700",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(5,81,96,1)"
+    }
+  },
+  "alert-link (info):hover": {
+    "link": {
+      "color": "rgba(5,81,96,1)",
+      "font-size": "16px",
+      "font-weight": "700",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(5,81,96,1)"
+    }
+  },
+  "alert-link (warning)": {
+    "link": {
+      "color": "rgba(102,77,3,1)",
+      "font-size": "16px",
+      "font-weight": "700",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(102,77,3,1)"
+    }
+  },
+  "alert-link (warning):hover": {
+    "link": {
+      "color": "rgba(102,77,3,1)",
+      "font-size": "16px",
+      "font-weight": "700",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(102,77,3,1)"
+    }
+  },
+  "alert-link (danger)": {
+    "link": {
+      "color": "rgba(88,21,28,1)",
+      "font-size": "16px",
+      "font-weight": "700",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(88,21,28,1)"
+    }
+  },
+  "alert-link (danger):hover": {
+    "link": {
+      "color": "rgba(88,21,28,1)",
+      "font-size": "16px",
+      "font-weight": "700",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(88,21,28,1)"
+    }
+  },
+  "alert-link (light)": {
+    "link": {
+      "color": "rgba(73,80,87,1)",
+      "font-size": "16px",
+      "font-weight": "700",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(73,80,87,1)"
+    }
+  },
+  "alert-link (light):hover": {
+    "link": {
+      "color": "rgba(73,80,87,1)",
+      "font-size": "16px",
+      "font-weight": "700",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(73,80,87,1)"
+    }
+  },
+  "alert-link (dark)": {
+    "link": {
+      "color": "rgba(73,80,87,1)",
+      "font-size": "16px",
+      "font-weight": "700",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(73,80,87,1)"
+    }
+  },
+  "alert-link (dark):hover": {
+    "link": {
+      "color": "rgba(73,80,87,1)",
+      "font-size": "16px",
+      "font-weight": "700",
+      "line-height": "24px",
+      "text-decoration-line": "underline",
+      "text-decoration-color": "rgba(73,80,87,1)"
+    }
+  },
+  "alert-heading": {
+    "alert": {
+      "background-color": "rgba(209,231,221,1)",
+      "padding-top": "16px",
+      "border-top-width": "1px",
+      "border-top-color": "rgba(163,207,187,1)",
+      "border-top-style": "solid",
+      "padding-right": "16px",
+      "border-right-width": "1px",
+      "border-right-color": "rgba(163,207,187,1)",
+      "border-right-style": "solid",
+      "margin-bottom": "16px",
+      "padding-bottom": "16px",
+      "border-bottom-width": "1px",
+      "border-bottom-color": "rgba(163,207,187,1)",
+      "border-bottom-style": "solid",
+      "padding-left": "16px",
+      "border-left-width": "1px",
+      "border-left-color": "rgba(163,207,187,1)",
+      "border-left-style": "solid",
+      "border-top-left-radius": "6px",
+      "border-top-right-radius": "6px",
+      "border-bottom-right-radius": "6px",
+      "border-bottom-left-radius": "6px",
+      "color": "rgba(10,54,34,1)",
+      "font-size": "24px",
+      "font-weight": "500",
+      "line-height": "28.8px"
+    },
+    "heading": {
+      "margin-bottom": "8px",
+      "color": "rgba(10,54,34,1)",
+      "font-size": "24px",
+      "font-weight": "500",
+      "line-height": "28.8px"
+    },
+    "text": {
+      "color": "rgba(10,54,34,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "alert-dismissible": {
+    "alert": {
+      "background-color": "rgba(255,243,205,1)",
+      "padding-top": "16px",
+      "border-top-width": "1px",
+      "border-top-color": "rgba(255,230,156,1)",
+      "border-top-style": "solid",
+      "padding-right": "48px",
+      "border-right-width": "1px",
+      "border-right-color": "rgba(255,230,156,1)",
+      "border-right-style": "solid",
+      "margin-bottom": "16px",
+      "padding-bottom": "16px",
+      "border-bottom-width": "1px",
+      "border-bottom-color": "rgba(255,230,156,1)",
+      "border-bottom-style": "solid",
+      "padding-left": "16px",
+      "border-left-width": "1px",
+      "border-left-color": "rgba(255,230,156,1)",
+      "border-left-style": "solid",
+      "border-top-left-radius": "6px",
+      "border-top-right-radius": "6px",
+      "border-bottom-right-radius": "6px",
+      "border-bottom-left-radius": "6px",
+      "color": "rgba(102,77,3,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "close": {
+      "opacity": "0.5",
+      "background-image": "url('data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#000'><path d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414'/></svg>')",
+      "background-position": "50% 50%",
+      "background-repeat": "no-repeat",
+      "background-size": "16px auto",
+      "padding-top": "20px",
+      "padding-right": "16px",
+      "padding-bottom": "20px",
+      "padding-left": "16px",
+      "border-top-left-radius": "6px",
+      "border-top-right-radius": "6px",
+      "border-bottom-right-radius": "6px",
+      "border-bottom-left-radius": "6px"
+    }
   }
 }

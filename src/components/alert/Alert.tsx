@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import View, { ViewProps, ViewRef } from '../View';
 import StyleSheet from '../../style/StyleSheet';
 import css from '../../style/css';
@@ -9,6 +9,9 @@ import {
   THEME_COLORS_BORDER_SUBTLE,
   THEME_COLORS_TEXT,
 } from '../../theme/proxies';
+import AlertContext from './AlertContext';
+import AlertHeading from './AlertHeading';
+import AlertLink from './AlertLink';
 
 export interface AlertProps extends ViewProps {
   color?: keyof typeof THEME_COLORS;
@@ -33,9 +36,9 @@ const styles = StyleSheet.create({
       color: ${THEME_COLORS_TEXT[state]};
     `,
   })),
-  /* '.alert-dismissible': {
-    // TODO
-  }, */
+  '.alert-dismissible': css`
+    padding-right: $alert-dismissible-padding-r;
+  `,
 });
 
 function Alert(props: AlertProps & React.RefAttributes<ViewRef>) {
@@ -57,6 +60,11 @@ function Alert(props: AlertProps & React.RefAttributes<ViewRef>) {
 
   const textClasses = getStyles(styles, [`.alert-${color} --text`]);
 
+  const contextValue = useMemo(
+    () => ({ color, dismissible }),
+    [color, dismissible],
+  );
+
   return (
     <View
       {...elementProps}
@@ -65,9 +73,15 @@ function Alert(props: AlertProps & React.RefAttributes<ViewRef>) {
       style={[classes, style]}
       textStyle={[textClasses, textStyle]}
     >
-      {children}
+      <AlertContext.Provider value={contextValue}>
+        {children}
+      </AlertContext.Provider>
     </View>
   );
 }
 
-export default Alert;
+export default Object.assign(Alert, {
+  Context: AlertContext,
+  Heading: AlertHeading,
+  Link: AlertLink,
+});

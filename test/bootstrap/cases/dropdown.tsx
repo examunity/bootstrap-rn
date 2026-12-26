@@ -99,6 +99,22 @@ const file: CaseFile = {
     menu('dropdown-menu (up)', '', 'up'),
     menu('dropdown-menu (start)', '', 'start'),
     menu('dropdown-menu (end)', '', 'end'),
+    // Popper centers the menu, which is not part of the styles.
+    ...(['up', 'down'] as const).map((direction): Case => ({
+      name: `drop${direction}-center`,
+      html: `
+        <div class="drop${direction}-center" data-testid="dropdown">
+          <button class="btn btn-primary">Menu</button>
+        </div>
+      `,
+      element: (
+        <Dropdown direction={direction} center testID="dropdown">
+          <Button>
+            <Text>Menu</Text>
+          </Button>
+        </Dropdown>
+      ),
+    })),
     menu('dropdown-menu-end', 'dropdown-menu-end', 'down', { end: true }),
     ...breakpoints.flatMap((breakpoint) => [
       menu(

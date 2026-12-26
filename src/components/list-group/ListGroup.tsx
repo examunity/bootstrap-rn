@@ -3,14 +3,19 @@ import { Platform, Role } from 'react-native';
 import StyleSheet from '../../style/StyleSheet';
 import css from '../../style/css';
 import View, { ViewProps, ViewRef } from '../View';
-import { getStyles } from '../../utils';
+import { getStyles, each } from '../../utils';
+import { GRID_BREAKPOINTS } from '../../theme/proxies';
+import { infix } from '../../theme/breakpoints';
 import useList from '../../hooks/useList';
-import ListGroupContext from './ListGroupContext';
+import ListGroupContext, { ListGroupHorizontal } from './ListGroupContext';
 import ListGroupItem from './ListGroupItem';
 import ListGroupItemAction from './ListGroupItemAction';
 
 export interface ListGroupProps extends ViewProps {
   flush?: boolean;
+  numbered?: boolean;
+  // Lays out the items horizontally, optionally from a breakpoint on.
+  horizontal?: ListGroupHorizontal;
 }
 
 const styles = StyleSheet.create({
@@ -26,6 +31,13 @@ const styles = StyleSheet.create({
   '.list-group-flush': css`
     border-radius: 0;
   `,
+  ...each(GRID_BREAKPOINTS, (breakpoint) => ({
+    [`.list-group-horizontal${infix(breakpoint)}`]: css`
+      @include media-breakpoint-up(${breakpoint}) {
+        flex-direction: row;
+      }
+    `,
+  })),
 });
 
 const getRole = (tabbable: boolean): Role | undefined => {
@@ -41,19 +53,32 @@ const getRole = (tabbable: boolean): Role | undefined => {
 };
 
 function ListGroup(props: ListGroupProps & React.RefAttributes<ViewRef>) {
-  const { ref, children, flush, style, ...elementProps } = props;
+  const {
+    ref,
+    children,
+    flush,
+    numbered = false,
+    horizontal = false,
+    style,
+    ...elementProps
+  } = props;
 
   const list = useList(children);
 
   const classes = getStyles(styles, [
     '.list-group',
+    horizontal &&
+      `.list-group-horizontal${horizontal === true ? '' : infix(horizontal)}`,
     flush && '.list-group-flush',
   ]);
 
   // TODO: Implement TabContext
   const tabbable = false;
 
-  const contextValue = useMemo(() => ({ flush }), [flush]);
+  const contextValue = useMemo(
+    () => ({ flush, numbered, horizontal }),
+    [flush, numbered, horizontal],
+  );
 
   return (
     <View
