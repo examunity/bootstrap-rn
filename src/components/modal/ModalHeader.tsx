@@ -12,7 +12,6 @@ const styles = StyleSheet.create({
     flex-direction: row; // added for bootstrap-rn
     flex-shrink: 0;
     align-items: center;
-    justify-content: space-between; // Put modal header elements (title and dismiss) on opposite ends
     padding: $modal-header-padding;
     border-bottom-width: $modal-header-border-width;
     border-style: solid;

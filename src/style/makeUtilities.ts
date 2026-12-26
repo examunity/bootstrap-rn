@@ -4,10 +4,24 @@ import utilities from '../theme/utilities';
 import { each } from '../utils';
 import type { ExtendedStyle, StyleUtility } from '../types';
 
+// Returns the fragments and tags to apply the value to all properties.
+const makeDeclarations = (
+  properties: string[],
+  value: StyleUtility['values'][string],
+) => ({
+  fragments: ['', ...properties.flatMap(() => [': ', ';\n'])],
+  tags: properties.flatMap((property) => [property, value]),
+});
+
 export function makeUtility(options: StyleUtility) {
+  const properties = Array.isArray(options.property)
+    ? options.property
+    : [options.property];
+
   return each(options.values, (key, value) => {
-    const name = options.class || options.property;
+    const name = options.class || properties[0];
     const suffix = key === 'null' ? '' : `-${key}`;
+    const { fragments, tags } = makeDeclarations(properties, value);
 
     // We use css as a function, because of ts-styled-plugin error.
     //
@@ -17,7 +31,7 @@ export function makeUtility(options: StyleUtility) {
     // `
 
     const styles = {
-      [`${name}${suffix}`]: css(['', ': ', ';'], options.property, value),
+      [`${name}${suffix}`]: css(fragments, ...tags),
     };
 
     if (!options.responsive) {
@@ -42,10 +56,14 @@ export function makeUtility(options: StyleUtility) {
 
         return {
           [`${name}-${breakpoint}${suffix}`]: css(
-            ['@include media-breakpoint-up(', ') {\n', ': ', ';\n}'],
+            [
+              '@include media-breakpoint-up(',
+              ') {\n',
+              ...fragments.slice(1, -1),
+              ';\n}',
+            ],
             breakpoint,
-            options.property,
-            value,
+            ...tags,
           ),
         };
       }),

@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Button,
   ScrollView,
   Container,
   Col,
@@ -18,12 +19,25 @@ const styles = StyleSheet.create({
   `,
 });
 
-function Layout() {
+type LayoutProps = {
+  mode: 'light' | 'dark';
+  onToggleMode: () => void;
+};
+
+function Layout({ mode, onToggleMode }: LayoutProps) {
   return (
     <ScrollView>
       <Container style={styles.container}>
         <Row>
           <Col size={12} sizeMd={4}>
+            <Button
+              color="secondary"
+              outline
+              onPress={onToggleMode}
+              styleName="mb-3"
+            >
+              <Text>{mode === 'light' ? 'Dark theme' : 'Light theme'}</Text>
+            </Button>
             <ListGroup styleName="mb-3">
               <ListGroup.ItemAction to="/">
                 <Text>Content</Text>

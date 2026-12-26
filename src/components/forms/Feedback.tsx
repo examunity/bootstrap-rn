@@ -17,6 +17,7 @@ const styles = StyleSheet.create({
       width: 100%;
       margin-top: $form-feedback-margin-top;
       font-size: $form-feedback-font-size;
+      line-height: $form-feedback-font-size * $line-height-base; // added for bootstrap-rn
       font-style: $form-feedback-font-style;
       color: ${(t: ThemeVariables) => data(t).color};
     `,

@@ -34,6 +34,8 @@ const styles = StyleSheet.create({
     // So reset our font and text properties to avoid inheriting weird values.
     // @include reset-text();
     font-size: $popover-font-size;
+    color: $body-color; // added for bootstrap-rn
+    line-height: $popover-font-size * $line-height-base; // added for bootstrap-rn
     // Allow breaking very long words so they don't overflow the popover's bounds
     // word-wrap: break-word;
   `,

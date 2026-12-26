@@ -177,7 +177,7 @@ function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
     '.offcanvas-dialog',
     `.offcanvas-dialog-${placement}`,
   ]); */
-  const textClasses = getStyles(styles, ['.offcanvas-content --text']);
+  const textClasses = getStyles(styles, ['.offcanvas --text']);
 
   const navbarElement = navbar?.expand && (
     <View

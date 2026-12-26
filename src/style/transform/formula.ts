@@ -1,7 +1,11 @@
 import { calculate } from '../math';
 
-const formulaRE =
-  /([+-]+)?([\d.Ee]+)(rem|px|%)?\s*(\+|-|\*|%)\s*([+-]+)?([\d.Ee]+)(rem|px|%)?/g;
+// A number has at least one digit, so that words like space-evenly don't match.
+const number = '(\\d*\\.?\\d+(?:[Ee][+-]?\\d+)?)';
+const formulaRE = new RegExp(
+  `([+-]+)?${number}(rem|px|%)?\\s*(\\+|-|\\*|%)\\s*([+-]+)?${number}(rem|px|%)?`,
+  'g',
+);
 
 function formula(value: string) {
   // Naïve approach to calculate simple formulas.

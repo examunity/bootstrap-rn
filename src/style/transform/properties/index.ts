@@ -1,5 +1,7 @@
 import { Platform } from 'react-native';
 import { getStylesForProperty } from 'css-to-react-native';
+import borderSide from './borderSide';
+import transform from './transform';
 import backgroundSize from './backgroundSize';
 import backgroundPosition from './backgroundPosition';
 import backgroundPositionX from './backgroundPositionX';
@@ -26,6 +28,11 @@ const properties: Record<string, PropertyTransform> = {
   'margin-horizontal': longhands('marginLeft', 'marginRight'),
   'padding-vertical': longhands('paddingTop', 'paddingBottom'),
   'padding-horizontal': longhands('paddingLeft', 'paddingRight'),
+  'border-top': borderSide('Top'),
+  'border-right': borderSide('Right'),
+  'border-bottom': borderSide('Bottom'),
+  'border-left': borderSide('Left'),
+  transform,
   'background-size': backgroundSize,
   'background-position': backgroundPosition,
   'background-position-x': backgroundPositionX,

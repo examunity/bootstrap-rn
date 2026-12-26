@@ -25,6 +25,10 @@ const styles = StyleSheet.create({
       // @include gradient-bg($dropdown-link-hover-bg);
       background-color: $dropdown-link-hover-bg;
     }
+    &:active {
+      // @include gradient-bg($dropdown-link-active-bg);
+      background-color: $dropdown-link-active-bg;
+    }
   `,
   '.dropdown-item --text': css`
     font-weight: $font-weight-normal;
@@ -40,6 +44,10 @@ const styles = StyleSheet.create({
     &:focus {
       color: $dropdown-link-hover-color;
       text-decoration: none; // if($link-hover-decoration == underline, none, null);
+    }
+    &:active {
+      color: $dropdown-link-active-color;
+      text-decoration: none;
     }
   `,
   '.dropdown-item.active': css`

@@ -153,7 +153,7 @@ export default function transform(
       }
 
       // Only add value if value is not null.
-      if (child.type === 'declaration' && value !== 'null') {
+      if (child.type === 'declaration' && value !== null && value !== 'null') {
         const transformProperty = properties[child.name];
 
         // TODO: Pre-process css-to-react-native transformation, so that we only

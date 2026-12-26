@@ -7,6 +7,7 @@ import {
   escapeSvg,
   fadeIn,
   fn,
+  mixColor,
   shadeColor,
   shiftColor,
   subtract,
@@ -55,13 +56,9 @@ describe('theme functions', () => {
     expect(fadeIn('rgba(255, 0, 0, 0.98)', 0.05)(theme)).toBe('#ff0000');
   });
 
-  it('derives the popover arrow color from the border color', () => {
-    const name = 'popover-arrow-outer-color';
-
-    expect(theme[name]).toBe('rgba(0,0,0,0.25)');
-    expect(
-      makeTheme({ 'popover-border-color': 'rgba(255,0,0,0.5)' }),
-    ).toHaveProperty(name, 'rgba(255,0,0,0.55)');
+  it('mixes colors', () => {
+    expect(mixColor('#fff', '#000')(theme)).toBe('#808080');
+    expect(mixColor('#fff', '#000', 0.2)(theme)).toBe('#333333');
   });
 
   it.each([

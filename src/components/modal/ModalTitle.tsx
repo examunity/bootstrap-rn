@@ -12,7 +12,7 @@ export interface ModalTitleProps extends TextProps {}
 const styles = StyleSheet.create({
   '.modal-title': css`
     margin-bottom: 0;
-    line-height: $font-size-base * $modal-title-line-height;
+    line-height: $h5-font-size * $modal-title-line-height;
   `,
 });
 

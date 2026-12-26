@@ -17,7 +17,7 @@ import {
 
 const exampleCode =
   '<>\n' +
-  '<Navbar expand="lg" styleName="bg-light">\n' +
+  '<Navbar expand="lg" styleName="bg-body-tertiary">\n' +
   '<Container fluid>\n' +
   '  <Navbar.Brand>\n' +
   '    <Text>Navbar</Text>\n' +
@@ -75,7 +75,7 @@ const nav2 =
 
 const nav3 =
   '<>\n' +
-  '<Navbar styleName="bg-light">\n' +
+  '<Navbar styleName="bg-body-tertiary">\n' +
   '<Container fluid>\n' +
   '  <Navbar.Brand>\n' +
   '    <Text>Navbar</Text>\n' +
@@ -116,9 +116,9 @@ function SampleNavbar() {
           <Col size={12}>
             <Heading size={4}>API Navbar</Heading>
             <Code>
-              <Text color="dark">import </Text>
+              <Text color="body">import </Text>
               <Text color="primary">Navbar </Text>
-              <Text color="dark">from </Text>
+              <Text color="body">from </Text>
               <Text color="primary">&apos;bootstrap-rn&apos;</Text>
             </Code>
           </Col>
@@ -181,7 +181,7 @@ function SampleNavbar() {
         </Card.Header>
         <Card.Body>
           <View styleName="flex-column">
-            <Navbar expand="lg" styleName="bg-light">
+            <Navbar expand="lg" styleName="bg-body-tertiary">
               <Container fluid>
                 <Navbar.Brand>
                   <Text>Navbar</Text>
@@ -290,7 +290,7 @@ function SampleNavbar() {
         </Card.Header>
         <Card.Body>
           <View styleName="flex-column">
-            <Navbar styleName="bg-light">
+            <Navbar styleName="bg-body-tertiary">
               <Container fluid>
                 <Navbar.Brand>
                   <Text>Navbar</Text>

@@ -14,7 +14,10 @@ const styles = StyleSheet.create({
     flex-wrap: wrap;
     align-items: center; // vertically center
     justify-content: flex-end; // Right align buttons with flex property because text-align doesn't work on flex items
+    // Bootstrap uses margins for the space between the elements.
+    gap: $modal-footer-margin-between;
     padding: $modal-inner-padding;
+    background-color: $modal-footer-bg;
     border-top-width: $modal-footer-border-width;
     border-style: solid;
     border-color: $modal-footer-border-color;

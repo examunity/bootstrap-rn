@@ -11,8 +11,8 @@ export interface PaginationProps extends ViewProps {}
 
 const styles = StyleSheet.create({
   '.pagination': css`
-    background-color: $white;
     flex-direction: row;
+    margin-bottom: $spacer; // default margin of lists
   `,
 });
 

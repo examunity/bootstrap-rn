@@ -56,6 +56,15 @@ describe('transform', () => {
     it('ignores declarations with the value null', () => {
       expect(run('color: null;')).toEqual([]);
       expect(run('color: $color;', { color: 'null' })).toEqual([]);
+      expect(
+        transform(parse(['color: ', ';'], [() => null]).children, {}),
+      ).toEqual([]);
+    });
+
+    it('does not calculate words with a dash', () => {
+      expect(declarations('justify-content: space-evenly;')).toEqual({
+        justifyContent: 'space-evenly',
+      });
     });
 
     it('keeps variables that are no strings', () => {
@@ -150,6 +159,26 @@ describe('transform', () => {
         borderRightColor: 'blue',
         borderBottomColor: 'red',
         borderLeftColor: 'blue',
+      });
+    });
+
+    it('resolves the border of a single side', () => {
+      expect(declarations('border-top: 1px solid red;')).toEqual({
+        borderTopWidth: 1,
+        borderTopColor: 'red',
+      });
+      expect(declarations('border-left: 0;')).toEqual({ borderLeftWidth: 0 });
+      expect(() => run('border-top: 1px dashed red;')).toThrow(
+        'Unsupported border style "dashed"',
+      );
+    });
+
+    it('supports percentages for translations', () => {
+      expect(declarations('transform: translate(-50%, -50%);')).toEqual({
+        transform: [{ translateX: '-50%' }, { translateY: '-50%' }],
+      });
+      expect(declarations('transform: translateX(-50%);')).toEqual({
+        transform: [{ translateX: '-50%' }],
       });
     });
 

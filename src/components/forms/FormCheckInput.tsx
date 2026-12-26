@@ -88,6 +88,10 @@ const styles = StyleSheet.create({
   '.form-check-input:checked': css`
     background-color: $form-check-input-checked-bg-color;
     border-color: $form-check-input-checked-border-color;
+
+    &:focus {
+      border-color: $form-check-input-checked-border-color; // added for bootstrap-rn
+    }
   `,
   '.form-check-input[type="checkbox"]:checked': css`
     // @if $enable-gradients {
@@ -110,7 +114,7 @@ const styles = StyleSheet.create({
       pointer-events: none;
       filter: none;
     }
-    opacity: $form-check-label-disabled-opacity;
+    opacity: $form-check-input-disabled-opacity;
   `,
   ...each(FORM_VALIDATION_STATES, (state, data: FormValidationState) => ({
     [`.form-check-input:${state}`]: css`

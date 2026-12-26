@@ -11,6 +11,7 @@ const styles = StyleSheet.create({
   code: css`
     font-family: $font-family-code;
     font-size: $code-font-size;
+    line-height: $code-font-size * $line-height-base; // added for bootstrap-rn
     color: $code-color;
     @include platform(web) {
       word-wrap: break-word;

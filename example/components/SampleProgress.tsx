@@ -49,9 +49,9 @@ function SampleProgress() {
           <Col size={12}>
             <Heading size={4}>API Progress</Heading>
             <Code>
-              <Text color="dark">import </Text>
+              <Text color="body">import </Text>
               <Text color="primary">Progress </Text>
-              <Text color="dark">from </Text>
+              <Text color="body">from </Text>
               <Text color="primary">&apos;bootstrap-rn&apos;</Text>
             </Code>
           </Col>

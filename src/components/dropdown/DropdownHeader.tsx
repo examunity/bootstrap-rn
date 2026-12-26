@@ -15,6 +15,7 @@ const styles = StyleSheet.create({
   '.dropdown-header --text': css`
     margin-bottom: 0; // for use with heading elements
     font-size: $font-size-sm;
+    line-height: $font-size-sm * $headings-line-height; // added for bootstrap-rn
     color: $dropdown-header-color;
     // white-space: nowrap; // as with > li > a
   `,

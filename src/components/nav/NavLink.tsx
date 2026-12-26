@@ -20,6 +20,13 @@ const styles = StyleSheet.create({
     align-items: center; // added for bootstrap-rn
     padding: $nav-link-padding-y $nav-link-padding-x;
     // @include transition($nav-link-transition);
+
+    @include platform(web) {
+      &:focus-visible {
+        outline-style: none; // outline: 0;
+        box-shadow: $nav-link-focus-box-shadow;
+      }
+    }
   `,
   '.nav-link --text': css`
     font-size: $nav-link-font-size;

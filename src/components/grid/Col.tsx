@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
       }
     `,
     ...normalize(
-      makeArray(GRID_COLUMNS - 1, (i: number) => ({
+      makeArray(GRID_COLUMNS, (i: number) => ({
         [`.col${infix(breakpoint)}-${i + 1}`]: css`
           @include media-breakpoint-up(${breakpoint}) {
             flex: 0 0 auto;

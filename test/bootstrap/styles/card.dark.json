@@ -1,0 +1,69 @@
+{
+  "card": {
+    "card": {
+      "background-color": "rgba(33,37,41,1)",
+      "border-top-width": "1px",
+      "border-top-color": "rgba(255,255,255,0.15)",
+      "border-top-style": "solid",
+      "border-right-width": "1px",
+      "border-right-color": "rgba(255,255,255,0.15)",
+      "border-right-style": "solid",
+      "border-bottom-width": "1px",
+      "border-bottom-color": "rgba(255,255,255,0.15)",
+      "border-bottom-style": "solid",
+      "border-left-width": "1px",
+      "border-left-color": "rgba(255,255,255,0.15)",
+      "border-left-style": "solid",
+      "border-top-left-radius": "6px",
+      "border-top-right-radius": "6px",
+      "border-bottom-right-radius": "6px",
+      "border-bottom-left-radius": "6px",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "header": {
+      "background-color": "rgba(222,226,230,0.03)",
+      "padding-top": "8px",
+      "padding-right": "16px",
+      "padding-bottom": "8px",
+      "border-bottom-width": "1px",
+      "border-bottom-color": "rgba(255,255,255,0.15)",
+      "border-bottom-style": "solid",
+      "padding-left": "16px",
+      "border-top-left-radius": "5px",
+      "border-top-right-radius": "5px",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "body": {
+      "padding-top": "16px",
+      "padding-right": "16px",
+      "padding-bottom": "16px",
+      "padding-left": "16px",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "footer": {
+      "background-color": "rgba(222,226,230,0.03)",
+      "padding-top": "8px",
+      "border-top-width": "1px",
+      "border-top-color": "rgba(255,255,255,0.15)",
+      "border-top-style": "solid",
+      "padding-right": "16px",
+      "padding-bottom": "8px",
+      "padding-left": "16px",
+      "border-bottom-right-radius": "5px",
+      "border-bottom-left-radius": "5px",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  }
+}

@@ -5,13 +5,19 @@ import { getStyles } from '../../utils';
 import css from '../../style/css';
 import useForcedContext from '../../hooks/useForcedContext';
 import TooltipContext from './TooltipContext';
-import type { OverlayPlacement } from '../../types';
+import type { OverlayPlacement, ThemeVariables } from '../../types';
 
 export interface TooltipArrowProps extends ViewProps {}
 
 // Note: Border colors are defined for each side, because it seems like that the new react native
 // architecture overwrites border colors from a previous style on Android.
 // Example: `.bs-tooltip-top .tooltip-arrow::before` overwrites `.tooltip-arrow::before`
+
+// $tooltip-arrow-color is deprecated and not defined by default.
+const getArrowColor = (t: ThemeVariables) =>
+  t['tooltip-arrow-color'] === 'null'
+    ? t['tooltip-bg']
+    : t['tooltip-arrow-color'];
 
 const styles = StyleSheet.create({
   '.tooltip-arrow': css`
@@ -38,7 +44,7 @@ const styles = StyleSheet.create({
     border-right-width: $tooltip-arrow-width * 0.5;
     border-left-width: $tooltip-arrow-width * 0.5;
     border-bottom-width: 0;
-    border-top-color: $tooltip-arrow-color;
+    border-top-color: ${getArrowColor};
     border-right-color: transparent; // added for bootstrap-rn
     border-left-color: transparent; // added for bootstrap-rn
     border-bottom-color: transparent; // added for bootstrap-rn
@@ -55,7 +61,7 @@ const styles = StyleSheet.create({
     border-left-width: 0;
     border-bottom-width: $tooltip-arrow-width * 0.5;
     border-top-color: transparent; // added for bootstrap-rn
-    border-right-color: $tooltip-arrow-color;
+    border-right-color: ${getArrowColor};
     border-left-color: transparent; // added for bootstrap-rn
     border-bottom-color: transparent; // added for bootstrap-rn
   `,
@@ -71,7 +77,7 @@ const styles = StyleSheet.create({
     border-top-color: transparent; // added for bootstrap-rn
     border-right-color: transparent; // added for bootstrap-rn
     border-left-color: transparent; // added for bootstrap-rn
-    border-bottom-color: $tooltip-arrow-color;
+    border-bottom-color: ${getArrowColor};
   `,
   '.bs-tooltip-start .tooltip-arrow': css`
     right: -1 * $tooltip-arrow-height;
@@ -86,7 +92,7 @@ const styles = StyleSheet.create({
     border-bottom-width: $tooltip-arrow-width * 0.5;
     border-top-color: transparent; // added for bootstrap-rn
     border-right-color: transparent; // added for bootstrap-rn
-    border-left-color: $tooltip-arrow-color;
+    border-left-color: ${getArrowColor};
     border-bottom-color: transparent; // added for bootstrap-rn
   `,
 });

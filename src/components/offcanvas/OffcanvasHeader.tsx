@@ -14,7 +14,6 @@ const styles = StyleSheet.create({
     display: flex;
     flex-direction: row; // added for bootstrap-rn
     align-items: center;
-    justify-content: space-between;
     padding: $offcanvas-padding-y $offcanvas-padding-x;
   `,
   // Navbar styles

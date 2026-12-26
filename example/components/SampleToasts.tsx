@@ -22,7 +22,7 @@ const exampleCode =
   '  <Text>Body</Text>\n' +
   '</Toast.Body>\n' +
   '</Toast>\n' +
-  '<ToastContainer>\n' +
+  '<ToastContainer styleName="position-relative">\n' +
   '<Toast>\n' +
   '  <Toast.Header>\n' +
   '    <Text bold>Heading</Text>\n' +
@@ -50,15 +50,15 @@ function SampleToasts() {
           <Col size={12}>
             <Heading size={4}>API Toast and ToastContainer</Heading>
             <Code>
-              <Text color="dark">import </Text>
+              <Text color="body">import </Text>
               <Text color="primary">Toast </Text>
-              <Text color="dark">from </Text>
+              <Text color="body">from </Text>
               <Text color="primary">&apos;bootstrap-rn&apos;</Text>
             </Code>
             <Code>
-              <Text color="dark">import </Text>
+              <Text color="body">import </Text>
               <Text color="primary">ToastContainer </Text>
-              <Text color="dark">from </Text>
+              <Text color="body">from </Text>
               <Text color="primary">&apos;bootstrap-rn&apos;</Text>
             </Code>
           </Col>
@@ -102,7 +102,7 @@ function SampleToasts() {
                 <Text>Body</Text>
               </Toast.Body>
             </Toast>
-            <ToastContainer>
+            <ToastContainer styleName="position-relative">
               <Toast>
                 <Toast.Header>
                   <Text bold>Heading</Text>

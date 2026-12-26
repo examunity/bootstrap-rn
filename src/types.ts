@@ -84,7 +84,7 @@ export type StyleUtility = {
   responsive?: boolean;
   print?: boolean;
   rfs?: boolean;
-  property: string;
+  property: string | string[];
   class?: string;
   values: Record<string, string | ((t: ThemeVariables) => StyleValue)>;
 };

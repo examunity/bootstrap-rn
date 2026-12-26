@@ -1,0 +1,38 @@
+{
+  "breadcrumb": {
+    "breadcrumb": {
+      "margin-bottom": "16px",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "first": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "second": {
+      "padding-left": "8px",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "active": {
+      "padding-left": "8px",
+      "color": "rgba(222,226,230,0.75)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    },
+    "divider": {
+      "padding-right": "8px",
+      "color": "rgba(222,226,230,0.75)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  }
+}

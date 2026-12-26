@@ -15,8 +15,8 @@ export interface ContainerProps extends ViewProps {
 const styles = StyleSheet.create({
   '.container': css`
     width: 100%;
-    padding-right: $container-padding-x;
-    padding-left: $container-padding-x;
+    padding-right: $container-padding-x * 0.5;
+    padding-left: $container-padding-x * 0.5;
     margin-right: auto;
     margin-left: auto;
   `,

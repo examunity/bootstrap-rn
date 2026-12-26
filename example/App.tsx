@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import {
   BackHandler,
   Platform,
@@ -56,14 +56,19 @@ import Utilities from './components/Utilities';
 import useLink from './hooks/useLink';
 import useActive from './hooks/useActive';
 
-StyleSheet.build(
-  // Test custom theme variables.
-  makeTheme(
-    /* css`
-    $primary: blue;
-  ` */
-  ),
-);
+// Test custom theme variables.
+const variables = undefined; /* css`
+  $primary: blue;
+`; */
+
+const themes = {
+  light: makeTheme(variables),
+  dark: makeTheme(variables, { mode: 'dark' }),
+};
+
+type Mode = keyof typeof themes;
+
+StyleSheet.build(themes.light, 'light');
 
 const utilities = StyleSheet.create(
   makeUtilities((u) => ({
@@ -178,15 +183,28 @@ function BackHandlerSetup() {
 }
 
 function App() {
+  const [mode, setMode] = useState<Mode>('light');
+
+  const toggleMode = () => {
+    const nextMode = mode === 'light' ? 'dark' : 'light';
+
+    StyleSheet.build(themes[nextMode], nextMode);
+    setMode(nextMode);
+  };
+
   return (
     <Router>
       <BackHandlerSetup />
-      <Provider utilities={utilities} modifiers={modifiers}>
+      {/* The key renders all components again with the styles of the theme. */}
+      <Provider key={mode} utilities={utilities} modifiers={modifiers}>
         <View style={{ backgroundColor: 'black', flex: 1 }}>
           <Body>
             <StatusBar barStyle="light-content" />
             <Routes>
-              <Route path="/" element={<Layout />}>
+              <Route
+                path="/"
+                element={<Layout mode={mode} onToggleMode={toggleMode} />}
+              >
                 <Route index element={<Content />} />
                 <Route path="forms" element={<Forms />} />
                 <Route path="alerts" element={<SampleAlerts />} />

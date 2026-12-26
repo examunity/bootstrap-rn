@@ -44,21 +44,21 @@ function SampleGrid() {
           <Col size={12}>
             <Heading size={4}>API Grid (Container, Row, Col)</Heading>
             <Code>
-              <Text color="dark">import </Text>
+              <Text color="body">import </Text>
               <Text color="primary">Container </Text>
-              <Text color="dark">from </Text>
+              <Text color="body">from </Text>
               <Text color="primary">&apos;bootstrap-rn&apos;</Text>
             </Code>
             <Code>
-              <Text color="dark">import </Text>
+              <Text color="body">import </Text>
               <Text color="primary">Row </Text>
-              <Text color="dark">from </Text>
+              <Text color="body">from </Text>
               <Text color="primary">&apos;bootstrap-rn&apos;</Text>
             </Code>
             <Code>
-              <Text color="dark">import </Text>
+              <Text color="body">import </Text>
               <Text color="primary">Col </Text>
-              <Text color="dark">from </Text>
+              <Text color="body">from </Text>
               <Text color="primary">&apos;bootstrap-rn&apos;</Text>
             </Code>
           </Col>

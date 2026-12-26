@@ -13,21 +13,20 @@ export interface RadioProps extends Omit<
 }
 
 function Radio(props: RadioProps & React.RefAttributes<PressableRef>) {
-  const { ref, value, ...elementProps } = props;
+  const { ref, value, disabled, ...elementProps } = props;
 
-  const { selectedValue, onValueChange, disabled } =
-    useForcedContext(RadioContext);
+  const group = useForcedContext(RadioContext);
 
   return (
     <FormCheckInput
       {...elementProps}
       ref={ref}
       type="radio"
-      value={value === selectedValue}
+      value={value === group.selectedValue}
       onValueChange={() => {
-        onValueChange(value);
+        group.onValueChange(value);
       }}
-      disabled={disabled}
+      disabled={group.disabled || disabled}
     />
   );
 }

@@ -107,6 +107,17 @@ export const colorContrast = fn(([background]: [background: string], t) => {
   return maxRatioColor;
 });
 
+// Sass equivalent of mix
+export const mixColor = fn(
+  ([color1, color2, weight]: [
+    color1: string,
+    color2: string,
+    weight: number,
+  ]) => {
+    return mix(color1, color2, weight ?? 0.5);
+  },
+);
+
 // Tint a color: mix a color with white (not $white, like in Bootstrap)
 export const tintColor = fn(
   ([color, weight]: [color: string, weight: number]) => {

@@ -50,6 +50,25 @@ describe('makeTheme', () => {
     ).toMatchObject({ brand: 'red', accent: 'red' });
   });
 
+  it('derives the variables of components from the dark variables', () => {
+    const theme = makeTheme(undefined, { mode: 'dark' }) as ThemeVariables;
+
+    expect(theme['body-bg']).toBe('#212529');
+    expect(theme['modal-content-bg']).toBe(theme['body-bg']);
+    expect(theme['input-color']).toBe(theme['body-color']);
+    expect(theme.primary).toBe('#0d6efd');
+  });
+
+  it('uses custom variables in the dark theme', () => {
+    const theme = makeTheme(
+      { 'body-bg': '#ffffee', 'body-bg-dark': '#000011' },
+      { mode: 'dark' },
+    ) as ThemeVariables;
+
+    expect(theme['body-bg']).toBe('#000011');
+    expect(theme['modal-content-bg']).toBe('#000011');
+  });
+
   it('does not modify the default theme', () => {
     makeTheme({ blue: '#0000ff' });
 
@@ -73,6 +92,21 @@ describe('makeUtility', () => {
         }),
       ),
     ).toEqual(['d-none']);
+  });
+
+  it('sets all properties of a utility', () => {
+    const utility = makeUtility({
+      property: ['border-top-left-radius', 'border-top-right-radius'],
+      class: 'rounded-top',
+      responsive: true,
+      values: { 1: '4px' },
+    });
+    const style = { borderTopLeftRadius: 4, borderTopRightRadius: 4 };
+
+    expect(resolve(utility['rounded-top-1'], {})).toEqual(style);
+    expect(utility['rounded-top-md-1'].ast.children[0].children).toHaveLength(
+      2,
+    );
   });
 
   it('creates responsive variants for all breakpoints but xs', () => {

@@ -81,6 +81,7 @@ const styles = StyleSheet.create({
     }
   `,
   '.form-control.disabled': css`
+    color: $input-disabled-color;
     background-color: $input-disabled-bg;
     border-color: $input-disabled-border-color;
     // iOS fix for unreadable disabled content; see https://github.com/twbs/bootstrap/issues/11655.
@@ -149,7 +150,7 @@ const styles = StyleSheet.create({
       min-height: $input-height-sm + 8rem; // added for bootstrap-rn
     }
     @include platform(native) {
-      line-height: $input-font-size-sm * $line-height-base; // added for bootstrap-rn
+      line-height: $input-font-size-lg * $line-height-base; // added for bootstrap-rn
     }
   `,
   ...each(FORM_VALIDATION_STATES, (state, data: FormValidationState) => ({

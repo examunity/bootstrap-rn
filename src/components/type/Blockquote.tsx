@@ -13,6 +13,7 @@ const styles = StyleSheet.create({
   `,
   'blockquote --text': css`
     font-size: $blockquote-font-size;
+    line-height: $blockquote-font-size * $line-height-base; // added for bootstrap-rn
   `,
 });
 

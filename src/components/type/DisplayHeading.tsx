@@ -13,8 +13,11 @@ export interface DisplayHeadingProps extends TextProps {
 const styles = StyleSheet.create({
   ...each(DISPLAY_FONT_SIZES, (size, value) => ({
     [`.display-${size}`]: css`
+      font-family: $display-font-family;
+      font-style: $display-font-style;
+      font-weight: $display-font-weight;
       font-size: ${value};
-      line-height: ${value} * $headings-line-height;
+      line-height: ${value} * $display-line-height;
     `,
   })),
 });

@@ -25,7 +25,9 @@ const styles = StyleSheet.create({
     flex-direction: row-reverse; // added for bootstrap-rn
     // padding-right: $form-check-padding-start;
     // padding-left: 0;
-    // text-align: right;
+  `,
+  '.form-check-reverse --text': css`
+    text-align: right;
   `,
   '.form-switch.form-check': css`
     // padding-left: $form-switch-padding-start;
@@ -41,12 +43,16 @@ function FormCheck(props: FormCheckProps & React.RefAttributes<ViewRef>) {
     valid = false,
     invalid = false,
     style,
+    textStyle,
     ...elementProps
   } = props;
 
   const classes = getStyles(styles, [
     '.form-check',
     reverse && '.form-check-reverse',
+  ]);
+  const textClasses = getStyles(styles, [
+    reverse && '.form-check-reverse --text',
   ]);
 
   const contextValue = useMemo(
@@ -55,7 +61,12 @@ function FormCheck(props: FormCheckProps & React.RefAttributes<ViewRef>) {
   );
 
   return (
-    <View {...elementProps} ref={ref} style={[classes, style]}>
+    <View
+      {...elementProps}
+      ref={ref}
+      style={[classes, style]}
+      textStyle={[textClasses, textStyle]}
+    >
       <FormCheckContext.Provider value={contextValue}>
         {children}
       </FormCheckContext.Provider>

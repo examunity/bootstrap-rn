@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
     background-color: $toast-background-color;
     // background-clip: padding-box;
     border: $toast-border-width solid $toast-border-color;
-    // box-shadow: $toast-box-shadow;
+    box-shadow: $toast-box-shadow;
     border-radius: $toast-border-radius;
   `,
   '.toast --text': css`

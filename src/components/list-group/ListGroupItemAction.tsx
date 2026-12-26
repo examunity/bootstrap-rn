@@ -4,14 +4,13 @@ import StyleSheet from '../../style/StyleSheet';
 import css from '../../style/css';
 import Pressable, { PressableRef, PressableProps } from '../Pressable';
 import { getStyles, each } from '../../utils';
-import { THEME_COLORS } from '../../theme/proxies';
-import { shiftColor, shadeColor } from '../../theme/functions';
+import { THEME_COLORS, THEME_COLORS_BORDER_SUBTLE } from '../../theme/proxies';
 import useModifier from '../../hooks/useModifier';
 import useForcedContext from '../../hooks/useForcedContext';
 import { styles as baseStyles } from './ListGroupItem';
 import ListContext from '../helpers/ListContext';
 import ListGroupContext from './ListGroupContext';
-import type { ThemeVariables, UseTabbableProps } from '../../types';
+import type { UseTabbableProps } from '../../types';
 
 export interface ListGroupItemActionProps
   extends UseTabbableProps, PressableProps {
@@ -56,55 +55,32 @@ const actionStyles = StyleSheet.create({
       color: $list-group-action-active-color;
     }
   `,
-  ...each(THEME_COLORS, (state, value) => ({
+  ...each(THEME_COLORS, (state) => ({
     [`.list-group-item-${state}-action`]: css`
       &:hover {
-        background-color: ${shadeColor(
-          shiftColor(
-            value,
-            (t: ThemeVariables) => t['list-group-item-bg-scale'],
-          ),
-          0.1,
-        )};
+        background-color: ${THEME_COLORS_BORDER_SUBTLE[state]};
       }
 
       &:focus {
-        background-color: ${shadeColor(
-          shiftColor(
-            value,
-            (t: ThemeVariables) => t['list-group-item-bg-scale'],
-          ),
-          0.1,
-        )};
+        background-color: ${THEME_COLORS_BORDER_SUBTLE[state]};
+      }
+
+      &:active {
+        background-color: ${THEME_COLORS_BORDER_SUBTLE[state]};
       }
     `,
     [`.list-group-item-${state}-action --text`]: css`
       &:hover {
-        color: ${shiftColor(
-          value,
-          (t: ThemeVariables) => t['list-group-item-color-scale'],
-        )};
+        color: $body-emphasis-color;
       }
 
       &:focus {
-        color: ${shiftColor(
-          value,
-          (t: ThemeVariables) => t['list-group-item-color-scale'],
-        )};
+        color: $body-emphasis-color;
       }
-    `,
-    [`.list-group-item-${state}-action.active`]: css`
-      background-color: ${shiftColor(
-        value,
-        (t: ThemeVariables) => t['list-group-item-color-scale'],
-      )};
-      border-color: ${shiftColor(
-        value,
-        (t: ThemeVariables) => t['list-group-item-color-scale'],
-      )};
-    `,
-    [`.list-group-item-${state}-action.active --text`]: css`
-      color: $white;
+
+      &:active {
+        color: $body-emphasis-color;
+      }
     `,
   })),
 });
@@ -135,6 +111,8 @@ function ListGroupItemAction(
   const classes = getStyles(styles, [
     '.list-group-item',
     '.list-group-item-action',
+    color && `.list-group-item-${color}`,
+    color && `.list-group-item-${color}-action`,
     first && '.list-group-item:first-child',
     last && '.list-group-item:last-child',
     disabled && '.list-group-item.disabled',
@@ -146,26 +124,24 @@ function ListGroupItemAction(
       flush &&
       active &&
       '.list-group-item-flush + .list-group-item-flush.active',
-    color && `.list-group-item-${color}`,
-    color && `.list-group-item-${color}-action`,
   ]);
 
   const activeClasses = getStyles(styles, [
     '.list-group-item.active',
-    color && `.list-group-item-${color}-action.active`,
+    color && `.list-group-item-${color}.active`,
   ]);
 
   const textClasses = getStyles(styles, [
     '.list-group-item --text',
-    '.list-group-item-action --text',
-    disabled && '.list-group-item.disabled --text',
     color && `.list-group-item-${color} --text`,
+    '.list-group-item-action --text',
     color && `.list-group-item-${color}-action --text`,
+    disabled && '.list-group-item.disabled --text',
   ]);
 
   const activeTextClasses = getStyles(styles, [
     '.list-group-item.active --text',
-    color && `.list-group-item-${color}-action.active --text`,
+    color && `.list-group-item-${color}.active --text`,
   ]);
 
   const role = Platform.OS === 'web' ? 'listitem' : undefined;

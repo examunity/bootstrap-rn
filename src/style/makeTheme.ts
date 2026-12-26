@@ -1,6 +1,7 @@
 import transform, { RootNode } from './transform';
 import variables from '../theme/variables';
-import type { ExtendedStyle } from '../types';
+import darkVariables from '../theme/generated/darkVariables';
+import type { ExtendedStyle, ThemeVariables } from '../types';
 
 type SourceType =
   | object
@@ -28,8 +29,34 @@ const extractVariables = (
   return { ...result[0].variables, ...baseVariables };
 };
 
-export default function makeTheme(customVariables?: object): object {
-  const customTheme = extractVariables(customVariables);
+type ThemeOptions = {
+  mode?: 'light' | 'dark';
+};
 
-  return extractVariables(variables, { preferTheme: true }, customTheme);
+export default function makeTheme(
+  customVariables?: object,
+  { mode = 'light' }: ThemeOptions = {},
+): object {
+  const customTheme = extractVariables(customVariables);
+  const theme: ThemeVariables = extractVariables(
+    variables,
+    { preferTheme: true },
+    customTheme,
+  );
+
+  if (mode === 'light') {
+    return theme;
+  }
+
+  // Like Bootstrap's color modes: Replace the global variables by the ones of
+  // the dark mode and derive the variables of the components from them.
+  const darkTheme: ThemeVariables = { ...customTheme };
+
+  Object.entries(darkVariables).forEach(([name, darkName]) => {
+    darkTheme[name] = theme[darkName];
+    // Keep the value, as it may be derived from a replaced variable.
+    darkTheme[darkName] = theme[darkName];
+  });
+
+  return extractVariables(variables, { preferTheme: true }, darkTheme);
 }

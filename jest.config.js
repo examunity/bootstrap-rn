@@ -1,6 +1,7 @@
 // The style implementation differs between native and web (*.web.ts), so there
 // is one project for each of them:
 // - native: *.test.ts, runs with react-native (ios by default)
+// - native also compares the theme and components with Bootstrap (see test).
 // - web: *.web.test.ts, resolves *.web.ts files and react-native-web
 
 // The babel preset is configured here instead of in a babel.config.js, so that
@@ -21,10 +22,17 @@ module.exports = {
     {
       displayName: 'native',
       preset: 'react-native',
-      roots: ['<rootDir>/src'],
-      testMatch: ['**/__tests__/**/*.test.{ts,tsx}'],
+      roots: ['<rootDir>/src', '<rootDir>/test'],
+      testMatch: [
+        '**/__tests__/**/*.test.{ts,tsx}',
+        '<rootDir>/test/**/*.test.{ts,tsx}',
+      ],
       testPathIgnorePatterns: ['/node_modules/', '\\.web\\.test\\.tsx?$'],
       transform,
+      // These packages are published with untransformed code.
+      transformIgnorePatterns: [
+        'node_modules/(?!((jest-)?react-native|@react-native(-community)?|@rn-primitives)/)',
+      ],
       restoreMocks: true,
     },
     {

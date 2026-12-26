@@ -26,8 +26,7 @@ export interface MenuComponentProps {
 
 export interface PickerProps extends UseFormFieldProps, PressableProps {
   children:
-    | React.ReactElement<PickerItemProps>
-    | React.ReactElement<PickerItemProps>[];
+    React.ReactElement<PickerItemProps> | React.ReactElement<PickerItemProps>[];
   selectedValue?: string | null | undefined;
   onValueChange?: (value: string) => void;
   onFocus?: (e: NativeSyntheticEvent<TargetedEvent>) => void;
@@ -85,6 +84,7 @@ const styles = StyleSheet.create({
     padding-bottom: $form-select-padding-y-sm;
     padding-left: $form-select-padding-x-sm;
     font-size: $form-select-font-size-sm;
+    line-height: $form-select-font-size-sm * $form-select-line-height; // added for bootstrap-rn
     border-radius: $form-select-border-radius-sm;
   `,
   '.form-select-lg': css`
@@ -92,6 +92,7 @@ const styles = StyleSheet.create({
     padding-bottom: $form-select-padding-y-lg;
     padding-left: $form-select-padding-x-lg;
     font-size: $form-select-font-size-lg;
+    line-height: $form-select-font-size-lg * $form-select-line-height; // added for bootstrap-rn
     border-radius: $form-select-border-radius-lg;
   `,
   ...each(FORM_VALIDATION_STATES, (state, data: FormValidationState) => ({

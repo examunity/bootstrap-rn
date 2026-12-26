@@ -23,6 +23,7 @@ const styles = StyleSheet.create({
     [`.navbar-expand${infix(next(breakpoint))} .offcanvas-body`]: css`
       @include media-breakpoint-up(${next(breakpoint)}) {
         display: flex;
+        flex-direction: row; // added for bootstrap-rn
         flex-grow: 0;
         padding: 0;
         // overflow-y: visible;

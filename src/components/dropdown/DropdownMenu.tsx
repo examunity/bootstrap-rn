@@ -82,6 +82,9 @@ const styles = StyleSheet.create({
   '.navbar-nav .dropdown-menu': css`
     position: relative; // static;
   `,
+  '.navbar-nav .dropdown-menu[data-bs-popper]': css`
+    margin-top: $dropdown-spacer;
+  `,
   ...each(GRID_BREAKPOINTS, (breakpoint) => ({
     [`.navbar-expand${infix(next(breakpoint))} .navbar-nav .dropdown-menu`]: css`
       @include media-breakpoint-up(${next(breakpoint)}) {
@@ -95,6 +98,10 @@ const styles = StyleSheet.create({
     text-align: left; // Ensures proper alignment if parent has it changed (e.g., modal footer)
   `,
 });
+
+// The larger breakpoint overrides the smaller one.
+const isStartLast = (start: AlignmentBreakpoints, end: AlignmentBreakpoints) =>
+  ALIGNMENT_BREAKPOINTS.indexOf(start) > ALIGNMENT_BREAKPOINTS.indexOf(end);
 
 const getAlign = (
   media: MediaHandler,
@@ -113,10 +120,7 @@ const getAlign = (
     return 'end';
   }
 
-  const startIndex = ALIGNMENT_BREAKPOINTS.indexOf(start);
-  const endIndex = ALIGNMENT_BREAKPOINTS.indexOf(end);
-
-  return startIndex > endIndex ? 'start' : 'end';
+  return isStartLast(start, end) ? 'start' : 'end';
 };
 
 function DropdownMenu(props: DropdownMenuProps & React.RefAttributes<ViewRef>) {
@@ -165,18 +169,22 @@ function DropdownMenu(props: DropdownMenuProps & React.RefAttributes<ViewRef>) {
     !(navbar.expand && (navbar.expand === true || media.up(navbar.expand)));
   const hasStaticStyle = isStatic && !isCollapsedNavbar;
 
+  const startStyle =
+    hasStaticStyle &&
+    start &&
+    `.dropdown-menu${start === true ? '' : `-${start}`}-start[data-bs-popper]`;
+  const endStyle =
+    hasStaticStyle &&
+    end &&
+    `.dropdown-menu${end === true ? '' : `-${end}`}-end[data-bs-popper]`;
+
   const classes = getStyles(styles, [
     '.dropdown-menu',
     // Non-Popper styles
     hasStaticStyle && '.dropdown-menu[data-bs-popper]',
-    hasStaticStyle &&
-      start &&
-      `.dropdown-menu${
-        start === true ? '' : `-${start}`
-      }-start[data-bs-popper]`,
-    hasStaticStyle &&
-      end &&
-      `.dropdown-menu${end === true ? '' : `-${end}`}-end[data-bs-popper]`,
+    ...(isStartLast(start, end)
+      ? [endStyle, startStyle]
+      : [startStyle, endStyle]),
     hasStaticStyle &&
       direction === 'up' &&
       '.dropup .dropdown-menu[data-bs-popper]',
@@ -188,6 +196,7 @@ function DropdownMenu(props: DropdownMenuProps & React.RefAttributes<ViewRef>) {
       '.dropstart .dropdown-menu[data-bs-popper]',
     // Navbar styles
     navbar && '.navbar-nav .dropdown-menu',
+    isCollapsedNavbar && '.navbar-nav .dropdown-menu[data-bs-popper]',
     navbar &&
       navbar.expand &&
       `.navbar-expand${

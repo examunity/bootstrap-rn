@@ -20,13 +20,14 @@ const styles = StyleSheet.create({
     // z-index: $zindex-tooltip;
     // display: block;
     margin: $tooltip-margin;
-    // opacity: 0;
+    opacity: $tooltip-opacity;
   `,
   '.tooltip --text': css`
     // Our parent element can be arbitrary since tooltips are by default inserted as a sibling of their target element.
     // So reset our font and text properties to avoid inheriting weird values.
     // @include reset-text();
     font-size: $tooltip-font-size;
+    line-height: $tooltip-font-size * $line-height-base; // added for bootstrap-rn
     // Allow breaking very long words so they don't overflow the tooltip's bounds
     // word-wrap: break-word;
   `,

@@ -77,6 +77,7 @@ const styles = StyleSheet.create({
     margin-top: -0.5 * $offcanvas-padding-y;
     margin-right: -0.5 * $offcanvas-padding-x;
     margin-bottom: -0.5 * $offcanvas-padding-y;
+    margin-left: auto;
 
     // Workaround for missing box-sizing in react native.
     width: $btn-close-width + $offcanvas-padding-x;

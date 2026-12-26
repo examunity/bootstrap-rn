@@ -13,6 +13,7 @@ const styles = StyleSheet.create({
   `,
   '.form-text --text': css`
     font-size: $form-text-font-size;
+    line-height: $form-text-font-size * $line-height-base; // added for bootstrap-rn
     font-style: $form-text-font-style;
     font-weight: $form-text-font-weight;
     color: $form-text-color;

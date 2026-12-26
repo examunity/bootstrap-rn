@@ -1,0 +1,458 @@
+{
+  "offcanvas-start@xs": {
+    "backdrop": {
+      "background-color": "rgba(0,0,0,1)",
+      "opacity": "0.5"
+    },
+    "offcanvas": {
+      "background-color": "rgba(33,37,41,1)",
+      "border-right-width": "1px",
+      "border-right-color": "rgba(255,255,255,0.15)",
+      "border-right-style": "solid",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "header": {
+      "padding-top": "16px",
+      "padding-right": "16px",
+      "padding-bottom": "16px",
+      "padding-left": "16px",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "title": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "close": {
+      "opacity": "0.5",
+      "background-image": "url('data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#000'><path d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414'/></svg>')",
+      "background-position": "50% 50%",
+      "background-repeat": "no-repeat",
+      "background-size": "16px auto",
+      "margin-top": "-8px",
+      "padding-top": "8px",
+      "margin-right": "-8px",
+      "padding-right": "8px",
+      "margin-bottom": "-8px",
+      "padding-bottom": "8px",
+      "margin-left": "303.656px",
+      "padding-left": "8px",
+      "border-top-left-radius": "6px",
+      "border-top-right-radius": "6px",
+      "border-bottom-right-radius": "6px",
+      "border-bottom-left-radius": "6px"
+    },
+    "text": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "offcanvas-start@xl": {
+    "backdrop": {
+      "background-color": "rgba(0,0,0,1)",
+      "opacity": "0.5"
+    },
+    "offcanvas": {
+      "background-color": "rgba(33,37,41,1)",
+      "border-right-width": "1px",
+      "border-right-color": "rgba(255,255,255,0.15)",
+      "border-right-style": "solid",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "header": {
+      "padding-top": "16px",
+      "padding-right": "16px",
+      "padding-bottom": "16px",
+      "padding-left": "16px",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "title": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "close": {
+      "opacity": "0.5",
+      "background-image": "url('data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#000'><path d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414'/></svg>')",
+      "background-position": "50% 50%",
+      "background-repeat": "no-repeat",
+      "background-size": "16px auto",
+      "margin-top": "-8px",
+      "padding-top": "8px",
+      "margin-right": "-8px",
+      "padding-right": "8px",
+      "margin-bottom": "-8px",
+      "padding-bottom": "8px",
+      "margin-left": "303.656px",
+      "padding-left": "8px",
+      "border-top-left-radius": "6px",
+      "border-top-right-radius": "6px",
+      "border-bottom-right-radius": "6px",
+      "border-bottom-left-radius": "6px"
+    },
+    "text": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "offcanvas-end@xs": {
+    "backdrop": {
+      "background-color": "rgba(0,0,0,1)",
+      "opacity": "0.5"
+    },
+    "offcanvas": {
+      "background-color": "rgba(33,37,41,1)",
+      "border-left-width": "1px",
+      "border-left-color": "rgba(255,255,255,0.15)",
+      "border-left-style": "solid",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "header": {
+      "padding-top": "16px",
+      "padding-right": "16px",
+      "padding-bottom": "16px",
+      "padding-left": "16px",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "title": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "close": {
+      "opacity": "0.5",
+      "background-image": "url('data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#000'><path d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414'/></svg>')",
+      "background-position": "50% 50%",
+      "background-repeat": "no-repeat",
+      "background-size": "16px auto",
+      "margin-top": "-8px",
+      "padding-top": "8px",
+      "margin-right": "-8px",
+      "padding-right": "8px",
+      "margin-bottom": "-8px",
+      "padding-bottom": "8px",
+      "margin-left": "303.656px",
+      "padding-left": "8px",
+      "border-top-left-radius": "6px",
+      "border-top-right-radius": "6px",
+      "border-bottom-right-radius": "6px",
+      "border-bottom-left-radius": "6px"
+    },
+    "text": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "offcanvas-end@xl": {
+    "backdrop": {
+      "background-color": "rgba(0,0,0,1)",
+      "opacity": "0.5"
+    },
+    "offcanvas": {
+      "background-color": "rgba(33,37,41,1)",
+      "border-left-width": "1px",
+      "border-left-color": "rgba(255,255,255,0.15)",
+      "border-left-style": "solid",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "header": {
+      "padding-top": "16px",
+      "padding-right": "16px",
+      "padding-bottom": "16px",
+      "padding-left": "16px",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "title": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "close": {
+      "opacity": "0.5",
+      "background-image": "url('data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#000'><path d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414'/></svg>')",
+      "background-position": "50% 50%",
+      "background-repeat": "no-repeat",
+      "background-size": "16px auto",
+      "margin-top": "-8px",
+      "padding-top": "8px",
+      "margin-right": "-8px",
+      "padding-right": "8px",
+      "margin-bottom": "-8px",
+      "padding-bottom": "8px",
+      "margin-left": "303.656px",
+      "padding-left": "8px",
+      "border-top-left-radius": "6px",
+      "border-top-right-radius": "6px",
+      "border-bottom-right-radius": "6px",
+      "border-bottom-left-radius": "6px"
+    },
+    "text": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "offcanvas-top@xs": {
+    "backdrop": {
+      "background-color": "rgba(0,0,0,1)",
+      "opacity": "0.5"
+    },
+    "offcanvas": {
+      "background-color": "rgba(33,37,41,1)",
+      "border-bottom-width": "1px",
+      "border-bottom-color": "rgba(255,255,255,0.15)",
+      "border-bottom-style": "solid",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "header": {
+      "padding-top": "16px",
+      "padding-right": "16px",
+      "padding-bottom": "16px",
+      "padding-left": "16px",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "title": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "close": {
+      "opacity": "0.5",
+      "background-image": "url('data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#000'><path d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414'/></svg>')",
+      "background-position": "50% 50%",
+      "background-repeat": "no-repeat",
+      "background-size": "16px auto",
+      "margin-top": "-8px",
+      "padding-top": "8px",
+      "margin-right": "-8px",
+      "padding-right": "8px",
+      "margin-bottom": "-8px",
+      "padding-bottom": "8px",
+      "margin-left": "304.656px",
+      "padding-left": "8px",
+      "border-top-left-radius": "6px",
+      "border-top-right-radius": "6px",
+      "border-bottom-right-radius": "6px",
+      "border-bottom-left-radius": "6px"
+    },
+    "text": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "offcanvas-top@xl": {
+    "backdrop": {
+      "background-color": "rgba(0,0,0,1)",
+      "opacity": "0.5"
+    },
+    "offcanvas": {
+      "background-color": "rgba(33,37,41,1)",
+      "border-bottom-width": "1px",
+      "border-bottom-color": "rgba(255,255,255,0.15)",
+      "border-bottom-style": "solid",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "header": {
+      "padding-top": "16px",
+      "padding-right": "16px",
+      "padding-bottom": "16px",
+      "padding-left": "16px",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "title": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "close": {
+      "opacity": "0.5",
+      "background-image": "url('data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#000'><path d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414'/></svg>')",
+      "background-position": "50% 50%",
+      "background-repeat": "no-repeat",
+      "background-size": "16px auto",
+      "margin-top": "-8px",
+      "padding-top": "8px",
+      "margin-right": "-8px",
+      "padding-right": "8px",
+      "margin-bottom": "-8px",
+      "padding-bottom": "8px",
+      "margin-left": "1204.66px",
+      "padding-left": "8px",
+      "border-top-left-radius": "6px",
+      "border-top-right-radius": "6px",
+      "border-bottom-right-radius": "6px",
+      "border-bottom-left-radius": "6px"
+    },
+    "text": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "offcanvas-bottom@xs": {
+    "backdrop": {
+      "background-color": "rgba(0,0,0,1)",
+      "opacity": "0.5"
+    },
+    "offcanvas": {
+      "background-color": "rgba(33,37,41,1)",
+      "border-top-width": "1px",
+      "border-top-color": "rgba(255,255,255,0.15)",
+      "border-top-style": "solid",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "header": {
+      "padding-top": "16px",
+      "padding-right": "16px",
+      "padding-bottom": "16px",
+      "padding-left": "16px",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "title": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "close": {
+      "opacity": "0.5",
+      "background-image": "url('data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#000'><path d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414'/></svg>')",
+      "background-position": "50% 50%",
+      "background-repeat": "no-repeat",
+      "background-size": "16px auto",
+      "margin-top": "-8px",
+      "padding-top": "8px",
+      "margin-right": "-8px",
+      "padding-right": "8px",
+      "margin-bottom": "-8px",
+      "padding-bottom": "8px",
+      "margin-left": "304.656px",
+      "padding-left": "8px",
+      "border-top-left-radius": "6px",
+      "border-top-right-radius": "6px",
+      "border-bottom-right-radius": "6px",
+      "border-bottom-left-radius": "6px"
+    },
+    "text": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  },
+  "offcanvas-bottom@xl": {
+    "backdrop": {
+      "background-color": "rgba(0,0,0,1)",
+      "opacity": "0.5"
+    },
+    "offcanvas": {
+      "background-color": "rgba(33,37,41,1)",
+      "border-top-width": "1px",
+      "border-top-color": "rgba(255,255,255,0.15)",
+      "border-top-style": "solid",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "header": {
+      "padding-top": "16px",
+      "padding-right": "16px",
+      "padding-bottom": "16px",
+      "padding-left": "16px",
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "title": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "20px",
+      "font-weight": "500",
+      "line-height": "30px"
+    },
+    "close": {
+      "opacity": "0.5",
+      "background-image": "url('data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#000'><path d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414'/></svg>')",
+      "background-position": "50% 50%",
+      "background-repeat": "no-repeat",
+      "background-size": "16px auto",
+      "margin-top": "-8px",
+      "padding-top": "8px",
+      "margin-right": "-8px",
+      "padding-right": "8px",
+      "margin-bottom": "-8px",
+      "padding-bottom": "8px",
+      "margin-left": "1204.66px",
+      "padding-left": "8px",
+      "border-top-left-radius": "6px",
+      "border-top-right-radius": "6px",
+      "border-bottom-right-radius": "6px",
+      "border-bottom-left-radius": "6px"
+    },
+    "text": {
+      "color": "rgba(222,226,230,1)",
+      "font-size": "16px",
+      "font-weight": "400",
+      "line-height": "24px"
+    }
+  }
+}

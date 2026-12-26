@@ -3,9 +3,12 @@ import View, { ViewProps, ViewRef } from '../View';
 import StyleSheet from '../../style/StyleSheet';
 import css from '../../style/css';
 import { getStyles, each } from '../../utils';
-import { THEME_COLORS } from '../../theme/proxies';
-import { shiftColor } from '../../theme/functions';
-import type { ThemeVariables } from '../../types';
+import {
+  THEME_COLORS,
+  THEME_COLORS_BG_SUBTLE,
+  THEME_COLORS_BORDER_SUBTLE,
+  THEME_COLORS_TEXT,
+} from '../../theme/proxies';
 
 export interface AlertProps extends ViewProps {
   color?: keyof typeof THEME_COLORS;
@@ -21,22 +24,13 @@ const styles = StyleSheet.create({
     border: $alert-border-width solid transparent;
     border-radius: $alert-border-radius;
   `,
-  ...each(THEME_COLORS, (state, value) => ({
+  ...each(THEME_COLORS, (state) => ({
     [`.alert-${state}`]: css`
-      background-color: ${shiftColor(
-        value,
-        (t: ThemeVariables) => t['alert-bg-scale'],
-      )};
-      border-color: ${shiftColor(
-        value,
-        (t: ThemeVariables) => t['alert-border-scale'],
-      )};
+      background-color: ${THEME_COLORS_BG_SUBTLE[state]};
+      border-color: ${THEME_COLORS_BORDER_SUBTLE[state]};
     `,
     [`.alert-${state} --text`]: css`
-      color: ${shiftColor(
-        value,
-        (t: ThemeVariables) => t['alert-color-scale'],
-      )};
+      color: ${THEME_COLORS_TEXT[state]};
     `,
   })),
   /* '.alert-dismissible': {

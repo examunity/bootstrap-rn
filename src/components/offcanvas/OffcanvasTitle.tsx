@@ -12,7 +12,7 @@ export interface OffcanvasTitleProps extends TextProps {}
 const styles = StyleSheet.create({
   '.offcanvas-title': css`
     margin-bottom: 0;
-    line-height: $font-size-base * $offcanvas-title-line-height;
+    line-height: $h5-font-size * $offcanvas-title-line-height;
   `,
 });
 

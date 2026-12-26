@@ -34,21 +34,25 @@ export default function useStyle<T extends BaseStyle>(
       return null;
     }
 
-    const names = styleName.split(' ');
-
-    return names.map((name) => {
+    return styleName.split(' ').filter((name) => {
       if (!utilitiesStyles[name]) {
         // eslint-disable-next-line no-console
         console.warn(`Unknown utility style "${name}".`);
 
-        return null;
+        return false;
       }
 
-      return utilitiesStyles[name];
+      return true;
     });
-  }, [styleName]);
+  }, [styleName, utilitiesStyles]);
 
-  const styles = normalize(utilities ? [style, ...utilities] : style);
+  // The styles are resolved on every render, as they depend on the active
+  // theme (see StyleSheet.build).
+  const styles = normalize(
+    utilities
+      ? [style, ...utilities.map((name) => utilitiesStyles[name])]
+      : style,
+  );
 
   return (state: InteractionState) => {
     const basicStyles: T[] = [];

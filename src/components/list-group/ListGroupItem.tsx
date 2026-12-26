@@ -4,12 +4,15 @@ import StyleSheet from '../../style/StyleSheet';
 import css from '../../style/css';
 import View, { ViewProps, ViewRef } from '../View';
 import { getStyles, each } from '../../utils';
-import { THEME_COLORS } from '../../theme/proxies';
-import { shiftColor } from '../../theme/functions';
+import {
+  THEME_COLORS,
+  THEME_COLORS_BG_SUBTLE,
+  THEME_COLORS_BORDER_SUBTLE,
+  THEME_COLORS_TEXT,
+} from '../../theme/proxies';
 import useForcedContext from '../../hooks/useForcedContext';
 import ListContext from '../helpers/ListContext';
 import ListGroupContext from './ListGroupContext';
-import type { ThemeVariables } from '../../types';
 
 export interface ListGroupItemProps extends ViewProps {
   color?: keyof typeof THEME_COLORS;
@@ -75,18 +78,20 @@ export const styles = StyleSheet.create({
   '.list-group-item-flush + .list-group-item-flush.active': css`
     border-top-width: $list-group-border-width; // added for bootstrap-rn
   `,
-  ...each(THEME_COLORS, (state, value) => ({
+  ...each(THEME_COLORS, (state) => ({
     [`.list-group-item-${state}`]: css`
-      background-color: ${shiftColor(
-        value,
-        (t: ThemeVariables) => t['list-group-item-bg-scale'],
-      )};
+      background-color: ${THEME_COLORS_BG_SUBTLE[state]};
+      border-color: ${THEME_COLORS_BORDER_SUBTLE[state]};
     `,
     [`.list-group-item-${state} --text`]: css`
-      color: ${shiftColor(
-        value,
-        (t: ThemeVariables) => t['list-group-item-color-scale'],
-      )};
+      color: ${THEME_COLORS_TEXT[state]};
+    `,
+    [`.list-group-item-${state}.active`]: css`
+      background-color: ${THEME_COLORS_TEXT[state]};
+      border-color: ${THEME_COLORS_TEXT[state]};
+    `,
+    [`.list-group-item-${state}.active --text`]: css`
+      color: ${THEME_COLORS_BG_SUBTLE[state]};
     `,
   })),
 });
@@ -112,8 +117,10 @@ function ListGroupItem(
     '.list-group-item',
     first && '.list-group-item:first-child',
     last && '.list-group-item:last-child',
-    active && '.list-group-item.active',
+    color && `.list-group-item-${color}`,
     disabled && '.list-group-item.disabled',
+    active && '.list-group-item.active',
+    active && color && `.list-group-item-${color}.active`,
     !first && '.list-group-item + .list-group-item',
     !first && active && '.list-group-item + .list-group-item.active',
     flush && '.list-group-item-flush',
@@ -122,14 +129,14 @@ function ListGroupItem(
       flush &&
       active &&
       '.list-group-item-flush + .list-group-item-flush.active',
-    color && `.list-group-item-${color}`,
   ]);
 
   const textClasses = getStyles(styles, [
     '.list-group-item --text',
-    active && '.list-group-item.active --text',
-    disabled && '.list-group-item.disabled --text',
     color && `.list-group-item-${color} --text`,
+    disabled && '.list-group-item.disabled --text',
+    active && '.list-group-item.active --text',
+    active && color && `.list-group-item-${color}.active --text`,
   ]);
 
   const role = Platform.OS === 'web' ? 'listitem' : undefined;

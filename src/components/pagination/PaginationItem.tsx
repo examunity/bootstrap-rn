@@ -14,42 +14,54 @@ export interface PaginationItemProps extends ViewProps {
 
 const styles = StyleSheet.create({
   '.pagination-item': css`
-    padding-bottom: $pagination-padding-y;
-    padding-top: $pagination-padding-y;
-    padding-left: $pagination-padding-x;
-    padding-right: $pagination-padding-x;
-    border: $list-group-border-width solid $list-group-border-color;
+    padding: $pagination-padding-y $pagination-padding-x;
+    background-color: $pagination-bg;
+    border: $pagination-border-width solid $pagination-border-color;
 
     &:hover {
-      color: $pagination-hover-color;
       background-color: $pagination-hover-bg;
       border-color: $pagination-hover-border-color;
     }
 
     &:focus {
-      color: $pagination-focus-color;
       background-color: $pagination-focus-bg;
-      // box-shadow: $pagination-focus-box-shadow;
-      // outline: $pagination-focus-outline;
+      @include platform(web) {
+        outline-style: none; // $pagination-focus-outline
+        box-shadow: $pagination-focus-box-shadow;
+      }
     }
   `,
+  '.pagination-item --text': css`
+    font-size: $pagination-font-size;
+    line-height: $pagination-font-size * $line-height-base; // added for bootstrap-rn
+    color: $pagination-color;
+  `,
+  '.pagination-item:not(:first-child)': css`
+    margin-left: $pagination-margin-start;
+  `,
   '.pagination-item:first-child': css`
-    border-top-left-radius: $list-group-border-radius;
-    border-bottom-left-radius: $list-group-border-radius;
+    border-top-left-radius: $pagination-border-radius;
+    border-bottom-left-radius: $pagination-border-radius;
   `,
   '.pagination-item:last-child': css`
-    border-top-right-radius: $list-group-border-radius;
-    border-bottom-right-radius: $list-group-border-radius;
+    border-top-right-radius: $pagination-border-radius;
+    border-bottom-right-radius: $pagination-border-radius;
   `,
   '.pagination-item.active': css`
-    color: $pagination-active-color;
+    z-index: 3;
     background-color: $pagination-active-bg;
     border-color: $pagination-active-border-color;
   `,
+  '.pagination-item.active --text': css`
+    color: $pagination-active-color;
+  `,
   '.pagination-item.disabled': css`
-    color: $pagination-disabled-color;
+    pointer-events: none;
     background-color: $pagination-disabled-bg;
     border-color: $pagination-disabled-border-color;
+  `,
+  '.pagination-item.disabled --text': css`
+    color: $pagination-disabled-color;
   `,
 });
 
@@ -70,6 +82,7 @@ function PaginationItem(
 
   const classes = getStyles(styles, [
     '.pagination-item',
+    !first && '.pagination-item:not(:first-child)',
     first && '.pagination-item:first-child',
     last && '.pagination-item:last-child',
     active && '.pagination-item.active',
@@ -77,8 +90,9 @@ function PaginationItem(
   ]);
 
   const textClasses = getStyles(styles, [
-    active && '.pagination-item.active',
-    disabled && '.pagination-item.disabled',
+    '.pagination-item --text',
+    active && '.pagination-item.active --text',
+    disabled && '.pagination-item.disabled --text',
   ]);
 
   const role = Platform.OS === 'web' ? 'listitem' : undefined;
@@ -97,42 +111,3 @@ function PaginationItem(
 }
 
 export default PaginationItem;
-
-/*
-$pagination-padding-y:              .375rem;
-$pagination-padding-x:              .75rem;
-$pagination-padding-y-sm:           .25rem;
-$pagination-padding-x-sm:           .5rem;
-$pagination-padding-y-lg:           .75rem;
-$pagination-padding-x-lg:           1.5rem;
-
-$pagination-color:                  $link-color;
-$pagination-bg:                     $white;
-$pagination-border-width:           $border-width;
-$pagination-border-radius:          $border-radius;
-$pagination-margin-start:           -$pagination-border-width;
-$pagination-border-color:           $gray-300;
-
-$pagination-focus-color:            $link-hover-color;
-$pagination-focus-bg:               $gray-200;
-$pagination-focus-box-shadow:       $input-btn-focus-box-shadow;
-$pagination-focus-outline:          0;
-
-$pagination-hover-color:            $link-hover-color;
-$pagination-hover-bg:               $gray-200;
-$pagination-hover-border-color:     $gray-300;
-
-$pagination-active-color:           $component-active-color;
-$pagination-active-bg:              $component-active-bg;
-$pagination-active-border-color:    $pagination-active-bg;
-
-$pagination-disabled-color:         $gray-600;
-$pagination-disabled-bg:            $white;
-$pagination-disabled-border-color:  $gray-300;
-
-$pagination-transition:              color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
-
-$pagination-border-radius-sm:       $border-radius-sm;
-$pagination-border-radius-lg:       $border-radius-lg;
-
-*/

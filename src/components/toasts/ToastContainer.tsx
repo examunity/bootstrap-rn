@@ -10,7 +10,8 @@ export interface ToastContainerProps extends ViewProps {}
 
 const styles = StyleSheet.create({
   '.toast-container': css`
-    width: 100%; // max-content;
+    position: absolute;
+    // width: max-content;
     max-width: 100%;
     pointer-events: none;
   `,

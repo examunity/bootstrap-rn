@@ -2,13 +2,14 @@ import React, { useContext } from 'react';
 import invariant from 'tiny-invariant';
 import Pressable, { PressableRef, PressableProps } from '../Pressable';
 import { THEME_COLORS } from '../../theme/proxies';
-import { shadeColor, colorContrast } from '../../theme/functions';
+import { colorContrast } from '../../theme/functions';
 import ButtonGroupContext, {
   ButtonGroupContextType,
 } from '../button-group/ButtonGroupContext';
 import StyleSheet from '../../style/StyleSheet';
 import css from '../../style/css';
 import { getStyles, each } from '../../utils';
+import { getButtonVariant } from './buttonVariant';
 import useToggleButton from './useToggleButton';
 import ListContext from '../helpers/ListContext';
 import type { ThemeVariables } from '../../types';
@@ -42,15 +43,6 @@ const styles = StyleSheet.create({
     @include platform(web) {
       &:focus-visible {
         outline-style: none; // outline: 0;
-        box-shadow: $btn-focus-box-shadow;
-      }
-
-      &:active {
-        // box-shadow: $btn-active-box-shadow;
-
-        &:focus-visible {
-          box-shadow: $btn-focus-box-shadow; // , $btn-active-box-shadow;
-        }
       }
     }
   `,
@@ -58,7 +50,7 @@ const styles = StyleSheet.create({
     font-family: $btn-font-family;
     font-weight: $btn-font-weight;
     line-height: $btn-font-size * $btn-line-height;
-    color: $body-color;
+    color: $btn-color;
     text-align: center;
     text-decoration: none; // if($link-decoration == none, null, none);
     white-space: $btn-white-space;
@@ -66,8 +58,8 @@ const styles = StyleSheet.create({
     font-size: $btn-font-size;
 
     &:hover {
-      color: $body-color;
-      text-decoration: none; // if($link-decoration == none, null, none);
+      text-decoration: ${(t: ThemeVariables) =>
+        t['link-hover-decoration'] === 'underline' ? 'none' : null};
     }
   `,
   '.btn.disabled': css`
@@ -75,144 +67,126 @@ const styles = StyleSheet.create({
     opacity: $btn-disabled-opacity;
     // @include box-shadow(none);
   `,
-  ...each(THEME_COLORS, (color, value) => ({
-    [`.btn-${color}`]: css`
-      background-color: ${value};
-      border-color: ${value};
-      // @include box-shadow($btn-box-shadow);
+  ...each(THEME_COLORS, (color, value) => {
+    const variant = getButtonVariant(color, value);
 
-      &:hover {
-        background-color: ${shadeColor(
-          value,
-          (t: ThemeVariables) => t['btn-hover-bg-shade-amount'],
-        )};
-        border-color: ${shadeColor(
-          value,
-          (t: ThemeVariables) => t['btn-hover-border-shade-amount'],
-        )};
-      }
+    return {
+      [`.btn-${color}`]: css`
+        background-color: ${value};
+        border-color: ${value};
+        // @include box-shadow($btn-box-shadow);
 
-      &:focus-visible {
-        background-color: ${shadeColor(
-          value,
-          (t: ThemeVariables) => t['btn-hover-bg-shade-amount'],
-        )};
-        border-color: ${shadeColor(
-          value,
-          (t: ThemeVariables) => t['btn-hover-border-shade-amount'],
-        )};
-        /* @if $enable-shadows {
-          @include box-shadow($btn-box-shadow, 0 0 0 $btn-focus-width rgba(mix($color, $border, 15%), .5));
-        } @else {
-          // Avoid using mixin so we can pass custom focus shadow properly
-          box-shadow: 0 0 0 $btn-focus-width rgba(mix($color, $border, 15%), .5);
-        } */
-      }
+        &:hover {
+          background-color: ${variant.hoverBackground};
+          border-color: ${variant.hoverBorder};
+        }
 
-      &:active {
-        background-color: ${shadeColor(
-          value,
-          (t: ThemeVariables) => t['btn-active-bg-shade-amount'],
-        )};
+        &:focus-visible {
+          background-color: ${variant.hoverBackground};
+          border-color: ${variant.hoverBorder};
+          @include platform(web) {
+            box-shadow: 0 0 0 $btn-focus-width rgba(${variant.focusShadow}, 0.5);
+          }
+        }
+
+        &:active {
+          background-color: ${variant.activeBackground};
+          // Remove CSS gradients if they're enabled
+          // background-image: if($enable-gradients, none, null);
+          border-color: ${variant.activeBorder};
+        }
+      `,
+      [`.btn-${color} --text`]: css`
+        color: ${variant.color};
+
+        &:hover {
+          color: ${variant.hoverColor};
+        }
+
+        &:focus-visible {
+          color: ${variant.hoverColor};
+        }
+
+        &:active {
+          color: ${variant.activeColor};
+        }
+      `,
+      [`.btn-${color}.active`]: css`
+        background-color: ${variant.activeBackground};
         // Remove CSS gradients if they're enabled
         // background-image: if($enable-gradients, none, null);
-        border-color: ${shadeColor(
-          value,
-          (t: ThemeVariables) => t['btn-active-border-shade-amount'],
-        )};
-      }
-    `,
-    [`.btn-${color} --text`]: css`
-      color: ${colorContrast(value)};
-
-      &:hover {
-        color: ${colorContrast(value)};
-      }
-
-      &:focus-visible {
-        color: ${colorContrast(value)};
-      }
-
-      &:active {
-        color: ${colorContrast(value)};
-      }
-    `,
-    [`.btn-${color}.active`]: css`
-      background-color: ${shadeColor(
-        value,
-        (t: ThemeVariables) => t['btn-active-bg-shade-amount'],
-      )};
-      // Remove CSS gradients if they're enabled
-      // background-image: if($enable-gradients, none, null);
-      border-color: ${shadeColor(
-        value,
-        (t: ThemeVariables) => t['btn-active-border-shade-amount'],
-      )};
-    `,
-    [`.btn-${color}.active --text`]: css`
-      color: ${colorContrast(value)};
-    `,
-    [`.btn-${color}.disabled`]: css`
-      $disabled-background: ${value};
-      $disabled-border: ${value};
-
-      background-color: $disabled-background;
-      // Remove CSS gradients if they're enabled
-      // background-image: if($enable-gradients, none, null);
-      border-color: $disabled-border;
-    `,
-    [`.btn-${color}.disabled --text`]: css`
-      $disabled-color: ${colorContrast(value)};
-
-      color: $disabled-color;
-    `,
-    [`.btn-outline-${color}`]: css`
-      border-color: ${value};
-
-      &:hover {
+        border-color: ${variant.activeBorder};
+      `,
+      [`.btn-${color}.active --text`]: css`
+        color: ${variant.activeColor};
+      `,
+      [`.btn-${color}.disabled`]: css`
         background-color: ${value};
+        // Remove CSS gradients if they're enabled
+        // background-image: if($enable-gradients, none, null);
         border-color: ${value};
-      }
-
-      &:focus-visible {
-        // box-shadow: 0 0 0 $btn-focus-width rgba($color, .5);
-      }
-
-      &:active {
-        background-color: ${value};
+      `,
+      [`.btn-${color}.disabled --text`]: css`
+        color: ${variant.color};
+      `,
+      [`.btn-outline-${color}`]: css`
         border-color: ${value};
 
-        /* &:focus {
-          @if $enable-shadows {
-            @include box-shadow(
-              $btn-active-box-shadow,
-              0 0 0 $btn-focus-width rgba($color, 0.5)
-            );
-          } @else {
-            // Avoid using mixin so we can pass custom focus shadow properly
-            box-shadow: 0 0 0 $btn-focus-width rgba($color, 0.5);
+        &:hover {
+          background-color: ${value};
+          border-color: ${value};
+        }
+
+        &:focus-visible {
+          background-color: ${value};
+          border-color: ${value};
+          @include platform(web) {
+            box-shadow: 0 0 0 $btn-focus-width rgba(${value}, 0.5);
           }
-        } */
-      }
-    `,
-    [`.btn-outline-${color} --text`]: css`
-      color: ${value};
+        }
 
-      &:hover {
-        color: ${colorContrast(value)};
-      }
+        &:active {
+          background-color: ${value};
+          border-color: ${value};
+        }
+      `,
+      [`.btn-outline-${color} --text`]: css`
+        color: ${value};
 
-      &:active {
+        &:hover {
+          color: ${colorContrast(value)};
+        }
+
+        &:focus-visible {
+          color: ${colorContrast(value)};
+        }
+
+        &:active {
+          color: ${colorContrast(value)};
+        }
+      `,
+      [`.btn-outline-${color}.active`]: css`
+        background-color: ${value};
+        border-color: ${value};
+      `,
+      [`.btn-outline-${color}.active --text`]: css`
         color: ${colorContrast(value)};
+      `,
+      [`.btn-outline-${color}.disabled`]: css`
+        background-color: transparent;
+      `,
+      [`.btn-outline-${color}.disabled --text`]: css`
+        color: ${value};
+      `,
+    };
+  }),
+  '.btn-link': css`
+    @include platform(web) {
+      &:focus-visible {
+        box-shadow: 0 0 0 $btn-focus-width rgba($btn-link-focus-shadow-rgb, 0.5);
       }
-    `,
-    [`.btn-outline-${color}.disabled`]: css`
-      background-color: transparent;
-    `,
-    [`.btn-outline-${color}.disabled --text`]: css`
-      color: ${value};
-    `,
-  })),
+    }
+  `,
   '.btn-link --text': css`
     font-weight: $font-weight-normal;
     color: $btn-link-color;
@@ -233,6 +207,7 @@ const styles = StyleSheet.create({
   `,
   '.btn-link.disabled --text': css`
     color: $btn-link-disabled-color;
+    text-decoration-color: $btn-link-disabled-color; // added for bootstrap-rn
   `,
   '.btn-lg': css`
     padding: $btn-padding-y-lg $btn-padding-x-lg;
@@ -281,10 +256,6 @@ const styles = StyleSheet.create({
 });
 
 const getVariant = (color: ButtonThemeColors, outline?: boolean) => {
-  if (color === 'link') {
-    return null;
-  }
-
   if (outline) {
     return `.btn-outline-${color}`;
   }
@@ -348,9 +319,7 @@ function Button(props: ButtonProps & React.RefAttributes<PressableRef>) {
   const textClasses = getStyles(styles, [
     '.btn --text',
     `${getVariant(color, outline)} --text`,
-    color === 'link' && '.btn-link --text',
     disabled && `${getVariant(color, outline)}.disabled --text`,
-    disabled && color === 'link' && '.btn-link.disabled --text',
     hasSize('lg', group, size) && '.btn-lg --text',
     hasSize('sm', group, size) && '.btn-sm --text',
   ]);

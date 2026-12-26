@@ -1,6 +1,5 @@
 import React, { useContext, useMemo } from 'react';
 import {
-  Text,
   I18nManager,
   Pressable as BasePressable,
   PressableProps as BasePressableProps,
@@ -16,6 +15,7 @@ import useMedia from '../hooks/useMedia';
 import useStyle from '../hooks/useStyle';
 import useInteractionState from '../hooks/useInteractionState';
 import Caret, { CaretProps } from './Caret';
+import Text from './Text';
 import type {
   ExtendedViewStyle,
   ExtendedTextStyle,
