@@ -1,7 +1,14 @@
 import { Platform } from 'react-native';
 import css from '../style/css';
 import { calculate } from '../style/math';
-import { shadeColor, tintColor, shiftColor, add, subtract } from './functions';
+import {
+  shadeColor,
+  tintColor,
+  shiftColor,
+  fadeIn,
+  add,
+  subtract,
+} from './functions';
 import type { ThemeVariables } from '../types';
 
 const url =
@@ -1186,7 +1193,10 @@ const variables = css`
   $popover-arrow-height: 0.5rem;
   $popover-arrow-color: $popover-bg;
 
-  $popover-arrow-outer-color: $popover-border-color;
+  $popover-arrow-outer-color: ${fadeIn(
+    (t: ThemeVariables) => t['popover-border-color'],
+    0.05,
+  )};
 
   // Toasts
 

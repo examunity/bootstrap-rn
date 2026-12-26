@@ -19,7 +19,8 @@ export const UTILITIES_BG_COLORS = {
 };
 
 export const NEGATIVE_SPACERS = each(SPACERS, (key, value) => {
-  if (key === 0) {
+  // Object keys are strings.
+  if (String(key) === '0') {
     return {};
   }
 

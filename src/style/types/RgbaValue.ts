@@ -20,7 +20,14 @@ const hslToRgb = (h: number, s: number, l: number) => {
   const a = s * Math.min(l, 1 - l);
   const f = (n: number, k: number = (n + h / 30) % 12) =>
     l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
-  return [f(0), f(8), f(4)];
+  return [f(0), f(8), f(4)].map((value) => Math.round(value * 255));
+};
+
+// Parses an alpha value, e.g. "0.5" or "50%".
+const parseAlpha = (value: string) => {
+  const alpha = value.endsWith('%') ? parseFloat(value) / 100 : Number(value);
+
+  return Math.min(Math.max(alpha, 0), 1);
 };
 
 export default class RgbaValue {
@@ -54,7 +61,7 @@ export default class RgbaValue {
       color.match(shortRgbaHexRE);
     if (hexMatch) {
       const paramsHexMatch =
-        hexMatch[0].length <= 4
+        hexMatch[0].length <= 5
           ? (hexMatch[0].match(/\w/g) || []).map((x) => `${x}${x}`)
           : hexMatch[0].match(/\w\w/g);
 
@@ -65,7 +72,7 @@ export default class RgbaValue {
       const params = paramsHexMatch.map((hex, key) => {
         const x = parseInt(hex, 16);
         const alpha = key === 3;
-        return alpha ? Number((x / 255).toFixed(2)) : x;
+        return alpha ? x / 255 : x;
       });
 
       const [r, g, b, alpha] = params;
@@ -78,7 +85,7 @@ export default class RgbaValue {
     if (rgbMatch) {
       const params = rgbMatch.slice(1).map((x, key) => {
         const alpha = key === 3;
-        return alpha ? parseFloat(x) : parseInt(x, 10);
+        return alpha ? parseAlpha(x) : parseInt(x, 10);
       });
 
       const [r, g, b, alpha] = params;
@@ -89,10 +96,10 @@ export default class RgbaValue {
     // Handle hsl(a) value
     const hslMatch = color.match(hslRE) || color.match(hslaRE);
     if (hslMatch) {
-      const h = parseInt(hslMatch[1], 10);
-      const s = parseInt(hslMatch[2], 10) / 100;
-      const l = parseInt(hslMatch[3], 10) / 100;
-      const alpha = (hslMatch[4] && parseFloat(hslMatch[4])) || undefined;
+      const h = parseFloat(hslMatch[1]);
+      const s = parseFloat(hslMatch[2]) / 100;
+      const l = parseFloat(hslMatch[3]) / 100;
+      const alpha = hslMatch[4] ? parseAlpha(hslMatch[4]) : undefined;
 
       const [r, g, b] = hslToRgb(h, s, l);
 
@@ -114,7 +121,7 @@ export default class RgbaValue {
     const [...values] = this.toRgb();
 
     if (this.alpha < 1) {
-      values.push(this.alpha);
+      values.push(Math.round(this.alpha * 255));
     }
 
     return `#${values
@@ -123,5 +130,17 @@ export default class RgbaValue {
         return hex.length === 1 ? `0${hex}` : hex;
       })
       .join('')}`;
+  }
+
+  // Like Sass: Opaque colors are hex values, all others are rgba values, as
+  // hex values would round the alpha value.
+  toString() {
+    if (this.alpha >= 1) {
+      return this.toHex();
+    }
+
+    const alpha = Number(this.alpha.toFixed(10));
+
+    return `rgba(${this.toRgb().join(',')},${alpha})`;
   }
 }

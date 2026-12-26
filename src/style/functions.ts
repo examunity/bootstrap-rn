@@ -18,19 +18,39 @@ export function opacity(value: RgbaValue | string) {
   return RgbaValue.parse(value).alpha;
 }
 
+// Sass tolerates floating point errors when rounding, e.g. 62.49999999999999 is
+// rounded to 63.
+const roundChannel = (value: number) => Math.round(Number(value.toFixed(10)));
+
 // Sass equivalent
+//
+// The weight of the channels also depends on the alpha values, so that the more
+// opaque color has more influence.
+// https://sass-lang.com/documentation/modules/color/#mix
 export function mix(
   color1: RgbaValue | string,
   color2: RgbaValue | string,
   weight: number = 0.5,
 ) {
-  const rgb1 = RgbaValue.parse(color1).toRgb();
-  const rgb2 = RgbaValue.parse(color2).toRgb();
+  const value1 = RgbaValue.parse(color1);
+  const value2 = RgbaValue.parse(color2);
+  const rgb2 = value2.toRgb();
   const percentage = UnitValue.parse(weight).toNumber();
 
-  const [r, g, b] = rgb1.map((value, key) =>
-    Math.round(rgb2[key] + (value - rgb2[key]) * percentage),
-  );
+  const alphaDistance = value1.alpha - value2.alpha;
+  const factor = percentage * 2 - 1;
+  const combinedFactor =
+    factor * alphaDistance === -1
+      ? factor
+      : (factor + alphaDistance) / (1 + factor * alphaDistance);
+  const rgbWeight = (combinedFactor + 1) / 2;
 
-  return new RgbaValue(r, g, b).toHex();
+  const [r, g, b] = value1
+    .toRgb()
+    .map((value, key) =>
+      roundChannel(value * rgbWeight + rgb2[key] * (1 - rgbWeight)),
+    );
+  const alpha = value1.alpha * percentage + value2.alpha * (1 - percentage);
+
+  return new RgbaValue(r, g, b, alpha).toString();
 }

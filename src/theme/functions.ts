@@ -107,17 +107,17 @@ export const colorContrast = fn(([background]: [background: string], t) => {
   return maxRatioColor;
 });
 
-// Tint a color: mix a color with white
+// Tint a color: mix a color with white (not $white, like in Bootstrap)
 export const tintColor = fn(
-  ([color, weight]: [color: string, weight: number], t) => {
-    return mix(t.white, color, weight);
+  ([color, weight]: [color: string, weight: number]) => {
+    return mix('white', color, weight);
   },
 );
 
-// Shade a color: mix a color with black
+// Shade a color: mix a color with black (not $black, like in Bootstrap)
 export const shadeColor = fn(
-  ([color, weight]: [color: string, weight: number], t) => {
-    return mix(t.black, color, weight);
+  ([color, weight]: [color: string, weight: number]) => {
+    return mix('black', color, weight);
   },
 );
 
@@ -134,6 +134,17 @@ export const shiftColor = fn(
     return handle(t);
   },
 );
+
+// Sass equivalent of fade-in: Make a color more opaque
+export const fadeIn = fn(([color, amount]: [color: string, amount: number]) => {
+  const { red, green, blue, alpha } = RgbaValue.parse(color);
+  return new RgbaValue(
+    red,
+    green,
+    blue,
+    Math.min(alpha + amount, 1),
+  ).toString();
+});
 
 export const add = fn(
   ([value1, value2]: [
@@ -162,7 +173,7 @@ export const subtract = fn(
     }
 
     if (value1 === null) {
-      return `-${value2}`;
+      return `${value2}`.startsWith('-') ? `${value2}`.slice(1) : `-${value2}`;
     }
 
     if (value2 === null) {
