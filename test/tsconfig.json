@@ -5,6 +5,7 @@
     "rootDir": "..",
     "noEmit": true,
     "allowJs": true,
-    "checkJs": false
+    "checkJs": false,
+    "types": ["jest", "node"]
   }
 }

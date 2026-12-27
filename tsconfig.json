@@ -12,7 +12,7 @@
     "lib": ["esnext", "dom"],
     "isolatedModules": true,
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "noFallthroughCasesInSwitch": true,
     "noImplicitAny": true,
     "noImplicitThis": true,
@@ -21,6 +21,7 @@
     "sourceMap": true,
     "strict": true,
     "strictFunctionTypes": false,
-    "target": "esnext"
+    "target": "esnext",
+    "types": ["jest"]
   }
 }
