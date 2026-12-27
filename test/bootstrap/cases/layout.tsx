@@ -155,6 +155,14 @@ const file: CaseFile = {
       ),
     },
   ],
+  nativeDifferences: [
+    {
+      property: 'element',
+      cases: /^media-breakpoint(-between)? \(/,
+      reason:
+        'Children are mounted once they are visible (see Breakpoint.test.tsx).',
+    },
+  ],
 };
 
 export default file;

@@ -9,7 +9,6 @@ import {
 import StyleSheet from '../style/StyleSheet';
 import css from '../style/css';
 import { getStyles } from '../utils';
-import useMedia from '../hooks/useMedia';
 import useStyle from '../hooks/useStyle';
 import type { ExtendedImageStyle, StyleProp, StyleName } from '../types';
 
@@ -59,13 +58,12 @@ function Image(props: ImageProps & React.RefAttributes<ImageRef>) {
     thumbnail && '.img-thumbnail',
   ]);
 
-  const media = useMedia();
   const resolveStyle = useStyle([classes, style], styleName);
 
   // The image would cover its own padding.
   if (thumbnail) {
     return (
-      <BaseView style={resolveStyle({ media }) as BaseStyleProp<ViewStyle>}>
+      <BaseView style={resolveStyle() as BaseStyleProp<ViewStyle>}>
         <BaseImage {...elementProps} ref={ref} style={innerStyle} />
       </BaseView>
     );
@@ -75,7 +73,7 @@ function Image(props: ImageProps & React.RefAttributes<ImageRef>) {
     <BaseImage
       {...elementProps}
       ref={ref}
-      style={resolveStyle({ media }) as BaseImageProps['style']}
+      style={resolveStyle() as BaseImageProps['style']}
     />
   );
 }

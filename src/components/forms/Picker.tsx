@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { NativeSyntheticEvent, TargetedEvent } from 'react-native';
 import StyleSheet from '../../style/StyleSheet';
 import css from '../../style/css';
-import useMedia from '../../hooks/useMedia';
 import { getStyles, each } from '../../utils';
 import { FORM_VALIDATION_STATES } from '../../theme/proxies';
 import { escapeSvg } from '../../theme/functions';
@@ -147,7 +146,6 @@ function Picker(props: PickerProps & React.RefAttributes<PressableRef>) {
     ...elementProps
   } = modifierProps;
 
-  const media = useMedia();
   const [focused, setFocused] = useState(autoFocus);
 
   const floatingLabel = useFloatingLabel({
@@ -191,7 +189,6 @@ function Picker(props: PickerProps & React.RefAttributes<PressableRef>) {
       disabled={disabled}
       autoFocus={autoFocus}
       style={resolveStyle({
-        media,
         interaction: { focus: focused, focusVisible: focused },
       })}
     >

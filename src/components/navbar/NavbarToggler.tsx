@@ -8,7 +8,6 @@ import { GRID_BREAKPOINTS } from '../../theme/proxies';
 import { infix, next } from '../../theme/breakpoints';
 import { getStyles, each } from '../../utils';
 import NavbarContext from './NavbarContext';
-import useMedia from '../../hooks/useMedia';
 import useToggleNavbar from './useToggleNavbar';
 import useStyle from '../../hooks/useStyle';
 import useBackground from '../../hooks/useBackground';
@@ -100,7 +99,6 @@ function NavbarToggler(
 ) {
   const { ref, style, textStyle, iconStyle, ...elementProps } = props;
 
-  const media = useMedia();
   const { variant, expand } = useForcedContext(NavbarContext);
 
   const classes = getStyles(styles, [
@@ -121,7 +119,7 @@ function NavbarToggler(
   ]);
 
   const resolveIconStyle = useStyle([iconClasses, iconStyle]);
-  const background = useBackground(resolveIconStyle({ media }));
+  const background = useBackground(resolveIconStyle());
 
   return (
     <Pressable

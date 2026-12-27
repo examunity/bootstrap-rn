@@ -6,7 +6,9 @@ import type { BootstrapRNContextType } from '../../Context';
 import StyleSheet from '../../style/StyleSheet';
 import css from '../../style/css';
 import makeTheme from '../../style/makeTheme';
-import type { BaseStyle, MediaHandler } from '../../types';
+import ViewportContext from '../../ViewportContext';
+import { createMediaHandler } from '../../style/media';
+import type { BaseStyle } from '../../types';
 import useStyle from '../useStyle';
 
 const utilities = StyleSheet.create({
@@ -20,14 +22,22 @@ const results: unknown[] = [];
 function Component({ styleName }: { styleName: string }) {
   const resolveStyle = useStyle<BaseStyle>({ opacity: 1 }, styleName);
 
-  results.push(resolveStyle({ media: {} as MediaHandler }));
+  results.push(resolveStyle());
 
   return null;
 }
 
 const render = (styleName: string) => (
   <Context.Provider value={{ utilities } as unknown as BootstrapRNContextType}>
-    <Component styleName={styleName} />
+    <ViewportContext.Provider
+      value={{
+        viewport: 'xs',
+        media: createMediaHandler('xs'),
+        mounted: true,
+      }}
+    >
+      <Component styleName={styleName} />
+    </ViewportContext.Provider>
   </Context.Provider>
 );
 

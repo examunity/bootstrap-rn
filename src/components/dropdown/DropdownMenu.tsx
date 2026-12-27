@@ -5,14 +5,12 @@ import css from '../../style/css';
 import Portal from '../helpers/Portal';
 import BackdropHandler from '../helpers/BackdropHandler';
 import View, { ViewProps, ViewRef } from '../View';
-import useMedia from '../../hooks/useMedia';
 import { GRID_BREAKPOINTS } from '../../theme/proxies';
 import { infix, next } from '../../theme/breakpoints';
 import { getStyles, each, concatRefs } from '../../utils';
 import useForcedContext from '../../hooks/useForcedContext';
 import NavbarContext from '../navbar/NavbarContext';
-import Context from '../../Context';
-import { getUncheckedMedia } from '../../style/media';
+import ViewportContext from '../../ViewportContext';
 import DropdownContext from './DropdownContext';
 import type { MediaHandler } from '../../types';
 
@@ -135,8 +133,7 @@ function DropdownMenu(props: DropdownMenuProps & React.RefAttributes<ViewRef>) {
   } = props;
 
   const navbar = useContext(NavbarContext);
-  const { getViewport } = useForcedContext(Context);
-  const media = getUncheckedMedia(useMedia());
+  const { viewport, media } = useForcedContext(ViewportContext);
 
   const dropdown = useForcedContext(DropdownContext);
 
@@ -153,7 +150,7 @@ function DropdownMenu(props: DropdownMenuProps & React.RefAttributes<ViewRef>) {
   // Workaround for setting start / end on DropdownMenu and not on Dropdown.
   // The alignment depends on the viewport, which is unknown before mounting on
   // web, so the menu is rendered after mounting.
-  const align = getViewport() === null ? null : getAlign(media, start, end);
+  const align = viewport === null ? null : getAlign(media, start, end);
 
   useLayoutEffect(() => {
     setAlign(align);

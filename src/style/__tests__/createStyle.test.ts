@@ -26,7 +26,7 @@ const state = (
   viewport: Viewport = 'xs',
 ): InteractionState => ({
   interaction: { focus: false, focusVisible: false, ...interaction },
-  media: createMediaHandler(viewport, true),
+  media: createMediaHandler(viewport),
 });
 
 const resolve = (style: unknown, current: InteractionState) =>
@@ -121,18 +121,6 @@ describe('createStyle (native)', () => {
         (viewport) => resolve(style, state({}, viewport))[0].length > 0,
       ),
     ).toEqual(expected);
-  });
-
-  it('resolves media styles before mounting', () => {
-    const style = css`
-      @include media-breakpoint-up(md) {
-        color: red;
-      }
-    `(theme, 'default');
-
-    expect(flat(style, { media: createMediaHandler('md', false) })).toEqual({
-      color: 'red',
-    });
   });
 
   it.each([

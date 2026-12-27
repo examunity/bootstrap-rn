@@ -5,7 +5,6 @@ import {
   FocusEvent,
   BlurEvent,
 } from 'react-native';
-import useMedia from '../hooks/useMedia';
 import useStyle from '../hooks/useStyle';
 import type { ExtendedTextStyle, StyleProp, StyleName } from '../types';
 
@@ -36,7 +35,6 @@ function TextInput(props: TextInputProps & React.RefAttributes<TextInputRef>) {
 
   const [focused, setFocused] = useState(autoFocus);
 
-  const media = useMedia();
   const resolveStyle = useStyle(style, styleName);
 
   return (
@@ -53,7 +51,6 @@ function TextInput(props: TextInputProps & React.RefAttributes<TextInputRef>) {
       }}
       autoFocus={autoFocus}
       style={resolveStyle({
-        media,
         interaction: { focus: focused, focusVisible: focused },
       })}
     />

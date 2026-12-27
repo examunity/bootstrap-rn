@@ -9,12 +9,10 @@ import View, { ViewProps, ViewRef } from '../View';
 import { GRID_BREAKPOINTS } from '../../theme/proxies';
 import { infix, next } from '../../theme/breakpoints';
 import { getStyles, each, concatRefs } from '../../utils';
-import useMedia from '../../hooks/useMedia';
 import useFade from '../../hooks/useFade';
 import useTransition from '../../hooks/useTransition';
 import useForcedContext from '../../hooks/useForcedContext';
-import Context from '../../Context';
-import { getUncheckedMedia } from '../../style/media';
+import ViewportContext from '../../ViewportContext';
 import Breakpoint from '../Breakpoint';
 import NavbarContext from '../navbar/NavbarContext';
 import AnimatedView from '../helpers/AnimatedView';
@@ -182,8 +180,7 @@ function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
 
   const { onLayout: handleLayout } = elementProps;
 
-  const media = getUncheckedMedia(useMedia());
-  const { getViewport } = useForcedContext(Context);
+  const { viewport, media } = useForcedContext(ViewportContext);
   const navbar = useContext(NavbarContext);
 
   const offcanvasRef = useRef<ViewRef>(null);
@@ -246,7 +243,7 @@ function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
       if (media.up(expand)) {
         return expandedElement;
       }
-    } else if (getViewport() === null || !slide.mounted || media.up(expand)) {
+    } else if (viewport === null || !slide.mounted || media.up(expand)) {
       // See the expanded navbar below.
       return <Breakpoint up={expand}>{expandedElement}</Breakpoint>;
     }
@@ -267,7 +264,7 @@ function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
       // because the viewport is unknown before mounting (server-side
       // rendering). This also keeps the element tree the same after mounting.
       // Only a visible offcanvas of a collapsed navbar is rendered as dialog.
-      getViewport() === null ||
+      viewport === null ||
       !slide.mounted ||
       media.up(navbar.expand)
     ) {

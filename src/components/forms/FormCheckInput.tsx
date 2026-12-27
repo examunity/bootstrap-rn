@@ -3,7 +3,6 @@ import StyleSheet from '../../style/StyleSheet';
 import css from '../../style/css';
 import { getStyles, each } from '../../utils';
 import type { PressableRef } from '../Pressable';
-import useMedia from '../../hooks/useMedia';
 import useStyle from '../../hooks/useStyle';
 import useModifier from '../../hooks/useModifier';
 import { FORM_VALIDATION_STATES } from '../../theme/proxies';
@@ -198,7 +197,6 @@ function FormCheckInput(
     ...elementProps
   } = modifierProps;
 
-  const media = useMedia();
   const [focused, setFocused] = useState(autoFocus);
 
   const classes = getStyles(styles, [
@@ -246,7 +244,6 @@ function FormCheckInput(
       disabled={disabled}
       autoFocus={autoFocus}
       style={resolveStyle({
-        media,
         interaction: { focus: focused, focusVisible: focused },
       })}
     />

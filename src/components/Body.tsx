@@ -4,7 +4,6 @@ import StyleSheet from '../style/StyleSheet';
 import css from '../style/css';
 import { getStyles } from '../utils';
 import TextStyleContext from '../style/TextStyleContext';
-import useMedia from '../hooks/useMedia';
 import useStyle from '../hooks/useStyle';
 import View, { ViewProps, ViewRef } from './View';
 
@@ -28,8 +27,6 @@ function Body(props: BodyProps & React.RefAttributes<ViewRef>) {
   const classes = getStyles(styles, ['body']);
   const textClasses = getStyles(styles, ['body --text']);
 
-  const media = useMedia();
-
   const insets = useSafeAreaInsets();
 
   const resolveStyle = useStyle(
@@ -49,13 +46,13 @@ function Body(props: BodyProps & React.RefAttributes<ViewRef>) {
 
   const contextValue = useMemo(
     () => ({
-      style: resolveTextStyle({ media }),
+      style: resolveTextStyle(),
     }),
-    [resolveTextStyle, media],
+    [resolveTextStyle],
   );
 
   return (
-    <View {...elementProps} ref={ref} style={resolveStyle({ media })}>
+    <View {...elementProps} ref={ref} style={resolveStyle()}>
       <TextStyleContext.Provider value={contextValue}>
         {children}
       </TextStyleContext.Provider>

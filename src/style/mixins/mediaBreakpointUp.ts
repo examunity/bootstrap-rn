@@ -1,5 +1,4 @@
 import type { MixinStyleScope } from '../transform';
-import { getUncheckedMedia } from '../media';
 import type { InteractionState, Viewport } from '../../types';
 
 const mediaBreakpointUp = {
@@ -7,7 +6,7 @@ const mediaBreakpointUp = {
     return true;
   },
   apply(scope: MixinStyleScope, { media }: InteractionState) {
-    return getUncheckedMedia(media).up(scope.args[0] as Viewport);
+    return media.up(scope.args[0] as Viewport);
   },
 };
 

@@ -7,7 +7,6 @@ import {
 import type { StyleProp as BaseStyleProp, TextStyle } from 'react-native';
 import StyleSheet from '../style/StyleSheet';
 import css from '../style/css';
-import useMedia from '../hooks/useMedia';
 import TextStyleContext from '../style/TextStyleContext';
 import { getInheritedTextStyle } from '../style/getViewTextContext';
 import { getStyles } from '../utils';
@@ -85,7 +84,6 @@ function Text(props: TextProps & React.RefAttributes<TextRef>) {
     ...elementProps
   } = props;
 
-  const media = useMedia();
   const context = useContext(TextStyleContext);
 
   const classes = getStyles(styles, [
@@ -106,7 +104,7 @@ function Text(props: TextProps & React.RefAttributes<TextRef>) {
     getStyleName(styleName, color),
   );
 
-  const resolvedStyle = resolveStyle({ media });
+  const resolvedStyle = resolveStyle();
 
   // Nested texts inherit the style natively, but the texts of views inside the
   // text don't. So on native the views pass it on to their texts (see

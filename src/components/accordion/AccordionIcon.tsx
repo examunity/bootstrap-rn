@@ -5,7 +5,6 @@ import css from '../../style/css';
 import { getStyles } from '../../utils';
 import { escapeSvg } from '../../theme/functions';
 import useBackground from '../../hooks/useBackground';
-import useMedia from '../../hooks/useMedia';
 import useStyle from '../../hooks/useStyle';
 import type { ThemeVariables } from '../../types';
 
@@ -33,15 +32,13 @@ const styles = StyleSheet.create({
 });
 
 function AccordionIcon({ expanded }: AccordionIconProps) {
-  const media = useMedia();
-
   const classes = getStyles(styles, [
     '.accordion-button::after',
     expanded && '.accordion-button:not(.collapsed)::after',
   ]);
 
   const resolveStyle = useStyle(classes);
-  const background = useBackground(resolveStyle({ media }));
+  const background = useBackground(resolveStyle());
 
   return <BaseView style={background.style}>{background.element}</BaseView>;
 }

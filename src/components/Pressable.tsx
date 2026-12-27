@@ -11,7 +11,6 @@ import cascadeStyle from '../style/cascadeStyle';
 import { getGroupStyles } from '../style/groupStyle';
 import useModifier from '../hooks/useModifier';
 import useAction, { UseActionProps } from '../hooks/useAction';
-import useMedia from '../hooks/useMedia';
 import useStyle from '../hooks/useStyle';
 import useInteractionState from '../hooks/useInteractionState';
 import Caret, { CaretProps } from './Caret';
@@ -115,7 +114,6 @@ function Pressable(props: PressableProps & React.RefAttributes<PressableRef>) {
     ...elementProps
   } = actionProps;
 
-  const media = useMedia();
   const context = useContext(TextStyleContext);
   const inherited = getViewTextContext(context);
 
@@ -137,11 +135,11 @@ function Pressable(props: PressableProps & React.RefAttributes<PressableRef>) {
     () =>
       getGroupStyles(
         cascadeStyle([
-          resolveTextStyle({ media, interaction }),
-          resolveActiveTextStyle({ media, interaction }),
+          resolveTextStyle({ interaction }),
+          resolveActiveTextStyle({ interaction }),
         ]),
       ),
-    [resolveTextStyle, resolveActiveTextStyle, media, interaction],
+    [resolveTextStyle, resolveActiveTextStyle, interaction],
   );
 
   const contextValue = useMemo(
@@ -160,8 +158,8 @@ function Pressable(props: PressableProps & React.RefAttributes<PressableRef>) {
       role={getRole(actionProps)}
       style={cascadeStyle([
         groupStyle,
-        resolveStyle({ media, interaction }),
-        resolveActiveStyle({ media, interaction }),
+        resolveStyle({ interaction }),
+        resolveActiveStyle({ interaction }),
       ])}
     >
       {hasTextStyle ? (

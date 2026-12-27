@@ -3,6 +3,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import useWindowViewport from './hooks/useWindowViewport';
 import useScrollbarEffects from './hooks/useScrollbarEffects';
 import Context, { Modifiers } from './Context';
+import ViewportContext from './ViewportContext';
+import { createMediaHandler } from './style/media';
 import type { ExtendedStyle } from './types';
 
 type ProviderProps = {
@@ -11,7 +13,15 @@ type ProviderProps = {
   modifiers?: Modifiers;
 };
 
-function Provider({ children, utilities = {}, modifiers = {} }: ProviderProps) {
+// Constants, because new objects would change the context on every render.
+const NO_UTILITIES = {};
+const NO_MODIFIERS = {};
+
+function Provider({
+  children,
+  utilities = NO_UTILITIES,
+  modifiers = NO_MODIFIERS,
+}: ProviderProps) {
   const viewport = useWindowViewport();
   const [mounted, setMounted] = useState(false);
 
@@ -26,19 +36,22 @@ function Provider({ children, utilities = {}, modifiers = {} }: ProviderProps) {
       utilities,
       modifiers,
       scrollbar,
-      getViewport() {
-        return viewport;
-      },
-      isMounted() {
-        return mounted;
-      },
     }),
-    [utilities, modifiers, scrollbar, viewport, mounted],
+    [utilities, modifiers, scrollbar],
+  );
+
+  const media = useMemo(() => createMediaHandler(viewport), [viewport]);
+
+  const viewportContext = useMemo(
+    () => ({ viewport, media, mounted }),
+    [viewport, media, mounted],
   );
 
   return (
     <Context.Provider value={context}>
-      <SafeAreaProvider>{children}</SafeAreaProvider>
+      <ViewportContext.Provider value={viewportContext}>
+        <SafeAreaProvider>{children}</SafeAreaProvider>
+      </ViewportContext.Provider>
     </Context.Provider>
   );
 }

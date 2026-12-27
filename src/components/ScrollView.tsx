@@ -5,7 +5,6 @@ import {
 } from 'react-native';
 import TextStyleContext from '../style/TextStyleContext';
 import getViewTextContext from '../style/getViewTextContext';
-import useMedia from '../hooks/useMedia';
 import useStyle from '../hooks/useStyle';
 import type {
   StyleName,
@@ -40,7 +39,6 @@ export const createScrollView = (Component: React.ElementType) =>
       ...elementProps
     } = props;
 
-    const media = useMedia();
     const context = useContext(TextStyleContext);
     const inherited = getViewTextContext(context);
 
@@ -52,18 +50,18 @@ export const createScrollView = (Component: React.ElementType) =>
 
     const contextValue = useMemo(
       () => ({
-        style: resolveTextStyle({ media }),
+        style: resolveTextStyle(),
         hasTextAncestor: inherited.hasTextAncestor,
       }),
-      [resolveTextStyle, media, inherited.hasTextAncestor],
+      [resolveTextStyle, inherited.hasTextAncestor],
     );
 
     return (
       <Component
         {...elementProps}
         ref={ref}
-        contentContainerStyle={resolveContentContainerStyle({ media })}
-        style={resolveStyle({ media })}
+        contentContainerStyle={resolveContentContainerStyle()}
+        style={resolveStyle()}
       >
         {hasTextStyle ? (
           <TextStyleContext.Provider value={contextValue}>

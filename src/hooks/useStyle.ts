@@ -1,7 +1,11 @@
-import { useMemo } from 'react';
+import { use, useMemo } from 'react';
+import { Platform } from 'react-native';
+import invariant from 'tiny-invariant';
 import { BOOTSTRAP_RN_STYLE } from '../style/constants';
 import cascadeStyle from '../style/cascadeStyle';
+import { unmountedMedia } from '../style/media';
 import Context from '../Context';
+import ViewportContext from '../ViewportContext';
 import type {
   StyleProp,
   StyleName,
@@ -23,6 +27,13 @@ const normalize = <T>(style: T | T[]): T[] => {
     .reduce((res, val) => [...res, ...normalize(val)], []);
 };
 
+// Function styles that were not created by css, e.g. ({ media }) => ({ ... }).
+const isCustomFunction = (value: unknown) =>
+  typeof value === 'function' &&
+  (value as { $$typeof?: symbol }).$$typeof !== BOOTSTRAP_RN_STYLE;
+
+// Returns a function that resolves the style for an interaction state. The
+// media handler is added here.
 export default function useStyle<T extends BaseStyle>(
   style: StyleProp<ExtendedStyleType<T>>,
   styleName?: StyleName,
@@ -54,7 +65,22 @@ export default function useStyle<T extends BaseStyle>(
       : style,
   );
 
-  return (state: InteractionState) => {
+  // On web css media queries are used, so components don't need to be rendered
+  // again when the viewport changes (e.g. all of them after hydration). Only
+  // custom functions need the media handler. In contrast to other hooks, use can
+  // be called conditionally.
+  const needsMedia = Platform.OS !== 'web' || styles.some(isCustomFunction);
+  const viewportContext = needsMedia ? use(ViewportContext) : null;
+
+  invariant(
+    !needsMedia || viewportContext,
+    `Failed to get context "${ViewportContext.displayName}".`,
+  );
+
+  const media = viewportContext?.media ?? unmountedMedia;
+
+  return ({ interaction }: Pick<InteractionState, 'interaction'> = {}) => {
+    const state = { interaction, media };
     const basicStyles: T[] = [];
     const interactionStyles: T[] = [];
 

@@ -2,6 +2,7 @@ import React from 'react';
 import View, { ViewRef } from './View';
 import StyleSheet from '../style/StyleSheet';
 import css from '../style/css';
+import useRevealed from '../hooks/useRevealed';
 import { GRID_BREAKPOINTS } from '../theme/proxies';
 import type { Viewport } from '../types';
 
@@ -103,7 +104,8 @@ const getRange = (range: BreakpointRange): [Viewport, Viewport | ''] => {
 // Shows its children in a range of breakpoints only, like the breakpoint
 // mixins of the same name (media-breakpoint-up, media-breakpoint-down, ...).
 // On web it uses css media queries, so it works without JS (e.g. for
-// server-side rendered pages).
+// server-side rendered pages). On native the children are mounted once they are
+// visible for the first time (see useRevealed).
 function Breakpoint(props: BreakpointProps & React.RefAttributes<ViewRef>) {
   const { ref, children, ...range } = props;
 
@@ -116,9 +118,11 @@ function Breakpoint(props: BreakpointProps & React.RefAttributes<ViewRef>) {
     );
   }
 
+  const revealed = useRevealed(lower, upper);
+
   return (
     <View ref={ref} style={styles[key]}>
-      {children}
+      {revealed ? children : null}
     </View>
   );
 }

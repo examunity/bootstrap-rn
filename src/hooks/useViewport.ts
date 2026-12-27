@@ -1,4 +1,4 @@
-import Context from '../Context';
+import ViewportContext from '../ViewportContext';
 import useForcedContext from './useForcedContext';
 import type { Viewport } from '../types';
 
@@ -10,7 +10,7 @@ import type { Viewport } from '../types';
 // Breakpoint component) for content that depends on the viewport in the
 // initial render instead.
 export default function useViewport(): Viewport | null {
-  const { getViewport, isMounted } = useForcedContext(Context);
+  const { viewport, mounted } = useForcedContext(ViewportContext);
 
-  return isMounted() ? getViewport() : null;
+  return mounted ? viewport : null;
 }

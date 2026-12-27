@@ -3,7 +3,6 @@ import {
   ImageBackground as BaseImageBackground,
   ImageBackgroundProps as BaseImageBackgroundProps,
 } from 'react-native';
-import useMedia from '../hooks/useMedia';
 import useStyle from '../hooks/useStyle';
 import type {
   ExtendedViewStyle,
@@ -28,7 +27,6 @@ function ImageBackground(
 ) {
   const { ref, style, imageStyle, styleName, ...elementProps } = props;
 
-  const media = useMedia();
   const resolveStyle = useStyle(style, styleName);
   const resolveImageStyle = useStyle(imageStyle);
 
@@ -36,10 +34,8 @@ function ImageBackground(
     <BaseImageBackground
       {...elementProps}
       ref={ref}
-      style={resolveStyle({ media })}
-      imageStyle={
-        resolveImageStyle({ media }) as BaseImageBackgroundProps['imageStyle']
-      }
+      style={resolveStyle()}
+      imageStyle={resolveImageStyle() as BaseImageBackgroundProps['imageStyle']}
     />
   );
 }

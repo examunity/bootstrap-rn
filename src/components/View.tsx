@@ -2,7 +2,6 @@ import React, { useContext, useMemo } from 'react';
 import { View as BaseView, ViewProps as BaseViewProps } from 'react-native';
 import TextStyleContext from '../style/TextStyleContext';
 import getViewTextContext from '../style/getViewTextContext';
-import useMedia from '../hooks/useMedia';
 import useStyle from '../hooks/useStyle';
 import type {
   ExtendedTextStyle,
@@ -24,7 +23,6 @@ export const createView = (Component: React.ElementType) =>
     const { ref, children, style, textStyle, styleName, ...elementProps } =
       props;
 
-    const media = useMedia();
     const context = useContext(TextStyleContext);
     const inherited = getViewTextContext(context);
 
@@ -35,14 +33,14 @@ export const createView = (Component: React.ElementType) =>
 
     const contextValue = useMemo(
       () => ({
-        style: resolveTextStyle({ media }),
+        style: resolveTextStyle(),
         hasTextAncestor: inherited.hasTextAncestor,
       }),
-      [resolveTextStyle, media, inherited.hasTextAncestor],
+      [resolveTextStyle, inherited.hasTextAncestor],
     );
 
     return (
-      <Component {...elementProps} ref={ref} style={resolveStyle({ media })}>
+      <Component {...elementProps} ref={ref} style={resolveStyle()}>
         {hasTextStyle ? (
           <TextStyleContext.Provider value={contextValue}>
             {children}

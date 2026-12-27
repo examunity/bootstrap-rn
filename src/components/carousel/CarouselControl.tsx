@@ -6,7 +6,6 @@ import Pressable from '../Pressable';
 import { getStyles } from '../../utils';
 import { escapeSvg } from '../../theme/functions';
 import useBackground from '../../hooks/useBackground';
-import useMedia from '../../hooks/useMedia';
 import useStyle from '../../hooks/useStyle';
 import type { ThemeVariables } from '../../types';
 
@@ -72,8 +71,6 @@ const styles = StyleSheet.create({
 function CarouselControl(props: CarouselControlProps) {
   const { direction, label, onPress, disabled, testID } = props;
 
-  const media = useMedia();
-
   const classes = getStyles(styles, [
     '.carousel-control',
     `.carousel-control-${direction}`,
@@ -84,7 +81,7 @@ function CarouselControl(props: CarouselControlProps) {
   ]);
 
   const resolveStyle = useStyle(iconClasses);
-  const background = useBackground(resolveStyle({ media }));
+  const background = useBackground(resolveStyle());
 
   return (
     <Pressable

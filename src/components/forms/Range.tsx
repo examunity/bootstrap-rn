@@ -8,7 +8,6 @@ import View, { ViewProps, ViewRef } from '../View';
 import { add } from '../../theme/functions';
 import { getStyles } from '../../utils';
 import useControlledState from '../../hooks/useControlledState';
-import useMedia from '../../hooks/useMedia';
 import useStyle from '../../hooks/useStyle';
 import type { ThemeVariables } from '../../types';
 import RangeInput from './internals/RangeInput';
@@ -112,8 +111,6 @@ function Range(props: RangeProps & React.RefAttributes<ViewRef>) {
   const [active, setActive] = useState(false);
   const [focused, setFocused] = useState(false);
 
-  const media = useMedia();
-
   const classes = getStyles(styles, [
     '.form-range',
     disabled && '.form-range:disabled',
@@ -142,7 +139,7 @@ function Range(props: RangeProps & React.RefAttributes<ViewRef>) {
       onFocusChange={setFocused}
       disabled={disabled}
       thumbWidth={normalizeNumber(StyleSheet.value('form-range-thumb-width'))}
-      style={resolveStyle({ media }) as BaseStyleProp<ViewStyle>}
+      style={resolveStyle() as BaseStyleProp<ViewStyle>}
     >
       <View style={[getStyles(styles, ['.form-range::track']), visualStyle]} />
       <View

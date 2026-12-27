@@ -6,7 +6,6 @@ import Pressable, { PressableProps, PressableRef } from '../Pressable';
 import AlertContext from '../alert/AlertContext';
 import ModalContext from '../modal/ModalContext';
 import OffcanvasContext from '../offcanvas/OffcanvasContext';
-import useMedia from '../../hooks/useMedia';
 import useStyle from '../../hooks/useStyle';
 import useInteractionState from '../../hooks/useInteractionState';
 import useBackground from '../../hooks/useBackground';
@@ -115,8 +114,6 @@ function CloseButton(
     ...elementProps
   } = props;
 
-  const media = useMedia();
-
   const alert = useContext(AlertContext);
   const modal = useContext(ModalContext);
   const offcanvas = useContext(OffcanvasContext);
@@ -139,7 +136,6 @@ function CloseButton(
 
   const background = useBackground(
     resolveStyle({
-      media,
       interaction,
     }),
   );

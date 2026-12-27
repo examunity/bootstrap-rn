@@ -1,5 +1,5 @@
 import React from 'react';
-import type { ExtendedStyle, Viewport } from './types';
+import type { ExtendedStyle } from './types';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type ModifierProps = any;
@@ -23,10 +23,6 @@ export type BootstrapRNContextType = {
     subscribe: (listener: () => void) => () => void;
     getOffset: () => number;
   };
-  // The viewport is null until mounted on web, because it is unknown during
-  // server-side rendering and hydration. On native it is known immediately.
-  getViewport(): Viewport | null;
-  isMounted(): boolean;
 };
 
 const Context = React.createContext<BootstrapRNContextType | null>(null);

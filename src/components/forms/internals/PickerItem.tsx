@@ -3,7 +3,6 @@ import StyleSheet from '../../../style/StyleSheet';
 import css from '../../../style/css';
 import Pressable from '../../Pressable';
 import Text from '../../Text';
-import useMedia from '../../../hooks/useMedia';
 import { getStyles } from '../../../utils';
 import useStyle from '../../../hooks/useStyle';
 import useForcedContext from '../../../hooks/useForcedContext';
@@ -29,7 +28,6 @@ function PickerItem(props: PickerItemProps & React.RefAttributes<ViewRef>) {
 
   const { selectedValue, handleValueChange } =
     useForcedContext(PickerNativeContext);
-  const media = useMedia();
 
   const classes = getStyles(styles, ['item', disabled && 'itemDisabled']);
 
@@ -45,7 +43,7 @@ function PickerItem(props: PickerItemProps & React.RefAttributes<ViewRef>) {
       }}
       aria-selected={selected}
       disabled={disabled}
-      style={resolveStyle({ media })}
+      style={resolveStyle()}
     >
       <Text styleName={selected ? 'text-primary' : undefined}>{label}</Text>
     </Pressable>

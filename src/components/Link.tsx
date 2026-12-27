@@ -9,7 +9,6 @@ import { colorContrast, shadeColor, tintColor } from '../theme/functions';
 import { rgba } from '../style/functions';
 import useModifier from '../hooks/useModifier';
 import useAction, { UseActionProps } from '../hooks/useAction';
-import useMedia from '../hooks/useMedia';
 import useStyle from '../hooks/useStyle';
 import useInteractionState from '../hooks/useInteractionState';
 import { getRole } from './Pressable';
@@ -108,8 +107,6 @@ function Link(props: LinkProps & React.RefAttributes<TextRef>) {
     ...elementProps
   } = actionProps;
 
-  const media = useMedia();
-
   const classes = getStyles(styles, [
     'link',
     isLinkColor(color) && `.link-${color}`,
@@ -145,7 +142,6 @@ function Link(props: LinkProps & React.RefAttributes<TextRef>) {
       role={getRole(actionProps)}
       accessible
       style={resolveStyle({
-        media,
         interaction,
       })}
     >

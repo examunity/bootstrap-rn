@@ -8,10 +8,8 @@ import useForcedContext from '../../hooks/useForcedContext';
 import { GRID_BREAKPOINTS } from '../../theme/proxies';
 import { infix, next } from '../../theme/breakpoints';
 import { getStyles, each } from '../../utils';
-import useMedia from '../../hooks/useMedia';
-import { getUncheckedMedia } from '../../style/media';
 import Breakpoint from '../Breakpoint';
-import Context from '../../Context';
+import ViewportContext from '../../ViewportContext';
 import NavbarContext from './NavbarContext';
 
 export interface NavbarCollapseProps extends ViewProps {}
@@ -42,8 +40,7 @@ function NavbarCollapse(
   const { ref, children, style, ...elementProps } = props;
 
   const { expand, expanded = false } = useForcedContext(NavbarContext);
-  const { getViewport } = useForcedContext(Context);
-  const media = useMedia();
+  const { viewport, media } = useForcedContext(ViewportContext);
 
   const classes = getStyles(styles, [
     '.navbar-collapse',
@@ -65,9 +62,7 @@ function NavbarCollapse(
 
   // The viewport is unknown on web before mounting.
   const isExpandedByViewport =
-    !!expand &&
-    (!isWeb || getViewport() !== null) &&
-    getUncheckedMedia(media).up(expand);
+    !!expand && viewport !== null && media.up(expand);
 
   if (!isWeb && isExpandedByViewport) {
     return element;
