@@ -1,18 +1,10 @@
 import React from 'react';
-import { AccessibilityInfo } from 'react-native';
-import { act } from 'react-test-renderer';
 import Carousel from '../carousel/Carousel';
 import type { CarouselProps } from '../carousel/Carousel';
 import Text from '../Text';
-import render, { cleanup, press } from './render';
+import render, { cleanup, mockTransitions, press, wait } from './render';
 
-beforeEach(() => {
-  jest.useFakeTimers();
-  // Never resolves, as it would update the state outside of act.
-  jest
-    .spyOn(AccessibilityInfo, 'isReduceMotionEnabled')
-    .mockReturnValue(new Promise(() => {}));
-});
+beforeEach(mockTransitions);
 
 afterEach(() => {
   cleanup();
@@ -48,11 +40,6 @@ const setup = (props?: Partial<CarouselProps>) => {
       ),
   };
 };
-
-const wait = (time: number) =>
-  act(() => {
-    jest.advanceTimersByTime(time);
-  });
 
 describe('Carousel', () => {
   it('changes the item with the controls and indicators', () => {

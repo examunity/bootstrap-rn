@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 import StyleSheet from '../../style/StyleSheet';
 import css from '../../style/css';
 import View, { ViewProps, ViewRef } from '../View';
+import CollapseView from '../helpers/CollapseView';
 import useForcedContext from '../../hooks/useForcedContext';
 import { GRID_BREAKPOINTS } from '../../theme/proxies';
 import { infix, next } from '../../theme/breakpoints';
@@ -10,6 +11,7 @@ import { getStyles, each } from '../../utils';
 import useMedia from '../../hooks/useMedia';
 import { getUncheckedMedia } from '../../style/media';
 import Breakpoint from '../Breakpoint';
+import Context from '../../Context';
 import NavbarContext from './NavbarContext';
 
 export interface NavbarCollapseProps extends ViewProps {}
@@ -39,7 +41,8 @@ function NavbarCollapse(
 ) {
   const { ref, children, style, ...elementProps } = props;
 
-  const { expand, expanded } = useForcedContext(NavbarContext);
+  const { expand, expanded = false } = useForcedContext(NavbarContext);
+  const { getViewport } = useForcedContext(Context);
   const media = useMedia();
 
   const classes = getStyles(styles, [
@@ -54,22 +57,41 @@ function NavbarCollapse(
     </View>
   );
 
-  if (expanded || expand === true) {
+  if (expand === true) {
     return element;
   }
 
-  if (!expand) {
-    return null;
+  const isWeb = Platform.OS === 'web';
+
+  // The viewport is unknown on web before mounting.
+  const isExpandedByViewport =
+    !!expand &&
+    (!isWeb || getViewport() !== null) &&
+    getUncheckedMedia(media).up(expand);
+
+  if (!isWeb && isExpandedByViewport) {
+    return element;
   }
 
   // On web css media queries decide whether it is expanded, because the
   // viewport is unknown before mounting (server-side rendering). This also
   // keeps the element tree the same after mounting.
-  if (Platform.OS === 'web') {
-    return <Breakpoint up={expand}>{element}</Breakpoint>;
-  }
+  const fallback =
+    isWeb && expand ? <Breakpoint up={expand}>{element}</Breakpoint> : null;
 
-  return getUncheckedMedia(media).up(expand) ? element : null;
+  return (
+    <CollapseView
+      {...elementProps}
+      ref={ref}
+      visible={expanded}
+      animated={!isExpandedByViewport}
+      wrapperStyle={classes}
+      style={style}
+      fallback={fallback}
+    >
+      {children}
+    </CollapseView>
+  );
 }
 
 export default NavbarCollapse;

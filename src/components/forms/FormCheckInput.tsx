@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
       user-select: none; // added for bootstrap-rn
       color-adjust: exact; // Keep themed appearance for print
     }
-    // @include transition($form-check-transition);
+    @include transition($form-check-transition);
 
     &:active {
       // filter: $form-check-input-active-filter;
@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
       escapeSvg(t['form-switch-bg-image'])};
     background-position: left center;
     border-radius: $form-switch-border-radius;
-    // @include transition($form-switch-transition);
+    @include transition($form-switch-transition);
 
     &:focus {
       background-image: ${(t: ThemeVariables) =>

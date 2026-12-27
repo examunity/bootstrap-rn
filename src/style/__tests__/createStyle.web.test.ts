@@ -79,6 +79,18 @@ describe('createStyle (web)', () => {
     expect(getRule(style.boxShadow)).toBe('{&{box-shadow:0 0 1px red;}}');
   });
 
+  it('compiles transitions with respect to reduced motion', () => {
+    const style = basic('@include transition(color 1s,\n  width 2s ease-out);');
+
+    expect(getRule(style.transition)).toBe(
+      '{&{transition:color 1s, width 2s ease-out;}@media (prefers-reduced-motion: reduce){&{transition:none;}}}',
+    );
+    expect(getRule(basic('@include transition(none);').transition)).toBe(
+      '{&{transition:none;}}',
+    );
+    expect(keys(basic('@include transition(null);'))).toEqual([]);
+  });
+
   it('shares classes of equal declarations', () => {
     expect(basic('color: red;').color).toBe(basic('color: red;').color);
     expect(basic('color: red;').color).not.toBe(basic('color: blue;').color);

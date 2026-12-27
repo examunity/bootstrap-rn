@@ -49,7 +49,7 @@ function Dialog({
     }
 
     // Auto-focus dialog element
-    dialog.focus();
+    dialog.focus({ preventScroll: true });
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {

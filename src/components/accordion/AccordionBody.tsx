@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 import StyleSheet from '../../style/StyleSheet';
 import css from '../../style/css';
 import View, { ViewProps, ViewRef } from '../View';
+import CollapseView from '../helpers/CollapseView';
 import { getStyles } from '../../utils';
 import useForcedContext from '../../hooks/useForcedContext';
 import AccordionItemContext from './AccordionItemContext';
@@ -24,24 +25,22 @@ function AccordionBody(
 
   const classes = getStyles(styles, ['.accordion-body']);
 
-  if (!expanded) {
-    return null;
-  }
-
   // Accessiblity role region is only supported on web.
   const role = Platform.OS === 'web' ? 'region' : undefined;
 
   return (
-    <View
-      {...elementProps}
-      ref={ref}
-      id={identifier}
-      role={role}
-      aria-labelledby={`${identifier}-header`}
-      style={[classes, style]}
-    >
-      {children}
-    </View>
+    <CollapseView visible={expanded}>
+      <View
+        {...elementProps}
+        ref={ref}
+        id={identifier}
+        role={role}
+        aria-labelledby={`${identifier}-header`}
+        style={[classes, style]}
+      >
+        {children}
+      </View>
+    </CollapseView>
   );
 }
 

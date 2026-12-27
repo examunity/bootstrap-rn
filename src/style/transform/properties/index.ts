@@ -33,6 +33,9 @@ const properties: Record<string, PropertyTransform> = {
   'border-bottom': borderSide('Bottom'),
   'border-left': borderSide('Left'),
   transform,
+  // On native, components animate with useTransition instead.
+  transition: (value) =>
+    Platform.OS === 'web' ? { transition: value.replace(/\s+/g, ' ') } : {},
   'background-size': backgroundSize,
   'background-position': backgroundPosition,
   'background-position-x': backgroundPositionX,

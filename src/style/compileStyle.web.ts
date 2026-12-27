@@ -474,6 +474,7 @@ const CUSTOM_ORDER: Record<string, number> = {
   overflow: 2,
   overscrollBehavior: 2,
   padding: 2,
+  transition: 2,
   insetBlock: 2.1,
   insetInline: 2.1,
   marginInline: 2.1,
@@ -593,6 +594,16 @@ const createRules = (prop: string, value: unknown) => {
     case 'placeholderTextColor': {
       const block = createDeclarationBlock({ color: value, opacity: 1 });
       rules.push(`${SELF}::placeholder${block}`);
+      break;
+    }
+    case 'transition': {
+      rules.push(`${SELF}${createDeclarationBlock({ transition: value })}`);
+      // Like Bootstrap's transition mixin.
+      if (value !== 'none') {
+        rules.push(
+          `@media (prefers-reduced-motion: reduce){${SELF}${createDeclarationBlock({ transition: 'none' })}}`,
+        );
+      }
       break;
     }
     // Polyfill for the additional pointerEvents values of react native.

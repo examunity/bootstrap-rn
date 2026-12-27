@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
     overflow: hidden;
     pointer-events: none;
     border: $input-border-width solid transparent; // Required for aligning label's text with the input as it affects inner box model
-    // @include transition($form-floating-transition);
+    @include transition($form-floating-transition);
   `,
   '.form-floating > label --text': css`
     color: ${(t: ThemeVariables) =>

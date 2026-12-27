@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable } from 'react-native';
+import { AccessibilityInfo, Pressable } from 'react-native';
 import { act, create } from 'react-test-renderer';
 import type { ReactTestInstance, ReactTestRenderer } from 'react-test-renderer';
 import makeTheme from '../../style/makeTheme';
@@ -68,6 +68,20 @@ export default function render(element: React.ReactElement) {
 
 export const press = (element: ReactTestInstance) =>
   act(() => element.props.onPress({}));
+
+// Uses fake timers, so that transitions can be finished with wait.
+export const mockTransitions = () => {
+  jest.useFakeTimers();
+  // Never resolves, as it would update the state outside of act.
+  jest
+    .spyOn(AccessibilityInfo, 'isReduceMotionEnabled')
+    .mockReturnValue(new Promise(() => {}));
+};
+
+export const wait = (time: number) =>
+  act(() => {
+    jest.advanceTimersByTime(time);
+  });
 
 export const cleanup = () => {
   act(() => renderers.splice(0).forEach((renderer) => renderer.unmount()));

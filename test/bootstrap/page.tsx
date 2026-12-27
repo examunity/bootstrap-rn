@@ -13,6 +13,7 @@ import {
   View,
 } from '../../src';
 import caseFiles from './cases';
+import scenes from './transitions';
 import type { Case, Mode } from './types';
 
 const styles = {
@@ -74,6 +75,10 @@ const api = {
     await render(
       caseFiles[file].cases.find((item) => item.name === name) as Case,
     );
+  },
+  async renderScene(name: string) {
+    await render(null);
+    await render({ name, html: '', element: scenes[name] });
   },
   getStyleKeys() {
     return { defined: [...definedStyles], used: [...usedStyles] };

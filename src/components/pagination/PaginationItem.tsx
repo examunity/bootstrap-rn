@@ -18,6 +18,7 @@ const styles = StyleSheet.create({
     padding: $pagination-padding-y $pagination-padding-x;
     background-color: $pagination-bg;
     border: $pagination-border-width solid $pagination-border-color;
+    @include transition($pagination-transition);
 
     &:hover {
       background-color: $pagination-hover-bg;
@@ -36,6 +37,9 @@ const styles = StyleSheet.create({
     font-size: $pagination-font-size;
     line-height: $pagination-font-size * $line-height-base; // added for bootstrap-rn
     color: $pagination-color;
+    @include transition(
+      $pagination-transition
+    ); // added for bootstrap-rn, the text has its own color
   `,
   '.pagination-item:not(:first-child)': css`
     margin-left: $pagination-margin-start;

@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     padding: $btn-padding-y $btn-padding-x;
     // Manually declare to provide an override to the browser default
     border-radius: $btn-border-radius;
-    // @include transition($btn-transition);
+    @include transition($btn-transition);
 
     @include platform(web) {
       &:focus-visible {
@@ -61,6 +61,9 @@ const styles = StyleSheet.create({
     white-space: $btn-white-space;
     vertical-align: middle;
     font-size: $btn-font-size;
+    @include transition(
+      $btn-transition
+    ); // added for bootstrap-rn, the text has its own color
 
     &:hover {
       text-decoration: ${(t: ThemeVariables) =>

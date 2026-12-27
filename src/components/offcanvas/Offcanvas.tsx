@@ -1,5 +1,6 @@
-import React, { useContext, useRef } from 'react';
-import { Platform } from 'react-native';
+import React, { useContext, useRef, useState } from 'react';
+import { Dimensions, Platform } from 'react-native';
+import type { LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import StyleSheet from '../../style/StyleSheet';
 import css from '../../style/css';
@@ -9,11 +10,14 @@ import { GRID_BREAKPOINTS } from '../../theme/proxies';
 import { infix, next } from '../../theme/breakpoints';
 import { getStyles, each, concatRefs } from '../../utils';
 import useMedia from '../../hooks/useMedia';
+import useFade from '../../hooks/useFade';
+import useTransition from '../../hooks/useTransition';
 import useForcedContext from '../../hooks/useForcedContext';
 import Context from '../../Context';
 import { getUncheckedMedia } from '../../style/media';
 import Breakpoint from '../Breakpoint';
 import NavbarContext from '../navbar/NavbarContext';
+import AnimatedView from '../helpers/AnimatedView';
 import BackdropHandler from '../helpers/BackdropHandler';
 import useOffcanvas from './useOffcanvas';
 import OffcanvasContext, { OffcanvasExpand } from './OffcanvasContext';
@@ -50,7 +54,7 @@ const styles = StyleSheet.create({
       outline-style: none; // outline: 0;
     }
     // @include box-shadow($offcanvas-box-shadow);
-    // @include transition(transform $offcanvas-transition-duration ease-in-out);
+    @include transition(transform $offcanvas-transition-duration ease-in-out);
   `,
   '.offcanvas --text': css`
     color: $offcanvas-color;
@@ -134,12 +138,32 @@ const styles = StyleSheet.create({
         border-right-width: 0;
         border-left-width: 0;
         // @include box-shadow(none);
-        // @include transition(none);
+        @include transition(none);
         // transform: none;
       }
     `,
   })),
 });
+
+const closingStyle = { pointerEvents: 'none' } as const;
+
+const isVertical = (placement: string) =>
+  placement === 'top' || placement === 'bottom';
+
+// Position outside of the window, from which the offcanvas moves to its place.
+const getHiddenStyle = (placement: string, distance: number | string) => {
+  const isNegative = placement === 'start' || placement === 'top';
+  const value =
+    typeof distance === 'string'
+      ? `${isNegative ? '-' : ''}${distance}`
+      : distance * (isNegative ? -1 : 1);
+
+  return {
+    transform: isVertical(placement)
+      ? [{ translateY: value }]
+      : [{ translateX: value }],
+  };
+};
 
 function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
   const {
@@ -156,6 +180,8 @@ function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
     ...elementProps
   } = props;
 
+  const { onLayout: handleLayout } = elementProps;
+
   const media = getUncheckedMedia(useMedia());
   const { getViewport } = useForcedContext(Context);
   const navbar = useContext(NavbarContext);
@@ -166,6 +192,19 @@ function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
   const insets = useSafeAreaInsets();
 
   const offcanvas = useOffcanvas(navbar ? undefined : expand);
+
+  // Width or height, only needed on native.
+  const [size, setSize] = useState<number | null>(null);
+
+  const slide = useTransition(visible, {
+    transition: `transform ${StyleSheet.value('offcanvas-transition-duration')} ease-in-out`,
+    property: 'transform',
+    ready: size !== null,
+  });
+  const backdropFade = useFade(
+    visible,
+    StyleSheet.value('offcanvas-backdrop-opacity'),
+  );
 
   const backdropClasses = getStyles(styles, ['.offcanvas-backdrop']);
   const classes = getStyles(styles, [
@@ -207,7 +246,7 @@ function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
       if (media.up(expand)) {
         return expandedElement;
       }
-    } else if (getViewport() === null || !visible || media.up(expand)) {
+    } else if (getViewport() === null || !slide.mounted || media.up(expand)) {
       // See the expanded navbar below.
       return <Breakpoint up={expand}>{expandedElement}</Breakpoint>;
     }
@@ -229,32 +268,63 @@ function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
       // rendering). This also keeps the element tree the same after mounting.
       // Only a visible offcanvas of a collapsed navbar is rendered as dialog.
       getViewport() === null ||
-      !visible ||
+      !slide.mounted ||
       media.up(navbar.expand)
     ) {
       return <Breakpoint up={navbar.expand}>{navbarElement}</Breakpoint>;
     }
   }
 
-  if (!visible) {
+  if (!slide.mounted) {
     return null;
   }
+
+  const handleVisibleClose = visible ? handleClose : undefined;
+
+  const getDistance = () => {
+    // The native driver doesn't support percentages.
+    if (Platform.OS === 'web') {
+      return '100%';
+    }
+
+    const window = Dimensions.get('window');
+    const inset = { top: 'top', bottom: 'bottom', start: 'left', end: 'right' }[
+      placement
+    ] as keyof typeof insets;
+
+    return (
+      (size ?? (isVertical(placement) ? window.height : window.width)) +
+      insets[inset]
+    );
+  };
 
   return (
     <Dialog
       id={offcanvas.identifier}
       dialogRef={offcanvasRef}
       backgroundRef={backdropRef}
-      onClose={handleClose}
+      onClose={handleVisibleClose}
       backdrop={backdrop}
       backdropElement={
-        <View ref={backdropRef} style={[backdropClasses, insets]} />
+        <AnimatedView
+          ref={backdropRef}
+          style={[backdropClasses, insets, backdropFade.style]}
+        />
       }
       scroll={scroll}
     >
-      <BackdropHandler onClose={handleClose} backdrop={backdrop} />
-      <View
+      <BackdropHandler onClose={handleVisibleClose} backdrop={backdrop} />
+      <AnimatedView
         {...elementProps}
+        onLayout={
+          Platform.OS === 'web'
+            ? handleLayout
+            : (event: LayoutChangeEvent) => {
+                const { width, height } = event.nativeEvent.layout;
+                setSize(isVertical(placement) ? height : width);
+                handleLayout?.(event);
+              }
+        }
         ref={concatRefs(ref, offcanvasRef)}
         role="dialog"
         aria-modal
@@ -269,13 +339,15 @@ function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
             marginLeft: insets.left,
           },
           style,
+          slide.getStyle(getHiddenStyle(placement, getDistance())),
+          !visible && closingStyle,
         ]}
         textStyle={[textClasses, textStyle]}
       >
         <OffcanvasContext.Provider value={offcanvas}>
           {children}
         </OffcanvasContext.Provider>
-      </View>
+      </AnimatedView>
     </Dialog>
   );
 }

@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
     background-color: $accordion-button-bg;
     border-width: 0;
     border-radius: 0;
-    // @include transition($accordion-transition);
+    @include transition($accordion-transition);
 
     // Accordion icon
     &:hover {
@@ -46,6 +46,9 @@ const styles = StyleSheet.create({
     line-height: $font-size-base * $headings-line-height; // added for bootstrap-rn
     color: $accordion-button-color;
     text-align: left; // Reset button style
+    @include transition(
+      $accordion-transition
+    ); // added for bootstrap-rn, the text has its own color
   `,
   '.accordion-button:not(.collapsed)': css`
     background-color: $accordion-button-active-bg;

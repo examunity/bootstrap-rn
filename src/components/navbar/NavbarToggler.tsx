@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
     background-color: transparent; // remove default button style
     border: $border-width solid transparent; // remove default button style
     border-radius: $navbar-toggler-border-radius;
-    // @include transition($navbar-toggler-transition);
+    @include transition($navbar-toggler-transition);
 
     &:focus {
       @include platform(web) {

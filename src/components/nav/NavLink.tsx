@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
     flex-direction: row; // added for bootstrap-rn
     align-items: center; // added for bootstrap-rn
     padding: $nav-link-padding-y $nav-link-padding-x;
-    // @include transition($nav-link-transition);
+    @include transition($nav-link-transition);
 
     @include platform(web) {
       &:focus-visible {
@@ -33,6 +33,9 @@ const styles = StyleSheet.create({
     font-weight: $nav-link-font-weight;
     color: $nav-link-color;
     text-decoration: none; // if($link-decoration == none, null, none);
+    @include transition(
+      $nav-link-transition
+    ); // added for bootstrap-rn, the text has its own color
 
     &:hover {
       color: $nav-link-hover-color;

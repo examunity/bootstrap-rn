@@ -40,9 +40,12 @@ const missingClasses: Entry[] = [
     reason: 'Selectors for JavaScript and HTML forms, replaced by props.',
   },
   {
-    classes:
-      /^(fade|collapsing|collapse-horizontal|showing|hiding|modal-static)$/,
-    reason: 'There are no transitions.',
+    classes: /^(fade|collapsing|showing|hiding)$/,
+    reason: 'States of the transitions, see transitions.spec.ts.',
+  },
+  {
+    classes: /^(collapse-horizontal|modal-static)$/,
+    reason: 'There are no transitions for the width and a static backdrop.',
   },
   {
     classes:
@@ -80,6 +83,10 @@ const missingStyles: Entry[] = [
     classes: /^\.table(-\w+)? > cell:hover|^\.icon-link-hover:hover/,
     reason:
       'Only in use while hovering, see the cases table-active and icon-link-hover.',
+  },
+  {
+    classes: /^\.collapsing$/,
+    reason: 'Only in use during the transition, see transitions.spec.ts.',
   },
   {
     classes: /^\.offset-0$/,

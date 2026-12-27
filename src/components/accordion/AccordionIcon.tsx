@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
       escapeSvg(t['accordion-button-icon'])};
     background-repeat: no-repeat;
     background-size: $accordion-icon-width;
-    // @include transition($accordion-icon-transition);
+    @include transition($accordion-icon-transition);
   `,
   '.accordion-button:not(.collapsed)::after': css`
     background-image: ${(t: ThemeVariables) =>

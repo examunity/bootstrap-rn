@@ -1,4 +1,6 @@
 import React from 'react';
+import useFade from '../../hooks/useFade';
+import useLastVisible from '../../hooks/useLastVisible';
 import useOverlay from '../../hooks/useOverlay';
 import { normalizeNumber } from '../../style/math';
 import StyleSheet from '../../style/StyleSheet';
@@ -20,6 +22,8 @@ export interface InjectTooltipProps extends OverlayProps {
     placement?: OverlayPlacement;
   };
 }
+
+const closingStyle = { pointerEvents: 'none' } as const;
 
 export default function injectTooltip<Props>(
   Target: React.ComponentType<Props>,
@@ -58,6 +62,13 @@ export default function injectTooltip<Props>(
       delete overlay.content.style.maxWidth;
     }
 
+    const fade = useFade(overlay.visible, StyleSheet.value('tooltip-opacity'));
+    const {
+      content: overlayContent,
+      arrow,
+      placement: overlayPlacement,
+    } = useLastVisible(overlay, overlay.visible);
+
     return (
       <>
         <Target
@@ -68,26 +79,32 @@ export default function injectTooltip<Props>(
             'aria-describedby': overlay.identifier,
           })}
         />
-        {overlay.visible && (
+        {fade.mounted && (
           <Portal name={overlay.identifier}>
-            <BackdropHandler
-              onClose={() => {
-                overlay.setVisible(false);
-              }}
-            />
+            {overlay.visible && (
+              <BackdropHandler
+                onClose={() => {
+                  overlay.setVisible(false);
+                }}
+              />
+            )}
             <Tooltip
               {...tooltipProps}
               {...overlay.content.getProps(tooltipProps)}
               ref={overlay.content.ref}
               id={overlay.identifier}
-              placement={overlay.placement}
-              style={overlay.content.style}
+              placement={overlayPlacement}
+              style={[
+                overlayContent.style,
+                fade.style,
+                !overlay.visible && closingStyle,
+              ]}
               floating
             >
               <Tooltip.Arrow
                 {...overlay.arrow.getProps({})}
                 ref={overlay.arrow.ref}
-                style={overlay.arrow.style}
+                style={arrow.style}
               />
               <Tooltip.Inner>{title}</Tooltip.Inner>
             </Tooltip>

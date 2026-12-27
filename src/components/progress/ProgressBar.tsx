@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
     justify-content: center;
     overflow: hidden;
     background-color: $progress-bar-bg;
-    // @include transition($progress-bar-transition);
+    @include transition($progress-bar-transition);
   `,
   '.progress-bar --text': css`
     color: $progress-bar-color;

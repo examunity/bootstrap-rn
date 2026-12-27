@@ -96,6 +96,29 @@ describe('parse', () => {
     ]);
   });
 
+  it('parses the transition mixin as declaration', () => {
+    expect(
+      parseCss(`
+        @include transition(color 0.1s cubic-bezier(0, 0, 1, 1), width 1s);
+        color: red;
+      `),
+    ).toEqual([
+      {
+        type: 'declaration',
+        name: 'transition',
+        value: ['color 0.1s cubic-bezier(0, 0, 1, 1), width 1s'],
+      },
+      { type: 'declaration', name: 'color', value: ['red'] },
+    ]);
+
+    const [node] = parseCss('@include transition($btn-transition);') as [
+      DeclarationNode,
+    ];
+    const [value] = node.value as [(v: object) => string];
+
+    expect(value({ 'btn-transition': 'none' })).toBe('none');
+  });
+
   it.each([
     ['&:visited { color: red; }', 'Unexpected selector name "visited"'],
     ['@media (print) {}', 'Only @include directive is supported.'],

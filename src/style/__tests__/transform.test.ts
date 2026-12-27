@@ -61,6 +61,12 @@ describe('transform', () => {
       ).toEqual([]);
     });
 
+    it('ignores transitions on native', () => {
+      expect(
+        declarations('@include transition(color 1s ease-in-out); width: 1px;'),
+      ).toEqual({ width: 1 });
+    });
+
     it('does not calculate words with a dash', () => {
       expect(declarations('justify-content: space-evenly;')).toEqual({
         justifyContent: 'space-evenly',

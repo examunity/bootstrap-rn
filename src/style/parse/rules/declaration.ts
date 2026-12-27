@@ -1,15 +1,8 @@
 import type { DeclarationNode } from '../../transform';
-import InputStream, { Char } from '../InputStream';
+import InputStream from '../InputStream';
 import isIdent from '../isIdent';
 import isWhitespace from '../isWhitespace';
-
-const breaksDeclaration = (char: Char) =>
-  typeof char !== 'function' &&
-  char !== '$' &&
-  char !== ';' &&
-  char !== '}' &&
-  // char !== '(' &&
-  char !== '';
+import readValue from './value';
 
 const declaration = {
   locate(input: InputStream) {
@@ -26,40 +19,7 @@ const declaration = {
     input.charsWhile(isWhitespace, true);
 
     // Parse value.
-    const value = [];
-
-    do {
-      // Add function to resolve variable.
-      if (input.peek() === '$') {
-        input.read('$');
-
-        const variableName = input.charsWhile(isIdent);
-
-        value.push((variables: Record<string, string>) => {
-          if (variables[variableName] === undefined) {
-            throw new Error(`Variable $${variableName} is not defined.`);
-          }
-
-          return variables[variableName];
-        });
-      }
-
-      // Add function.
-      if (typeof input.peek() === 'function') {
-        value.push(input.read());
-      }
-
-      const part = input.charsWhile(breaksDeclaration, true);
-
-      // TODO: Parse functions
-      /* if (input.peek() === '(') {
-
-      } */
-
-      if (part.length > 0) {
-        value.push(part);
-      }
-    } while (input.peek() === '$' || typeof input.peek() === 'function');
+    const value = readValue(input, (char) => char === ';' || char === '}');
 
     if (input.peek() === ';') {
       input.read(';');

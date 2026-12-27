@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
     border-width: $form-range-thumb-border;
     border-radius: $form-range-thumb-border-radius;
     // @include box-shadow($form-range-thumb-box-shadow);
-    // @include transition($form-range-thumb-transition);
+    @include transition($form-range-thumb-transition);
   `,
   '.form-range:focus::thumb': css`
     @include platform(web) {

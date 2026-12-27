@@ -2,9 +2,17 @@ import React from 'react';
 import Accordion from '../accordion/Accordion';
 import type { AccordionProps } from '../accordion/Accordion';
 import Text from '../Text';
-import render, { cleanup, press } from './render';
+import render, { cleanup, mockTransitions, press, wait } from './render';
 
-afterEach(cleanup);
+// Closed items are removed after the transition.
+const DURATION = 400;
+
+beforeEach(mockTransitions);
+
+afterEach(() => {
+  cleanup();
+  jest.useRealTimers();
+});
 
 const accordion = (props: Partial<AccordionProps> = {}) => (
   <Accordion {...props}>
@@ -26,8 +34,14 @@ const setup = (props?: Partial<AccordionProps>) => {
 
   return {
     ...result,
-    toggle: (target: string) =>
-      press(result.getPressable((node) => node.props.testID === target)),
+    toggle: (target: string) => {
+      press(result.getPressable((node) => node.props.testID === target));
+      wait(DURATION);
+    },
+    update: (element: React.ReactElement) => {
+      result.update(element);
+      wait(DURATION);
+    },
     getOpen: () => result.getTexts().filter((text) => text !== 'Title'),
   };
 };

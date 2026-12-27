@@ -1,0 +1,65 @@
+import React, { useState } from 'react';
+import { View as BaseView } from 'react-native';
+import StyleSheet from '../../style/StyleSheet';
+import useTransition from '../../hooks/useTransition';
+import View, { ViewProps, ViewRef } from '../View';
+import AnimatedView from './AnimatedView';
+
+export interface CollapseViewProps extends ViewProps {
+  visible: boolean;
+  // Style of the outer element, which is the same element on web.
+  wrapperStyle?: ViewProps['style'];
+  // Whether the height changes with a transition.
+  animated?: boolean;
+  // Element that is rendered while the view is hidden.
+  fallback?: React.ReactNode;
+}
+
+// Shows and hides its children by changing the height.
+//
+// Native: The height of the content has to be measured, also while the visible
+// height is zero, so the content has its own element.
+function CollapseView(props: CollapseViewProps & React.RefAttributes<ViewRef>) {
+  const {
+    ref,
+    visible,
+    wrapperStyle,
+    animated = true,
+    fallback = null,
+    ...elementProps
+  } = props;
+
+  const [height, setHeight] = useState<number | null>(null);
+
+  const { mounted, phase, progress } = useTransition(visible, {
+    transition: animated && StyleSheet.value('transition-collapse'),
+    property: 'height',
+    ready: height !== null,
+  });
+
+  if (!mounted) {
+    return fallback;
+  }
+
+  const animatedStyle = phase !== 'visible' && {
+    height: progress.interpolate({
+      inputRange: [0, 1],
+      outputRange: [0, height ?? 0],
+    }) as unknown as number,
+    overflow: 'hidden' as const,
+  };
+
+  return (
+    <AnimatedView style={[wrapperStyle, animatedStyle]}>
+      <BaseView
+        onLayout={(event) => {
+          setHeight(event.nativeEvent.layout.height);
+        }}
+      >
+        <View {...elementProps} ref={ref} />
+      </BaseView>
+    </AnimatedView>
+  );
+}
+
+export default CollapseView;

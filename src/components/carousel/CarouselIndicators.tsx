@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     margin-right: $carousel-indicator-spacer;
     margin-left: $carousel-indicator-spacer;
     opacity: $carousel-indicator-opacity;
-    // @include transition($carousel-indicator-transition);
+    @include transition($carousel-indicator-transition);
   `,
   '.carousel-indicators .active': css`
     opacity: $carousel-indicator-active-opacity;

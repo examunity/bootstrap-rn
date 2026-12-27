@@ -1,7 +1,12 @@
-import type { BlockNode, MixinStyleScope } from '../../transform';
+import type {
+  BlockNode,
+  DeclarationNode,
+  MixinStyleScope,
+} from '../../transform';
 import InputStream from '../InputStream';
 import isIdent from '../isIdent';
 import isWhitespace from '../isWhitespace';
+import readValue from './value';
 
 const consumeArgumentSeperator = (input: InputStream) => {
   if (input.peek() !== ',') {
@@ -11,6 +16,20 @@ const consumeArgumentSeperator = (input: InputStream) => {
   input.read(',');
 
   return true;
+};
+
+// The transition mixin is a declaration instead of a block, e.g.
+// "@include transition($btn-transition);".
+const readTransition = (input: InputStream) => {
+  input.charsWhile(isWhitespace);
+
+  const value = readValue(input, (char, depth) => char === ')' && depth === 0);
+
+  input.read(')');
+  input.charsWhile(isWhitespace);
+  input.read(';');
+
+  return { type: 'declaration', name: 'transition', value } as DeclarationNode;
 };
 
 const directive = {
@@ -35,6 +54,10 @@ const directive = {
 
     input.charsWhile(isWhitespace);
     input.read('(');
+
+    if (name === 'transition') {
+      return readTransition(input);
+    }
 
     const args = [];
 

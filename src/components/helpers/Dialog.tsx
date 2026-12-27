@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { BackHandler } from 'react-native';
 import { Portal } from '@rn-primitives/portal';
 import type { ViewRef } from '../View';
@@ -24,11 +24,16 @@ function Dialog({
   backdropElement,
   onClose: handleClose,
 }: DialogProps) {
+  // The handler changes while the dialog closes, but the order of the listeners
+  // should be kept.
+  const handleCloseRef = useRef(handleClose);
+  handleCloseRef.current = handleClose;
+
   useEffect(() => {
     const backHandler = BackHandler.addEventListener(
       'hardwareBackPress',
       () => {
-        handleClose?.();
+        handleCloseRef.current?.();
         return true;
       },
     );

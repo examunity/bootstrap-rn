@@ -4,10 +4,15 @@ import StyleSheet from '../../style/StyleSheet';
 import { concatRefs, each, getStyles } from '../../utils';
 import { GRID_BREAKPOINTS } from '../../theme/proxies';
 import css from '../../style/css';
-import ScrollView, { ScrollViewRef, ScrollViewProps } from '../ScrollView';
+import type { ScrollViewRef, ScrollViewProps } from '../ScrollView';
 import View, { ViewRef } from '../View';
+import AnimatedScrollView from '../helpers/AnimatedScrollView';
+import AnimatedView from '../helpers/AnimatedView';
 import Dialog from '../helpers/Dialog';
 import BackdropHandler from '../helpers/BackdropHandler';
+import transformProperty from '../../style/transform/properties/transform';
+import useFade from '../../hooks/useFade';
+import useTransition, { type HiddenStyle } from '../../hooks/useTransition';
 import useModal from './useModal';
 import ModalContext, { ModalFullscreen } from './ModalContext';
 import getFullscreenName, { getBreakpointName } from './getFullscreenName';
@@ -77,6 +82,10 @@ const styles = StyleSheet.create({
       max-width: $modal-md;
       margin: $modal-dialog-margin-y-sm-up auto;
     }
+  `,
+  '.modal.fade .modal-dialog': css`
+    @include transition($modal-transition);
+    // transform: $modal-fade-transform;
   `,
   '.modal-dialog-scrollable': css`
     flex-shrink: 1; // added for bootstrap-rn
@@ -178,6 +187,15 @@ const styles = StyleSheet.create({
   })),
 });
 
+const closingStyle = { pointerEvents: 'none' } as const;
+
+// Position of the dialog, from which it moves to its place.
+const getHiddenStyle = (): HiddenStyle => {
+  const value = String(StyleSheet.value('modal-fade-transform'));
+
+  return value.includes('(') ? (transformProperty(value) as HiddenStyle) : {};
+};
+
 function Modal(
   props: ModalProps & React.RefAttributes<ViewRef | ScrollViewRef>,
 ) {
@@ -213,6 +231,7 @@ function Modal(
   const classes = getStyles(styles, ['.modal']);
   const dialogClasses = getStyles(styles, [
     '.modal-dialog',
+    '.modal.fade .modal-dialog',
     size === 'sm' && '.modal-sm',
     size === 'lg' && '.modal-lg',
     size === 'xl' && '.modal-xl',
@@ -229,24 +248,40 @@ function Modal(
   const contentTextClasses = getStyles(styles, ['.modal-content --text']);
 
   // If scrollable we use a ScrollView in ModalBody, so we can use a View here.
-  const FlexView = scrollable ? View : ScrollView;
+  const FlexView = scrollable ? AnimatedView : AnimatedScrollView;
 
   const centeredStyle = centered && {
     justifyContent: 'center' as JustifyContentValue,
   };
 
-  if (!visible) {
+  const fade = useFade(visible);
+  const backdropFade = useFade(
+    visible,
+    StyleSheet.value('modal-backdrop-opacity'),
+  );
+  const slide = useTransition(visible, {
+    transition: StyleSheet.value('modal-transition'),
+    property: 'transform',
+  });
+
+  if (!fade.mounted) {
     return null;
   }
+
+  // Content that is still closing can't be used anymore.
+  const contentClosingStyle = !visible && closingStyle;
+  const handleVisibleClose = visible ? handleClose : undefined;
 
   return (
     <Dialog
       id={modal.identifier}
       dialogRef={modalRef}
       backgroundRef={modalRef}
-      onClose={handleClose}
+      onClose={handleVisibleClose}
       backdrop={backdrop}
-      backdropElement={<View style={backdropClasses} />}
+      backdropElement={
+        <AnimatedView style={[backdropClasses, backdropFade.style]} />
+      }
     >
       <FlexView
         {...elementProps}
@@ -255,7 +290,14 @@ function Modal(
         aria-modal
         aria-labelledby={`${modal.identifier}-title`}
         tabIndex={-1}
-        style={[classes, insets, scrollable && centeredStyle, style]}
+        style={[
+          classes,
+          insets,
+          scrollable && centeredStyle,
+          style,
+          fade.style,
+          contentClosingStyle,
+        ]}
         textStyle={textStyle}
         contentContainerStyle={
           scrollable
@@ -263,17 +305,25 @@ function Modal(
             : [{ flexGrow: 1 }, centeredStyle, contentContainerStyle]
         }
       >
-        <BackdropHandler onClose={handleClose} backdrop={backdrop} />
-        <View style={[dialogClasses, dialogStyle]} textStyle={dialogTextStyle}>
+        <BackdropHandler onClose={handleVisibleClose} backdrop={backdrop} />
+        <AnimatedView
+          style={[
+            dialogClasses,
+            dialogStyle,
+            slide.getStyle(getHiddenStyle()),
+            contentClosingStyle,
+          ]}
+          textStyle={dialogTextStyle}
+        >
           <View
-            style={[contentClasses, contentStyle]}
+            style={[contentClasses, contentStyle, contentClosingStyle]}
             textStyle={[contentTextClasses, contentTextStyle]}
           >
             <ModalContext.Provider value={modal}>
               {children}
             </ModalContext.Provider>
           </View>
-        </View>
+        </AnimatedView>
       </FlexView>
     </Dialog>
   );

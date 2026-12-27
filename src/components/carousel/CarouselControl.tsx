@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     background-color: transparent; // none;
     border-width: 0;
     opacity: $carousel-control-opacity;
-    // @include transition($carousel-control-transition);
+    @include transition($carousel-control-transition);
 
     // Hover/focus state
     &:hover {

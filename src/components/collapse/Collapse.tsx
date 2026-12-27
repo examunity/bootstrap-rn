@@ -1,5 +1,6 @@
 import React from 'react';
-import View, { ViewProps, ViewRef } from '../View';
+import type { ViewProps, ViewRef } from '../View';
+import CollapseView from '../helpers/CollapseView';
 import useForcedContext from '../../hooks/useForcedContext';
 import CollapseContext from './CollapseContext';
 import CollapseProvider from './CollapseProvider';
@@ -12,14 +13,15 @@ function Collapse(props: CollapseProps & React.RefAttributes<ViewRef>) {
 
   const { identifier, visible } = useForcedContext(CollapseContext);
 
-  if (!visible) {
-    return null;
-  }
-
   return (
-    <View {...elementProps} ref={ref} id={identifier}>
+    <CollapseView
+      {...elementProps}
+      ref={ref}
+      id={identifier}
+      visible={!!visible}
+    >
       {children}
-    </View>
+    </CollapseView>
   );
 }
 

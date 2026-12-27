@@ -64,6 +64,7 @@ const styles = StyleSheet.create({
     background-size: $form-select-bg-size;
     border: $form-select-border-width solid $form-select-border-color;
     border-radius: $form-select-border-radius;
+    @include transition($form-select-transition);
     @include platform(web) {
       appearance: none;
     }

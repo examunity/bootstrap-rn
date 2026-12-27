@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     border-radius: $input-border-radius;
 
     // @include box-shadow($input-box-shadow);
-    // @include transition($input-transition);
+    @include transition($input-transition);
 
     // Customize the ":focus" state to imitate native WebKit styles.
     &:focus {

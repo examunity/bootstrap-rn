@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
     width: $icon-link-icon-size;
     height: $icon-link-icon-size;
     // fill: currentcolor;
-    // @include transition($icon-link-icon-transition);
+    @include transition($icon-link-icon-transition);
   `,
   '.icon-link-hover:hover > .bi': css`
     transform: $icon-link-icon-transform;
