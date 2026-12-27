@@ -3,3 +3,6 @@ lib
 node_modules
 .eslintrc.js
 .prettierrc.js
+website/.docusaurus
+website/build
+website/static/preview

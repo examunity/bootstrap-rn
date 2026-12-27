@@ -1,0 +1,4 @@
+{
+  "extends": "../example/tsconfig.json",
+  "include": [".", "../example/types.d.ts"]
+}

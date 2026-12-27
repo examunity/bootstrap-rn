@@ -1,0 +1,38 @@
+// Provides the code of the examples and the props of the components.
+const fs = require('fs');
+const path = require('path');
+const getProps = require('./getProps');
+const pak = require('../../package.json');
+const examplePak = require('../../example/package.json');
+
+const root = path.resolve(__dirname, '../..');
+const examplesPath = path.join(root, 'examples');
+
+const getExamples = () =>
+  Object.fromEntries(
+    fs
+      .readdirSync(examplesPath, { recursive: true })
+      .filter((file) => file.endsWith('.tsx'))
+      .map((file) => [
+        file.replace(/\\/g, '/').replace(/\.tsx$/, ''),
+        fs
+          .readFileSync(path.join(examplesPath, file), 'utf8')
+          .replace(/\r\n/g, '\n'),
+      ]),
+  );
+
+module.exports = () => ({
+  name: 'library',
+  getPathsToWatch: () => [
+    path.join(examplesPath, '**/*.tsx').replace(/\\/g, '/'),
+    path.join(root, 'src/components/**/*.tsx').replace(/\\/g, '/'),
+  ],
+  loadContent: () => ({
+    version: pak.version,
+    // Snack needs a full version, e.g. 54.0.0.
+    sdkVersion: `${examplePak.dependencies.expo.match(/\d+/)[0]}.0.0`,
+    examples: getExamples(),
+    props: getProps(root),
+  }),
+  contentLoaded: ({ content, actions }) => actions.setGlobalData(content),
+});

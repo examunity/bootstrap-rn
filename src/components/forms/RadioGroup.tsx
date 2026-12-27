@@ -4,8 +4,7 @@ import RadioContext from './RadioContext';
 
 export interface RadioGroupProps extends ViewProps {
   selectedValue?: boolean | number | string | object | null | undefined;
-  // We cannot determine the type used for value in Radio components.
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- We cannot determine the type used for value in Radio components.
   onValueChange?: (value: any) => void;
   disabled?: boolean;
 }

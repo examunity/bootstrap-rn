@@ -1,0 +1,43 @@
+---
+title: Modal
+---
+
+Modals show a dialog above the rest of the app. They need a `PortalHost`, see [Setup](../index.md#setup).
+
+## Basic
+
+A modal is open while `visible` is set. `onClose` is called if the user presses the backdrop, the escape key or the back button.
+
+<Example name="modal/basic" height={320} />
+
+## Size and position
+
+<Example name="modal/centered" height={320} />
+
+## Fullscreen
+
+`fullscreen` covers the whole window, either always or only below a breakpoint. Drag the bottom right corner of the preview to see the difference.
+
+<Example name="modal/fullscreen" height={320} />
+
+## Props
+
+### Modal
+
+<Props of="Modal" />
+
+### Modal.Header
+
+<Props of="ModalHeader" />
+
+### Modal.Title
+
+<Props of="ModalTitle" />
+
+### Modal.Body
+
+<Props of="ModalBody" />
+
+### Modal.Footer
+
+<Props of="ModalFooter" />

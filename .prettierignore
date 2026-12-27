@@ -1,3 +1,6 @@
 dist
 lib
 node_modules
+website/.docusaurus
+website/build
+website/static/preview

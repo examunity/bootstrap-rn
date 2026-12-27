@@ -7,4 +7,5 @@ export {
   useMatch,
   useResolvedPath,
   useLocation,
+  useParams,
 } from 'react-router-dom';

@@ -64,6 +64,24 @@ All accepted differences are listed with a reason in [scripts/generate-theme/ove
 
 The render tests need a browser. Install it once with `npx playwright install chromium`.
 
+### Docs
+
+The docs in [website](website) and the example app show the same files from [examples](examples). To add an example, create a file there and use it in a page with `<Example name="alert/colors" />`. The props are read from the TypeScript interfaces, including the comments above them.
+
+Install the dependencies in the root, `example` and `website`. Then run these commands in `website`:
+
+| Command                  | Description                                                                 |
+| ------------------------ | --------------------------------------------------------------------------- |
+| `npm run build-previews` | Exports the example app, which renders the previews. Needed before `start`. |
+| `npm start`              | Starts the docs.                                                            |
+| `npm run build`          | Builds the previews and the docs.                                           |
+
+To see changes in the previews immediately, start the example app with `npm run web` and the docs with `PREVIEW_URL=http://localhost:8081/`.
+
+"Open in Snack" uses the version of `package.json` from npm, so examples with new features only work there after a release.
+
+Every push to `master` that changes the docs or the library deploys them to [GitHub Pages](https://examunity.github.io/bootstrap-rn/), see [docs.yml](.github/workflows/docs.yml).
+
 ### Update Bootstrap
 
 1. Change the version of `bootstrap` in `package.json` and install it.
