@@ -86,3 +86,7 @@ export const focusRingDifference: Difference = {
   reason:
     'Bootstrap computes this color at build time, so its dark theme keeps the focus ring of the light theme.',
 };
+
+// Wraps in tooltips and popovers.
+export const LONG_TEXT =
+  'This is a long text that does not fit into a single line of the overlay.';

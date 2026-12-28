@@ -1,5 +1,5 @@
 // Components that can be opened and closed, to test their transitions in the
-// browser (see transitions.spec.ts).
+// browser (see transitions.spec.ts and overlays.spec.ts).
 import React, { useState } from 'react';
 import {
   Accordion,
@@ -15,6 +15,7 @@ import {
   Text,
   View,
 } from '../../src';
+import { LONG_TEXT } from './helpers';
 
 const content = { height: 100 };
 
@@ -138,9 +139,25 @@ const scenes: Record<string, React.ReactElement> = {
       <Text>Toggle</Text>
     </PopoverButton>
   ),
+  'popover (long)': (
+    <PopoverButton
+      popover={{ title: 'Popover title', content: <Text>{LONG_TEXT}</Text> }}
+      testID="toggle"
+    >
+      <Text>Toggle</Text>
+    </PopoverButton>
+  ),
   progress: <ProgressScene />,
   tooltip: (
     <TooltipButton tooltip={{ title: 'Text' }} testID="toggle">
+      <Text>Toggle</Text>
+    </TooltipButton>
+  ),
+  'tooltip (long)': (
+    <TooltipButton
+      tooltip={{ title: LONG_TEXT, trigger: 'press' }}
+      testID="toggle"
+    >
       <Text>Toggle</Text>
     </TooltipButton>
   ),
