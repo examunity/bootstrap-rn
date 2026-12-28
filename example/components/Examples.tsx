@@ -3,14 +3,10 @@ import { Heading } from 'bootstrap-rn';
 import examples from '../../examples';
 import { useParams } from '../libs/react-router';
 import Sample from './Sample';
+import { titles } from './sections';
 
-// Folders of the examples, e.g. "buttonGroup".
-export const groups = [
-  ...new Set(Object.keys(examples).map((name) => name.split('/')[0])),
-];
-
-// Returns e.g. "Button group" for "buttonGroup".
-export const getTitle = (name: string) =>
+// Returns e.g. "Always open" for "alwaysOpen".
+const getTitle = (name: string) =>
   name
     .replace(/[A-Z]/g, (letter) => ` ${letter.toLowerCase()}`)
     .replace(/^./, (letter) => letter.toUpperCase());
@@ -20,7 +16,7 @@ function Examples() {
 
   return (
     <>
-      <Heading size={2}>{getTitle(group)}</Heading>
+      <Heading size={2}>{titles[group] ?? group}</Heading>
       {Object.entries(examples)
         .filter(([name]) => name.startsWith(`${group}/`))
         .map(([name, Example]) => (

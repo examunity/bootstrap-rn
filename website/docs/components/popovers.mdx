@@ -1,0 +1,29 @@
+---
+title: Popovers
+---
+
+Popovers show additional content next to an element when it is pressed. They need a `PortalHost`, see [Setup](../getting-started/introduction.md#setup).
+
+## Basic
+
+`injectPopover` returns your component with a `popover` prop. Call it outside of the render function.
+
+<Example name="popover/basic" height={280} />
+
+## Directions
+
+On iOS and Android, only `top` and `bottom` are supported. The other directions are shown at the bottom.
+
+<Example name="popover/directions" height={240} />
+
+## Trigger
+
+On web, `trigger` can be `press`, `hover`, `focus` or a combination of two, e.g. `hover focus`. On iOS and Android it is always `press`.
+
+<Example name="popover/trigger" height={200} />
+
+## Props
+
+### injectPopover
+
+<Props of="InjectPopover" />

@@ -1,0 +1,266 @@
+---
+title: Routing
+---
+
+Everything that can be pressed, such as a [button](../components/buttons.mdx) or a [nav link](../components/navs-tabs.mdx), accepts a `to` prop. Bootstrap RN has no router of its own, so `to` does nothing until you connect your router with modifiers.
+
+## Modifiers
+
+A modifier is a hook that gets the props of a component and returns the props to use instead. There are three of them:
+
+| Modifier        | Components                                       | Typical use                               |
+| --------------- | ------------------------------------------------ | ----------------------------------------- |
+| `useActionable` | Everything that can be pressed, including `Link` | Open the page in `to`.                    |
+| `useTabbable`   | `Nav.Link` and `ListGroup.ItemAction`            | Set `active` if `to` is the current page. |
+| `useFormField`  | `Input`, `Picker`, `Checkbox`, `Radio`, `Switch` | Change the props of all form fields.      |
+
+Pass them to the `modifiers` prop of the `Provider`. Define the object outside of your components, because a new object renders all components again.
+
+## React Router
+
+This example uses React Router 6, with `react-router-dom` on web and `react-router-native` on iOS and Android:
+
+```sh
+npm install react-router-dom@6 react-router-native@6
+```
+
+Files that end with `.native.ts` are used on iOS and Android instead of the file with the same name.
+
+### Router
+
+```ts title="router.ts"
+export {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+  useMatch,
+  useNavigate,
+  useResolvedPath,
+} from 'react-router-dom';
+```
+
+```ts title="router.native.ts"
+export {
+  NativeRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+  useMatch,
+  useNavigate,
+  useResolvedPath,
+} from 'react-router-native';
+```
+
+### Open links
+
+On web, links get a `href`, so that they can be opened in a new tab. Links with `external` leave the app.
+
+```ts title="useLink.ts"
+import type { GestureResponderEvent } from 'react-native';
+import type { UseActionableProps } from 'bootstrap-rn';
+import { useHref, useLinkClickHandler } from 'react-router-dom';
+
+export default function useLink<T>(props: T & UseActionableProps) {
+  const { to, external, replace, state, onPress, ...restProps } = props;
+
+  // A component must not switch between with and without "to", because the
+  // hooks below are only called with it. The same applies to "external".
+  if (!to) {
+    return props;
+  }
+
+  if (external) {
+    return {
+      role: 'link',
+      href: to,
+      hrefAttrs: { target: '_blank', rel: 'noopener noreferrer' },
+      onPress,
+      ...restProps,
+    };
+  }
+
+  const href = useHref(to);
+  const handleClick = useLinkClickHandler(to, { replace, state });
+
+  return {
+    role: 'link',
+    href,
+    onPress(event: GestureResponderEvent) {
+      onPress?.(event);
+
+      if (!event.defaultPrevented) {
+        // @ts-expect-error On web this is a mouse event.
+        handleClick(event.nativeEvent);
+      }
+    },
+    ...restProps,
+  };
+}
+```
+
+```ts title="useLink.native.ts"
+import { Linking, type GestureResponderEvent } from 'react-native';
+import type { UseActionableProps } from 'bootstrap-rn';
+import { useNavigate } from 'react-router-native';
+
+export default function useLink<T>(props: T & UseActionableProps) {
+  const { to, external, replace, state, onPress, ...restProps } = props;
+
+  // A component must not switch between with and without "to", because the hook
+  // below is only called with it.
+  if (!to) {
+    return props;
+  }
+
+  const navigate = useNavigate();
+
+  return {
+    role: 'link',
+    onPress(event: GestureResponderEvent) {
+      onPress?.(event);
+
+      if (event.defaultPrevented) {
+        return;
+      }
+
+      if (external) {
+        // External links have to be a string.
+        Linking.openURL(to as string);
+      } else {
+        navigate(to, { replace, state });
+      }
+    },
+    ...restProps,
+  };
+}
+```
+
+### Highlight the current page
+
+```ts title="useActive.ts"
+import type { UseTabbableProps } from 'bootstrap-rn';
+import { useMatch, useResolvedPath } from './router';
+
+export default function useActive({ to, external, active }: UseTabbableProps) {
+  const { pathname } = useResolvedPath(to && !external ? to : '');
+  const match = useMatch(pathname);
+
+  return to && !external ? !!match : active;
+}
+```
+
+### Back button on Android
+
+React Router doesn't handle the back button of Android, so without this hook it always closes the app.
+
+```ts title="useBackButton.ts"
+import { useEffect } from 'react';
+import { BackHandler, Platform } from 'react-native';
+import { useLocation, useNavigate } from './router';
+
+export default function useBackButton() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    if (Platform.OS !== 'android') {
+      return undefined;
+    }
+
+    const handler = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (pathname === '/') {
+        return false;
+      }
+
+      navigate(-1);
+      return true;
+    });
+
+    return () => handler.remove();
+  }, [navigate, pathname]);
+}
+```
+
+### App
+
+The `Router` has to be outside of the `Provider`, because the modifiers use it.
+
+```tsx title="App.tsx"
+import React from 'react';
+import {
+  Body,
+  Link,
+  makeTheme,
+  makeUtilities,
+  Nav,
+  PortalHost,
+  Provider,
+  StyleSheet,
+  Text,
+  type UseActionableProps,
+  type UseTabbableProps,
+} from 'bootstrap-rn';
+import { Route, Router, Routes } from './router';
+import useActive from './useActive';
+import useBackButton from './useBackButton';
+import useLink from './useLink';
+
+StyleSheet.build(makeTheme());
+
+const utilities = StyleSheet.create(makeUtilities({}));
+
+const modifiers = {
+  useActionable<T>(props: T & UseActionableProps) {
+    return useLink(props);
+  },
+  useTabbable<T>(props: T & UseTabbableProps) {
+    const active = useActive(props);
+
+    return { ...props, active };
+  },
+};
+
+function Pages() {
+  useBackButton();
+
+  return (
+    <>
+      <Nav variant="pills">
+        <Nav.Link to="/">
+          <Text>Home</Text>
+        </Nav.Link>
+        <Nav.Link to="/about">
+          <Text>About</Text>
+        </Nav.Link>
+      </Nav>
+      <Routes>
+        <Route path="/" element={<Text>Welcome!</Text>} />
+        <Route
+          path="/about"
+          element={
+            <Link to="https://getbootstrap.com" external>
+              Bootstrap
+            </Link>
+          }
+        />
+      </Routes>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <Router>
+      <Provider utilities={utilities} modifiers={modifiers}>
+        <Body>
+          <Pages />
+        </Body>
+        <PortalHost />
+      </Provider>
+    </Router>
+  );
+}
+```
+
+The [example app](https://github.com/examunity/bootstrap-rn/tree/master/example) uses a similar setup.

@@ -1,0 +1,51 @@
+---
+title: Variables
+---
+
+The theme consists of the Sass variables of Bootstrap, such as `$primary` or `$border-radius`. The [docs of Bootstrap](https://getbootstrap.com/docs/5.3/customize/sass/#variable-defaults) explain them.
+
+## Change variables
+
+Pass your own values to `makeTheme` before the first render. All variables that depend on them change too, so this also applies to e.g. buttons and links:
+
+```tsx
+import { css, makeTheme, StyleSheet } from 'bootstrap-rn';
+
+const variables = css`
+  $primary: #6f42c1;
+  $border-radius: 0.75rem;
+`;
+
+StyleSheet.build(makeTheme(variables));
+```
+
+## Use variables
+
+Styles of your own components can use all variables and the mixins for [breakpoints](../layout/breakpoints.mdx#styles):
+
+```tsx
+import React from 'react';
+import { css, StyleSheet, Text, View } from 'bootstrap-rn';
+
+const styles = StyleSheet.create({
+  box: css`
+    padding: $spacer * 2;
+    border: $border-width solid $primary;
+    border-radius: $border-radius;
+  `,
+});
+
+export default function Box() {
+  return (
+    <View style={styles.box}>
+      <Text>Box</Text>
+    </View>
+  );
+}
+```
+
+`StyleSheet.value` returns the value of a single variable, e.g. for the color of an icon. Call it while rendering, because the value depends on the current theme:
+
+```tsx
+const color = StyleSheet.value('primary');
+```

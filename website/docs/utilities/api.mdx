@@ -1,0 +1,52 @@
+---
+title: Utility API
+sidebar_label: API
+---
+
+All components accept utilities in `styleName`. They have the same names as the classes of Bootstrap.
+
+## Basic
+
+<Example name="utilities/basic" />
+
+## Breakpoints
+
+Responsive utilities contain the breakpoint, e.g. `flex-sm-row`. Drag the bottom right corner of the preview to see the change.
+
+<Example name="utilities/responsive" />
+
+## Custom utilities
+
+`makeUtilities` accepts your own utilities. This one adds `ls-1` and `ls-2`, and with `responsive` also e.g. `ls-md-1`:
+
+```tsx
+import { makeUtilities, StyleSheet } from 'bootstrap-rn';
+
+const utilities = StyleSheet.create(
+  makeUtilities({
+    letterSpacing: {
+      property: 'letter-spacing',
+      class: 'ls',
+      responsive: true,
+      values: { 1: '1px', 2: '2px' },
+    },
+  }),
+);
+```
+
+To change the utilities of Bootstrap, pass a function. This one adds `opacity-10`:
+
+```tsx
+import { makeUtilities, StyleSheet } from 'bootstrap-rn';
+
+const utilities = StyleSheet.create(
+  makeUtilities((defaults) => ({
+    opacity: {
+      ...defaults.opacity,
+      values: { ...defaults.opacity.values, 10: '0.1' },
+    },
+  })),
+);
+```
+
+Pass the result to the `Provider`, see [Setup](../getting-started/introduction.md#setup).

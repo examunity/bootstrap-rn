@@ -1,0 +1,29 @@
+---
+title: Tooltips
+---
+
+Tooltips describe an element. They appear on hover and focus on web, and on press on iOS and Android. They need a `PortalHost`, see [Setup](../getting-started/introduction.md#setup).
+
+## Basic
+
+`injectTooltip` returns your component with a `tooltip` prop. Call it outside of the render function.
+
+<Example name="tooltip/basic" height={140} />
+
+## Directions
+
+On iOS and Android, only `top` and `bottom` are supported. The other directions are shown at the bottom.
+
+<Example name="tooltip/directions" height={160} />
+
+## Trigger
+
+On web, `trigger` can be `press`, `hover`, `focus` or a combination of two, e.g. `hover focus`. On iOS and Android it is always `press`.
+
+<Example name="tooltip/trigger" height={120} />
+
+## Props
+
+### injectTooltip
+
+<Props of="InjectTooltip" />

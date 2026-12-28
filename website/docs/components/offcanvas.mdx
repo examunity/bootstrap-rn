@@ -2,11 +2,29 @@
 title: Offcanvas
 ---
 
-Offcanvas shows a panel at the side of the window. It needs a `PortalHost`, see [Setup](../index.md#setup).
+Offcanvas shows a panel at the side of the window. It needs a `PortalHost`, see [Setup](../getting-started/introduction.md#setup).
 
 ## Placement
 
 <Example name="offcanvas/basic" height={320} />
+
+## Static backdrop
+
+With `backdrop="static"`, the offcanvas stays open if the user presses the backdrop.
+
+<Example name="offcanvas/staticBackdrop" height={320} />
+
+## Without backdrop
+
+With `backdrop={false}` and `scroll`, the page can still be used and scrolled.
+
+<Example name="offcanvas/scroll" height={320} />
+
+## Responsive
+
+From the breakpoint of `expand` up, the content is part of the page. The header is only shown in the offcanvas. Drag the bottom right corner of the preview to see the change.
+
+<Example name="offcanvas/responsive" height={320} />
 
 ## Props
 

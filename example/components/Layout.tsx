@@ -13,7 +13,7 @@ import {
   StyleSheet,
 } from 'bootstrap-rn';
 import { Outlet, useLocation } from '../libs/react-router';
-import { getTitle, groups } from './Examples';
+import sections from './sections';
 
 const styles = StyleSheet.create({
   main: css`
@@ -105,17 +105,23 @@ function Layout({ mode, onToggleMode }: LayoutProps) {
           </Offcanvas.Header>
           <Offcanvas.Body contentContainerStyle={styles.menu}>
             <Nav variant="pills" styleName="flex-column" style={styles.nav}>
-              <Nav.Link to="/" onPress={handleClose} styleName="mb-3">
+              <Nav.Link to="/" onPress={handleClose} styleName="py-1 mb-3">
                 <Text>Overview</Text>
               </Nav.Link>
-              {groups.map((group) => (
-                <Nav.Link
-                  key={group}
-                  to={`/examples/${group}`}
-                  onPress={handleClose}
-                >
-                  <Text>{getTitle(group)}</Text>
-                </Nav.Link>
+              {sections.map((section) => (
+                <View key={section.title} styleName="mb-3">
+                  <Text styleName="fw-semibold px-3 py-1">{section.title}</Text>
+                  {section.groups.map(([group, title]) => (
+                    <Nav.Link
+                      key={group}
+                      to={`/examples/${group}`}
+                      onPress={handleClose}
+                      styleName="py-1"
+                    >
+                      <Text>{title}</Text>
+                    </Nav.Link>
+                  ))}
+                </View>
               ))}
             </Nav>
           </Offcanvas.Body>

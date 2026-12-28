@@ -1,0 +1,64 @@
+---
+title: Color modes
+---
+
+Bootstrap RN has a light and a dark theme with the colors of Bootstrap.
+
+## Use the setting of the device
+
+Create both themes and build the one that you need. The `key` renders all components again if the theme changes:
+
+```tsx
+import React from 'react';
+import { useColorScheme } from 'react-native';
+import {
+  Body,
+  makeTheme,
+  makeUtilities,
+  PortalHost,
+  Provider,
+  StyleSheet,
+  Text,
+} from 'bootstrap-rn';
+
+const themes = {
+  light: makeTheme(),
+  dark: makeTheme(undefined, { mode: 'dark' }),
+};
+
+StyleSheet.build(themes.light, 'light');
+
+const utilities = StyleSheet.create(makeUtilities({}));
+
+export default function App() {
+  const mode = useColorScheme() === 'dark' ? 'dark' : 'light';
+
+  // Does nothing if the theme is already used.
+  StyleSheet.build(themes[mode], mode);
+
+  return (
+    <Provider key={mode} utilities={utilities}>
+      <Body>
+        <Text>The current theme is {mode}.</Text>
+      </Body>
+      <PortalHost />
+    </Provider>
+  );
+}
+```
+
+The components lose their state when the theme changes. Keep state that should survive outside of the `Provider`, e.g. your navigation.
+
+For Expo, set `userInterfaceStyle` to `automatic` in the `app.json`. Otherwise the device always reports the light mode.
+
+## Let the user choose
+
+Use your own state instead of `useColorScheme`:
+
+```tsx
+const [mode, setMode] = useState<'light' | 'dark'>('light');
+```
+
+## Colors that adapt
+
+Use `bg-body-*`, `bg-*-subtle`, `text-body-*` and `text-*-emphasis` instead of fixed colors, see [Background](../utilities/background.mdx) and [Colors](../utilities/colors.mdx). In your own styles, use variables such as `$body-bg` and `$border-color`. The values of the dark theme are in the variables with the suffix `-dark`, e.g. `$body-bg-dark`, and can be changed like [all variables](./variables.mdx#change-variables).

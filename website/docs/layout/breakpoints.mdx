@@ -1,0 +1,47 @@
+---
+title: Breakpoints
+---
+
+Breakpoints are the window widths at which a layout changes. They have the same names and values as in Bootstrap:
+
+| Breakpoint | Window width   |
+| ---------- | -------------- |
+| `xs`       | Below 576      |
+| `sm`       | 576 and wider  |
+| `md`       | 768 and wider  |
+| `lg`       | 992 and wider  |
+| `xl`       | 1200 and wider |
+| `xxl`      | 1400 and wider |
+
+Many components and [utilities](../utilities/api.mdx) accept a breakpoint. For everything else, use one of the following ways.
+
+## Component
+
+`Breakpoint` shows its children only in a range of breakpoints. The upper breakpoint of `down` and `between` is excluded. Drag the bottom right corner of the preview to see the change.
+
+<Example name="breakpoints/component" height={100} />
+
+## Styles
+
+Your own styles can use the mixins of Bootstrap, such as `media-breakpoint-up`.
+
+<Example name="breakpoints/styles" height={180} />
+
+## Hooks
+
+`useViewport` returns the current breakpoint. `useMedia` compares it with `up`, `down`, `only` and `between`. On web, prefer the component or styles for pages that are rendered on the server, because the window is not known there.
+
+<Example name="breakpoints/hooks" height={80} />
+
+## Props
+
+### Breakpoint
+
+Set exactly one of these props:
+
+| Name      | Type                   | Shown                                                 |
+| --------- | ---------------------- | ----------------------------------------------------- |
+| `up`      | `Viewport`             | From this breakpoint up.                              |
+| `down`    | `Viewport`             | Below this breakpoint. Can't be `xs`.                 |
+| `only`    | `Viewport`             | Only at this breakpoint.                              |
+| `between` | `[Viewport, Viewport]` | From the first breakpoint up to below the second one. |

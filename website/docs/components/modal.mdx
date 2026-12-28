@@ -2,7 +2,7 @@
 title: Modal
 ---
 
-Modals show a dialog above the rest of the app. They need a `PortalHost`, see [Setup](../index.md#setup).
+Modals show a dialog above the rest of the app. They need a `PortalHost`, see [Setup](../getting-started/introduction.md#setup).
 
 ## Basic
 
@@ -10,7 +10,25 @@ A modal is open while `visible` is set. `onClose` is called if the user presses 
 
 <Example name="modal/basic" height={320} />
 
-## Size and position
+## Static backdrop
+
+With `backdrop="static"`, the modal stays open if the user presses the backdrop.
+
+<Example name="modal/staticBackdrop" height={320} />
+
+## Scrollable
+
+`scrollable` scrolls the body, so that the header and the footer stay visible.
+
+<Example name="modal/scrollable" height={400} />
+
+## Sizes
+
+The sizes only make a difference if the window is wide enough.
+
+<Example name="modal/sizes" height={320} />
+
+## Vertically centered
 
 <Example name="modal/centered" height={320} />
 
