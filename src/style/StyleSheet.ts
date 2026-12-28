@@ -76,7 +76,16 @@ const createSheet = <T extends string>(
   ) as NamedExtendedStyles<T>;
 };
 
-const { absoluteFill, absoluteFillObject, hairlineWidth } = BaseStyleSheet;
+const { absoluteFill, hairlineWidth } = BaseStyleSheet;
+
+// Newer versions of React Native don't provide this anymore.
+const absoluteFillObject = {
+  position: 'absolute',
+  top: 0,
+  right: 0,
+  bottom: 0,
+  left: 0,
+} as const;
 
 const StyleSheet = {
   create<T extends string>(source: { [K in T]: StyleSourceEntry }): {

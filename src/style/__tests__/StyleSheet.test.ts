@@ -74,6 +74,16 @@ describe('StyleSheet', () => {
     expect(StyleSheet.value('primary')).toBe('blue');
   });
 
+  it('provides absoluteFillObject independent of React Native', () => {
+    expect(StyleSheet.absoluteFillObject).toEqual({
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0,
+    });
+  });
+
   it('throws if values are used before a theme was built', () => {
     expect(() => StyleSheet.value('primary')).toThrow('before initializing');
   });

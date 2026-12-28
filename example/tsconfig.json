@@ -4,8 +4,17 @@
     "strict": true,
     "strictFunctionTypes": false,
     "noUnusedParameters": true,
+    // The library doesn't support the strict types of React Native 0.87+ yet.
+    "customConditions": ["react-native", "react-native-legacy-deep-imports"],
     "paths": {
-      "bootstrap-rn": ["../src"]
+      "bootstrap-rn": ["../src"],
+      // Use the same types for the source of the library, which would otherwise
+      // resolve the versions in the root. Metro ignores paths to *.d.ts files.
+      "react": ["./node_modules/@types/react/index.d.ts"],
+      "react/jsx-runtime": ["./node_modules/@types/react/jsx-runtime.d.ts"],
+      "react-native": [
+        "./node_modules/react-native/types_DEPRECATED/index.d.ts"
+      ]
     }
   },
   "exclude": ["metro.config.js", "webpack.config.js"]
