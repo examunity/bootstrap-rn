@@ -30,6 +30,7 @@ const styles = StyleSheet.create({
     display: flex;
     flex-direction: row; // added for bootstrap-rn
     flex-wrap: wrap;
+    align-content: stretch; // added for bootstrap-rn
     margin-top: 0;
     margin-right: -0.5 * $grid-gutter-width;
     margin-left: -0.5 * $grid-gutter-width;

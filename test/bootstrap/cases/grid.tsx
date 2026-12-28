@@ -124,8 +124,52 @@ const gridCases = (breakpoint: Viewport): Case[] => {
   ];
 };
 
+// Rows that are taller than their columns, with one and two lines.
+const alignment = (
+  value: 'flex-start' | 'center' | 'flex-end' | 'stretch',
+): Case => ({
+  name: `row (align-items: ${value})`,
+  html: `
+    <div class="container">
+      <div class="row" style="min-height: 200px; align-items: ${value}" data-testid="row">
+        <div class="col-6" data-testid="col1">1</div>
+        <div class="col-6" data-testid="col2">2</div>
+      </div>
+      <div class="row" style="min-height: 200px; align-items: ${value}">
+        <div class="col-6" data-testid="line1">1</div>
+        <div class="col-12" data-testid="line2">2</div>
+      </div>
+    </div>
+  `,
+  element: (
+    <Container>
+      <Row style={{ minHeight: 200, alignItems: value }} testID="row">
+        <Col size={6} testID="col1">
+          <Text>1</Text>
+        </Col>
+        <Col size={6} testID="col2">
+          <Text>2</Text>
+        </Col>
+      </Row>
+      <Row style={{ minHeight: 200, alignItems: value }}>
+        <Col size={6} testID="line1">
+          <Text>1</Text>
+        </Col>
+        <Col size={12} testID="line2">
+          <Text>2</Text>
+        </Col>
+      </Row>
+    </Container>
+  ),
+});
+
 const file: CaseFile = {
-  cases: viewports.flatMap(gridCases),
+  cases: [
+    ...viewports.flatMap(gridCases),
+    ...(['flex-start', 'center', 'flex-end', 'stretch'] as const).map(
+      alignment,
+    ),
+  ],
 };
 
 export default file;
