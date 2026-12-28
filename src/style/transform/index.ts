@@ -79,14 +79,9 @@ const applyTransforms = (result: string) => {
 
 const resolveValue = (
   value: Value[],
-  definition: StyleDefinition,
-  theme: object,
+  variables: Record<string, string>,
   options: Options,
 ) => {
-  const variables = options.preferTheme
-    ? { ...definition.variables, ...theme }
-    : { ...theme, ...definition.variables };
-
   // If there is only one part, we allow other results than strings as well.
   if (value.length === 1) {
     const result = applyVariables(variables, options.key, value[0]);
@@ -101,6 +96,22 @@ const resolveValue = (
   );
 
   return applyTransforms(stringifiedResult as string);
+};
+
+// Returns the variables that are available for values. The theme has more than
+// thousand variables, so it is only copied if there are local variables.
+const mergeVariables = (
+  theme: object,
+  variables: Record<string, string>,
+  options: Options,
+): Record<string, string> => {
+  if (Object.keys(variables).length === 0) {
+    return theme as Record<string, string>;
+  }
+
+  return options.preferTheme
+    ? { ...variables, ...theme }
+    : { ...theme, ...variables };
 };
 
 const borderRadii = [
@@ -143,13 +154,24 @@ export default function transform(
     },
   ];
 
+  let availableVariables = mergeVariables(theme, variables, options);
+
   children.forEach((child) => {
     if (child.type === 'variable' || child.type === 'declaration') {
       // Transform value to react native compatible value.
-      const value = resolveValue(child.value, definitions[0], theme, options);
+      const value = resolveValue(child.value, availableVariables, options);
 
       if (child.type === 'variable') {
         definitions[0].variables[child.name] = value;
+
+        // Never change the theme itself.
+        if (availableVariables === theme) {
+          availableVariables = { ...theme };
+        }
+
+        if (!options.preferTheme || !(child.name in theme)) {
+          availableVariables[child.name] = value;
+        }
       }
 
       // Only add value if value is not null.

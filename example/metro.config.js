@@ -38,4 +38,15 @@ config.resolver = {
   }, {}),
 };
 
+// The build for the docs only renders previews, so leave out the app itself to
+// keep the bundle small. See website/scripts/build-previews.js.
+if (process.env.PREVIEW_BASE_URL) {
+  const entry = path.join(__dirname, 'index.ts');
+
+  config.resolver.resolveRequest = (context, moduleName, platform) =>
+    context.originModulePath === entry && moduleName === './App'
+      ? { type: 'empty' }
+      : context.resolveRequest(context, moduleName, platform);
+}
+
 module.exports = config;

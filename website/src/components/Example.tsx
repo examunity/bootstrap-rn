@@ -21,6 +21,7 @@ export default function Example({ name, height }: ExampleProps) {
   const isBrowser = useIsBrowser();
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [contentHeight, setContentHeight] = useState(100);
+  const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
 
   const code = examples[name];
 
@@ -28,34 +29,41 @@ export default function Example({ name, height }: ExampleProps) {
     throw new Error(`There is no example "${name}".`);
   }
 
+  // The preview is loaded again when the color mode changes.
+  const previewUrl = `${siteConfig.customFields?.previewUrl}?example=${name}&theme=${colorMode}`;
+  const isLoaded = loadedUrl === previewUrl;
+
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
       if (
         event.source === frameRef.current?.contentWindow &&
         event.data?.type === 'preview-height'
       ) {
+        // The height is sent as soon as the example is rendered.
         setContentHeight(Math.ceil(event.data.height));
+        setLoadedUrl(previewUrl);
       }
     };
 
     window.addEventListener('message', handleMessage);
 
     return () => window.removeEventListener('message', handleMessage);
-  }, []);
-
-  const previewUrl = `${siteConfig.customFields?.previewUrl}?example=${name}&theme=${colorMode}`;
+  }, [previewUrl]);
 
   return (
     <div className={styles.example}>
       <div
         className={styles.preview}
         style={{ height: height ?? contentHeight }}
+        aria-busy={!isLoaded}
       >
+        {!isLoaded && <div className={styles.spinner} aria-hidden="true" />}
         {/* The color mode is only known in the browser. */}
         {isBrowser && (
           <iframe
             ref={frameRef}
             className={styles.frame}
+            style={{ opacity: isLoaded ? 1 : 0 }}
             src={previewUrl}
             title={`Preview of ${name}`}
             loading="lazy"
