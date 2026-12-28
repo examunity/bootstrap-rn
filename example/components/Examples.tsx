@@ -16,7 +16,7 @@ export const getTitle = (name: string) =>
     .replace(/^./, (letter) => letter.toUpperCase());
 
 function Examples() {
-  const { group = groups[0] } = useParams();
+  const { group = '' } = useParams();
 
   return (
     <>

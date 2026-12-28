@@ -3,6 +3,7 @@ export {
   Routes,
   Route,
   Outlet,
+  useOutletContext,
   useNavigate,
   useMatch,
   useResolvedPath,

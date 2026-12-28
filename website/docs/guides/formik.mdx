@@ -1,0 +1,197 @@
+---
+title: Forms with Formik
+---
+
+Bootstrap RN only provides the inputs of a form. A library such as [Formik](https://formik.org) can manage the values, the [validation](../forms/validation.mdx) and the submission.
+
+```sh
+npm install formik
+```
+
+Write a small component for each type of input that connects it with Formik. `useField` returns the value and the error of a field, and helpers to change them.
+
+## Input
+
+`onSubmitEditing` submits the form with the enter key, on web as well as with the keyboard on iOS and Android. It isn't called for `multiline` inputs, where the enter key adds a new line.
+
+```tsx title="FormInput.tsx"
+import React, { useId } from 'react';
+import {
+  Feedback,
+  FormLabel,
+  Input,
+  Text,
+  View,
+  type InputProps,
+} from 'bootstrap-rn';
+import { useField, useFormikContext } from 'formik';
+
+interface FormInputProps extends InputProps {
+  name: string;
+  label: string;
+}
+
+export default function FormInput({ name, label, ...props }: FormInputProps) {
+  const id = useId();
+  const { submitForm } = useFormikContext();
+  const [field, meta, helpers] = useField<string>(name);
+
+  const invalid = meta.touched && !!meta.error;
+
+  return (
+    <View styleName="mb-3">
+      <FormLabel htmlFor={id}>
+        <Text>{label}</Text>
+      </FormLabel>
+      <Input
+        {...props}
+        id={id}
+        value={field.value}
+        onChangeText={(value) => helpers.setValue(value)}
+        onBlur={() => helpers.setTouched(true)}
+        onSubmitEditing={() => submitForm()}
+        invalid={invalid}
+      />
+      {invalid && <Feedback type="invalid">{meta.error}</Feedback>}
+    </View>
+  );
+}
+```
+
+## Picker
+
+```tsx title="FormPicker.tsx"
+import React, { useId } from 'react';
+import {
+  Feedback,
+  FormLabel,
+  Picker,
+  Text,
+  View,
+  type PickerProps,
+} from 'bootstrap-rn';
+import { useField } from 'formik';
+
+interface FormPickerProps extends PickerProps {
+  name: string;
+  label: string;
+}
+
+export default function FormPicker({ name, label, ...props }: FormPickerProps) {
+  const id = useId();
+  const [field, meta, helpers] = useField<string | null>(name);
+
+  const invalid = meta.touched && !!meta.error;
+
+  return (
+    <View styleName="mb-3">
+      <FormLabel htmlFor={id}>
+        <Text>{label}</Text>
+      </FormLabel>
+      <Picker
+        {...props}
+        id={id}
+        selectedValue={field.value}
+        onValueChange={(value) => helpers.setValue(value)}
+        onBlur={() => helpers.setTouched(true)}
+        invalid={invalid}
+      />
+      {invalid && <Feedback type="invalid">{meta.error}</Feedback>}
+    </View>
+  );
+}
+```
+
+## Checkbox
+
+`FormCheck` passes `invalid` to the checkbox and its label. A `Switch` works the same way. For radios, pass the value to `selectedValue` and `onValueChange` of a [`Radio.Group`](../forms/checks.mdx#radio).
+
+```tsx title="FormCheckbox.tsx"
+import React, { useId } from 'react';
+import { Checkbox, Feedback, FormCheck, Text, View } from 'bootstrap-rn';
+import { useField } from 'formik';
+
+type FormCheckboxProps = {
+  name: string;
+  label: string;
+};
+
+export default function FormCheckbox({ name, label }: FormCheckboxProps) {
+  const id = useId();
+  const [field, meta, helpers] = useField<boolean>(name);
+
+  const invalid = meta.touched && !!meta.error;
+
+  return (
+    <View styleName="mb-3">
+      <FormCheck invalid={invalid}>
+        <Checkbox
+          id={id}
+          value={field.value}
+          onValueChange={(value) => helpers.setValue(value)}
+          onBlur={() => helpers.setTouched(true)}
+        />
+        <FormCheck.Label htmlFor={id}>
+          <Text>{label}</Text>
+        </FormCheck.Label>
+      </FormCheck>
+      {invalid && <Feedback type="invalid">{meta.error}</Feedback>}
+    </View>
+  );
+}
+```
+
+## Form
+
+Add every field to `initialValues`, because Formik only shows the errors of these fields when the form is submitted. If `onSubmit` returns a promise, `isSubmitting` is `true` until it is done.
+
+```tsx title="ProfileForm.tsx"
+import React from 'react';
+import { Button, Picker, Text } from 'bootstrap-rn';
+import { Formik, type FormikErrors } from 'formik';
+import FormCheckbox from './FormCheckbox';
+import FormInput from './FormInput';
+import FormPicker from './FormPicker';
+
+type Profile = {
+  name: string;
+  sport: string | null;
+  terms: boolean;
+};
+
+const initialValues: Profile = { name: '', sport: null, terms: false };
+
+const validate = (values: Profile) => {
+  const errors: FormikErrors<Profile> = {};
+
+  if (!values.name) errors.name = 'Please enter your name.';
+  if (!values.sport) errors.sport = 'Please choose a sport.';
+  if (!values.terms) errors.terms = 'Please accept the terms.';
+
+  return errors;
+};
+
+type ProfileFormProps = {
+  onSave: (profile: Profile) => Promise<void>;
+};
+
+export default function ProfileForm({ onSave }: ProfileFormProps) {
+  return (
+    <Formik initialValues={initialValues} validate={validate} onSubmit={onSave}>
+      {({ isSubmitting, submitForm }) => (
+        <>
+          <FormInput name="name" label="Name" autoComplete="name" />
+          <FormPicker name="sport" label="Sport" placeholder="Choose a sport">
+            <Picker.Item label="Football" value="football" />
+            <Picker.Item label="Hockey" value="hockey" />
+          </FormPicker>
+          <FormCheckbox name="terms" label="I accept the terms" />
+          <Button onPress={() => submitForm()} disabled={isSubmitting}>
+            <Text>Save</Text>
+          </Button>
+        </>
+      )}
+    </Formik>
+  );
+}
+```

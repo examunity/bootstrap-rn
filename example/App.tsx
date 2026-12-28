@@ -1,12 +1,5 @@
-import React, { useContext, useEffect, useState } from 'react';
-import {
-  BackHandler,
-  Platform,
-  StatusBar,
-  TextInputKeyPressEvent,
-  View,
-} from 'react-native';
-import { FormikContext } from 'formik';
+import React, { useEffect, useState } from 'react';
+import { BackHandler, Platform, StatusBar, View } from 'react-native';
 import {
   makeTheme,
   makeUtilities,
@@ -15,7 +8,6 @@ import {
   Provider,
   Body,
   UseActionableProps,
-  UseFormFieldProps,
   UseTabbableProps,
   PortalHost,
 } from 'bootstrap-rn';
@@ -28,7 +20,7 @@ import {
 } from './libs/react-router';
 import Layout from './components/Layout';
 import Examples from './components/Examples';
-import FormikForms from './components/FormikForms';
+import Start from './components/Start';
 import useLink from './hooks/useLink';
 import useActive from './hooks/useActive';
 
@@ -58,28 +50,6 @@ const utilities = StyleSheet.create(makeUtilities({}));
 }; */
 
 const modifiers = {
-  useFormField<T>(props: T & UseFormFieldProps) {
-    const formik = useContext(FormikContext);
-
-    return {
-      ...props,
-      onKeyPress(event: TextInputKeyPressEvent) {
-        if (props.onKeyPress) props.onKeyPress(event);
-
-        // Submit form on enter
-        // @ts-expect-error web only property
-        if (formik && event.keyCode === 13) {
-          event.preventDefault();
-
-          const eventTarget = event.target;
-
-          eventTarget.blur();
-
-          formik.submitForm();
-        }
-      },
-    };
-  },
   useTabbable<T>(props: T & UseTabbableProps) {
     const active = useActive(props);
     return { ...props, active };
@@ -136,9 +106,8 @@ function App() {
                 path="/"
                 element={<Layout mode={mode} onToggleMode={toggleMode} />}
               >
-                <Route index element={<Examples />} />
+                <Route index element={<Start />} />
                 <Route path="examples/:group" element={<Examples />} />
-                <Route path="formik" element={<FormikForms />} />
               </Route>
             </Routes>
           </Body>
