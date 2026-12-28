@@ -6,7 +6,7 @@ export type ViewportContextType = {
   // server-side rendering and hydration. On native it is known immediately.
   viewport: Viewport | null;
   // Works as soon as the viewport is known, so on native also before mounting.
-  // For internal use only, see useMedia for the public one.
+  // For internal use only, see useViewport for the public hook.
   media: MediaHandler;
   mounted: boolean;
 };

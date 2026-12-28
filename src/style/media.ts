@@ -3,7 +3,7 @@ import type { MediaHandler, Viewport } from '../types';
 
 const throwNotMounted = (): never => {
   throw new Error(
-    'The media handler can not be used before mounting, because the viewport is unknown during server-side rendering. Check with useViewport whether the viewport is known yet, or use css media queries (e.g. media-breakpoint-* mixins or the Breakpoint component) for the initial render instead.',
+    'The media handler can not be used before mounting, because the viewport is unknown during server-side rendering. Use css media queries (e.g. media-breakpoint-* mixins or the Breakpoint component) instead.',
   );
 };
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Dimensions, StyleSheet as BaseStyleSheet } from 'react-native';
 import { act, create } from 'react-test-renderer';
 import type { ReactTestRenderer } from 'react-test-renderer';
 import Context from '../../Context';
@@ -8,7 +9,8 @@ import css from '../../style/css';
 import makeTheme from '../../style/makeTheme';
 import ViewportContext from '../../ViewportContext';
 import { createMediaHandler } from '../../style/media';
-import type { BaseStyle } from '../../types';
+import type { BaseStyle, MediaHandler } from '../../types';
+import renderWithProvider, { cleanup } from '../../components/__tests__/render';
 import useStyle from '../useStyle';
 
 const utilities = StyleSheet.create({
@@ -41,6 +43,8 @@ const render = (styleName: string) => (
   </Context.Provider>
 );
 
+afterEach(cleanup);
+
 beforeEach(() => {
   results.length = 0;
   StyleSheet.build(makeTheme(), 'light');
@@ -72,4 +76,45 @@ it('warns about unknown utilities', () => {
 
   expect(warn).toHaveBeenCalledWith('Unknown utility style "unknown".');
   expect(results).toEqual([[{ opacity: 1 }, { backgroundColor: '#fff' }]]);
+});
+
+const setWidth = (width: number) =>
+  act(() =>
+    Dimensions.set({ window: { width, height: 800, scale: 1, fontScale: 1 } }),
+  );
+
+const styles = StyleSheet.create({
+  element: css`
+    opacity: 0;
+    @include media-breakpoint-up(md) {
+      opacity: 1;
+    }
+  `,
+});
+
+it.each([
+  ['css', styles.element],
+  [
+    'custom function',
+    ({ media }: { media: MediaHandler }) => ({
+      opacity: media.up('md') ? 1 : 0,
+    }),
+  ],
+])('resolves a %s style from the first render on', (_name, style) => {
+  function ResponsiveComponent() {
+    const resolveStyle = useStyle<BaseStyle>(style);
+
+    results.push(BaseStyleSheet.flatten(resolveStyle() as never));
+
+    return null;
+  }
+
+  setWidth(800);
+  renderWithProvider(<ResponsiveComponent />);
+
+  expect(results[0]).toEqual({ opacity: 1 });
+
+  setWidth(400);
+
+  expect(results.at(-1)).toEqual({ opacity: 0 });
 });

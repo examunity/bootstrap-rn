@@ -27,9 +27,9 @@ Your own styles can use the mixins of Bootstrap, such as `media-breakpoint-up`.
 
 <Example name="breakpoints/styles" height={180} />
 
-## Hooks
+## Hook
 
-`useViewport` returns the current breakpoint. `useMedia` compares it with `up`, `down`, `only` and `between`. On web, prefer the component or styles for pages that are rendered on the server, because the window is not known there.
+`useViewport` returns the name of the current breakpoint, or `null` until the component is mounted. On web, prefer the component or styles for pages that are rendered on the server, because the window is not known there.
 
 <Example name="breakpoints/hooks" height={80} />
 

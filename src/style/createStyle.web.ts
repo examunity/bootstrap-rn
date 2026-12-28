@@ -58,7 +58,7 @@ const SELECTORS: Record<string, number> = {
 // Each additional state of a combination (e.g. active + focus-visible).
 const COMBINED_STATE_OFFSET = 0.005;
 
-// Same semantics as the media handler in useMedia (viewport based ranges).
+// Same semantics as createMediaHandler (viewport based ranges).
 // Returns the query and an offset for the style sheet group, so that media
 // rules come after base rules and larger breakpoints after smaller ones.
 const getMediaQuery = (

@@ -5,7 +5,6 @@ import StyleSheet from './style/StyleSheet';
 import Context from './Context';
 import Provider from './Provider';
 import useScrollbarOffset from './hooks/useScrollbarOffset';
-import useMedia from './hooks/useMedia';
 import useStyle from './hooks/useStyle';
 import useViewport from './hooks/useViewport';
 
@@ -17,7 +16,6 @@ export {
   Provider,
   StyleSheet,
   useScrollbarOffset,
-  useMedia,
   useStyle,
   useViewport,
 };
