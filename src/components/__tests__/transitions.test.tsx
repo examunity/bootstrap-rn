@@ -5,11 +5,12 @@ import Button from '../buttons/Button';
 import Collapse from '../collapse/Collapse';
 import Modal from '../modal/Modal';
 import Offcanvas from '../offcanvas/Offcanvas';
+import Picker from '../forms/Picker';
 import PortalHost from '../helpers/PortalHost';
 import injectPopover from '../popover/injectPopover';
 import injectTooltip from '../tooltip/injectTooltip';
 import Text from '../Text';
-import render, { cleanup, mockTransitions, wait } from './render';
+import render, { cleanup, mockTransitions, press, wait } from './render';
 
 beforeEach(mockTransitions);
 
@@ -172,6 +173,39 @@ describe('Offcanvas', () => {
     result.update(offcanvas(false));
     wait(400);
     expect(getElement(result)).toBeUndefined();
+  });
+});
+
+describe('Picker', () => {
+  it('opens and closes its menu with a transition', () => {
+    const result = render(
+      <>
+        <Picker selectedValue="a">
+          <Picker.Item label="First" value="a" />
+        </Picker>
+        <PortalHost />
+      </>,
+    );
+    const getMenu = () =>
+      result.root.findAll(
+        (node) => typeof node.type === 'string' && node.props.role === 'dialog',
+      )[0];
+    const getPosition = () =>
+      (StyleSheet.flatten(getMenu().props.style) as Style).transform?.[0]
+        .translateY;
+
+    expect(getMenu()).toBeUndefined();
+
+    press(result.getPressable((node) => node.props.role === 'combobox'));
+    layout(result, { width: 400, height: 200 });
+    expect(getPosition()).toBe(200);
+    wait(400);
+    expect(getPosition()).toBe(0);
+
+    press(result.getPressable((node) => node.props['aria-selected']));
+    expect(getMenu()).toBeDefined();
+    wait(400);
+    expect(getMenu()).toBeUndefined();
   });
 });
 

@@ -10,7 +10,7 @@ import useModifier from '../../hooks/useModifier';
 import BasePicker from './internals/Picker';
 import useFloatingLabel from './useFloatingLabel';
 import useInputGroup from './useInputGroup';
-import PickerItem, { PickerItemProps } from './PickerItem';
+import PickerItem from './PickerItem';
 import type {
   FormValidationState,
   ThemeVariables,
@@ -19,15 +19,15 @@ import type {
 import type { PressableProps, PressableRef } from '../Pressable';
 
 export interface MenuComponentProps {
-  children: React.ReactElement | React.ReactElement[];
+  children: React.ReactNode;
   selectedValue?: string | null | undefined;
   onValueChange: (value: string) => void;
   onClose: () => void;
 }
 
 export interface PickerProps extends UseFormFieldProps, PressableProps {
-  children:
-    React.ReactElement<PickerItemProps> | React.ReactElement<PickerItemProps>[];
+  // Picker.Item elements.
+  children: React.ReactNode;
   selectedValue?: string | null | undefined;
   onValueChange?: (value: string) => void;
   onFocus?: (e: NativeSyntheticEvent<TargetedEvent>) => void;

@@ -9,8 +9,10 @@ import StyleSheet from '../../../style/StyleSheet';
 import css from '../../../style/css';
 import Pressable, { PressableRef } from '../../Pressable';
 import Text from '../../Text';
+import ListGroup from '../../list-group/ListGroup';
 import Offcanvas from '../../offcanvas/Offcanvas';
 import useBackground from '../../../hooks/useBackground';
+import NavbarContext from '../../navbar/NavbarContext';
 import PickerNativeContext from './PickerNativeContext';
 import type { PickerProps, MenuComponentProps } from '../Picker';
 import type { PickerItemProps } from '../PickerItem';
@@ -21,7 +23,7 @@ export interface BasePickerProps extends PickerProps {
 
 const styles = StyleSheet.create({
   menu: css`
-    align-items: center;
+    padding: 0;
   `,
 });
 
@@ -32,15 +34,15 @@ const textStyleKeys = [
   'fontSize',
   'fontStyle',
   'fontWeight',
-  'includeFontPaddingAndroid',
+  'includeFontPadding',
   'fontVariant',
   'letterSpacing',
   'lineHeight',
   'textAlign',
-  'textAlignVerticalAndroid',
-  'textDecorationColoriOS',
+  'textAlignVertical',
+  'textDecorationColor',
   'textDecorationLine',
-  'textDecorationStyleiOS',
+  'textDecorationStyle',
   'textShadowColor',
   'textShadowOffset',
   'textShadowRadius',
@@ -64,28 +66,32 @@ const extractTextStyles = (
 };
 
 type GetTextProps = {
-  children:
-    React.ReactElement<PickerItemProps> | React.ReactElement<PickerItemProps>[];
+  children: React.ReactNode;
   selectedValue?: string | null | undefined;
 };
 
 const getText = ({ children, selectedValue }: GetTextProps) => {
-  const items = React.Children.map(children, (child) => ({
-    label: child.props.label,
-    value: child.props.value,
-  }));
+  // Conditional items might be empty.
+  const selectedItem = React.Children.toArray(children).find(
+    (child): child is React.ReactElement<PickerItemProps> =>
+      React.isValidElement<PickerItemProps>(child) &&
+      child.props.value === selectedValue,
+  );
 
-  const selectedItem = items?.find((item) => item.value === selectedValue);
-
-  return selectedItem?.label;
+  return selectedItem?.props.label;
 };
 
-function DefaultMenuComponent({
+interface DefaultMenuProps extends MenuComponentProps {
+  visible: boolean;
+}
+
+function DefaultMenu({
   children,
+  visible,
   selectedValue,
   onValueChange: handleValueChange,
   onClose: handleClose,
-}: MenuComponentProps) {
+}: DefaultMenuProps) {
   const contextValue = useMemo(
     () => ({
       selectedValue,
@@ -95,13 +101,16 @@ function DefaultMenuComponent({
   );
 
   return (
-    <Offcanvas placement="bottom" visible onClose={handleClose}>
-      <Offcanvas.Body contentContainerStyle={styles.menu}>
-        <PickerNativeContext.Provider value={contextValue}>
-          {children}
-        </PickerNativeContext.Provider>
-      </Offcanvas.Body>
-    </Offcanvas>
+    // An offcanvas of an expanded navbar is always shown, but not the menu.
+    <NavbarContext.Provider value={null}>
+      <Offcanvas placement="bottom" visible={visible} onClose={handleClose}>
+        <Offcanvas.Body contentContainerStyle={styles.menu}>
+          <PickerNativeContext.Provider value={contextValue}>
+            <ListGroup flush>{children}</ListGroup>
+          </PickerNativeContext.Provider>
+        </Offcanvas.Body>
+      </Offcanvas>
+    </NavbarContext.Provider>
   );
 }
 /* eslint-enable */
@@ -117,7 +126,7 @@ function Picker(props: BasePickerProps & React.RefAttributes<PressableRef>) {
     placeholder,
     placeholderTextColor,
     disabled = false,
-    MenuComponent = DefaultMenuComponent,
+    MenuComponent,
     style,
     ...elementProps
   } = props;
@@ -129,6 +138,10 @@ function Picker(props: BasePickerProps & React.RefAttributes<PressableRef>) {
   const textStyle = extractTextStyles(background.style);
 
   const showPlaceholder = selectedValue === undefined || selectedValue === null;
+
+  const text = showPlaceholder
+    ? placeholder
+    : getText({ children, selectedValue });
 
   const handleValueChange = (nextValue: string) => {
     onValueChange(nextValue);
@@ -146,9 +159,17 @@ function Picker(props: BasePickerProps & React.RefAttributes<PressableRef>) {
     onBlur(event);
   };
 
+  const menuProps = {
+    selectedValue,
+    onValueChange: handleValueChange,
+    onClose: handleClose,
+  };
+
   return (
     <>
       <Pressable
+        // A label replaces the text of the picker for screen readers.
+        accessibilityValue={elementProps['aria-label'] ? { text } : undefined}
         {...elementProps}
         ref={ref}
         role="combobox"
@@ -172,19 +193,17 @@ function Picker(props: BasePickerProps & React.RefAttributes<PressableRef>) {
             showPlaceholder && { color: placeholderTextColor },
           ]}
         >
-          {showPlaceholder
-            ? placeholder || <Text>&nbsp;</Text>
-            : getText({ children, selectedValue })}
+          {showPlaceholder ? text || <Text>&nbsp;</Text> : text}
         </Text>
       </Pressable>
-      {visible && (
-        <MenuComponent
-          selectedValue={selectedValue}
-          onValueChange={handleValueChange}
-          onClose={handleClose}
-        >
+      {MenuComponent ? (
+        visible && <MenuComponent {...menuProps}>{children}</MenuComponent>
+      ) : (
+        // Always mounted, so that the offcanvas can open and close with a
+        // transition.
+        <DefaultMenu {...menuProps} visible={visible}>
           {children}
-        </MenuComponent>
+        </DefaultMenu>
       )}
     </>
   );

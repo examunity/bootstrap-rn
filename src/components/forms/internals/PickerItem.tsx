@@ -1,10 +1,8 @@
 import React from 'react';
 import StyleSheet from '../../../style/StyleSheet';
 import css from '../../../style/css';
-import Pressable from '../../Pressable';
+import ListGroup from '../../list-group/ListGroup';
 import Text from '../../Text';
-import { getStyles } from '../../../utils';
-import useStyle from '../../../hooks/useStyle';
 import useForcedContext from '../../../hooks/useForcedContext';
 import PickerNativeContext from './PickerNativeContext';
 import { ViewProps, ViewRef } from '../../View';
@@ -16,11 +14,10 @@ export interface PickerItemProps extends ViewProps {
 }
 
 const styles = StyleSheet.create({
-  item: css`
-    margin: 0.25rem 1rem;
-    padding: 0.25rem;
+  // Actions have the same color as disabled items by default.
+  'item --text': css`
+    color: $list-group-color;
   `,
-  itemDisabled: css``,
 });
 
 function PickerItem(props: PickerItemProps & React.RefAttributes<ViewRef>) {
@@ -29,24 +26,21 @@ function PickerItem(props: PickerItemProps & React.RefAttributes<ViewRef>) {
   const { selectedValue, handleValueChange } =
     useForcedContext(PickerNativeContext);
 
-  const classes = getStyles(styles, ['item', disabled && 'itemDisabled']);
-
-  const resolveStyle = useStyle(classes);
-
   const selected = value === selectedValue;
 
   return (
-    <Pressable
+    <ListGroup.ItemAction
       ref={ref}
       onPress={() => {
         handleValueChange(value);
       }}
+      active={selected}
       aria-selected={selected}
       disabled={disabled}
-      style={resolveStyle()}
+      textStyle={!disabled && styles['item --text']}
     >
-      <Text styleName={selected ? 'text-primary' : undefined}>{label}</Text>
-    </Pressable>
+      <Text>{label}</Text>
+    </ListGroup.ItemAction>
   );
 }
 
