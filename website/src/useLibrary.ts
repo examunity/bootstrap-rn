@@ -15,6 +15,8 @@ type Library = {
   version: string;
   sdkVersion: string;
   examples: Record<string, string>;
+  // Folder of the examples by the id of the page, if it has any.
+  groups: Record<string, string | undefined>;
   props: Record<string, { props: Prop[]; inherited: string[] }>;
 };
 

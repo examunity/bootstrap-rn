@@ -1,7 +1,8 @@
 import examples from '../../examples';
 
 // Folders of the examples with their titles. The sections and their order are
-// the same as in the docs, see website/sidebars.js.
+// the same as in the docs, see website/sidebars.js. The links to the docs are
+// built from the titles.
 const SECTIONS: Record<string, Record<string, string>> = {
   Layout: {
     breakpoints: 'Breakpoints',
@@ -80,6 +81,22 @@ const SECTIONS: Record<string, Record<string, string>> = {
 export const titles: Record<string, string> = Object.assign(
   {},
   ...Object.values(SECTIONS),
+);
+
+const DOCS_URL = 'https://examunity.github.io/bootstrap-rn';
+
+// Returns e.g. "checks-radios" for "Checks & radios".
+const getSlug = (title: string) =>
+  title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+// Pages of the docs by folder. Folders that are missing above have none.
+export const docsUrls: Record<string, string | undefined> = Object.fromEntries(
+  Object.entries(SECTIONS).flatMap(([section, groups]) =>
+    Object.entries(groups).map(([group, title]) => [
+      group,
+      `${DOCS_URL}/${getSlug(section)}/${getSlug(title)}`,
+    ]),
+  ),
 );
 
 // Shows new folders in the menu, even if they are missing above.

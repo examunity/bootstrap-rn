@@ -66,21 +66,22 @@ The render tests need a browser. Install it once with `npx playwright install ch
 
 ### Docs
 
-The docs in [website](website) and the example app show the same files from [examples](examples). To add an example, create a file there and use it in a page with `<Example name="alert/colors" />`. The navigation has the same sections and titles as the docs of Bootstrap 5. Add new pages to [sidebars.js](website/sidebars.js) and new folders of examples to [sections.ts](example/components/sections.ts). The props are read from the TypeScript interfaces, including the comments above them.
+The docs in [website](website) and the example app show the same files from [examples](examples). To add an example, create a file there and use it in a page with `<Example name="alert/colors" />`. The navigation has the same sections and titles as the docs of Bootstrap 5. Add new pages to [sidebars.js](website/sidebars.js) and new folders of examples to [sections.ts](example/components/sections.ts). The pages of the docs and the example app link to each other, so the name of a page has to match its title in `sections.ts`, e.g. `checks-radios` for "Checks & radios". The props are read from the TypeScript interfaces, including the comments above them.
 
 Install the dependencies in the root, `example` and `website`. Then run these commands in `website`:
 
 | Command                  | Description                                                                 |
 | ------------------------ | --------------------------------------------------------------------------- |
 | `npm run build-previews` | Exports the example app, which renders the previews. Needed before `start`. |
+| `npm run build-app`      | Exports the complete example app, which is linked in the navbar.            |
 | `npm start`              | Starts the docs.                                                            |
-| `npm run build`          | Builds the previews and the docs.                                           |
+| `npm run build`          | Builds the previews, the example app and the docs.                          |
 
 To see changes in the previews immediately, start the example app with `npm run web` and the docs with `PREVIEW_URL=http://localhost:8081/`.
 
 "Open in Snack" uses the version of `package.json` from npm, so examples with new features only work there after a release.
 
-Every push to `master` that changes the docs or the library deploys them to [GitHub Pages](https://examunity.github.io/bootstrap-rn/), see [docs.yml](.github/workflows/docs.yml).
+Every push to `master` that changes the docs or the library deploys them to [GitHub Pages](https://examunity.github.io/bootstrap-rn/), together with the [example app](https://examunity.github.io/bootstrap-rn/app/), see [docs.yml](.github/workflows/docs.yml).
 
 ### Update Bootstrap
 

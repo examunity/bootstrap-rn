@@ -1,9 +1,9 @@
 import React from 'react';
-import { Heading } from 'bootstrap-rn';
+import { Heading, Link, Paragraph } from 'bootstrap-rn';
 import examples from '../../examples';
 import { useParams } from '../libs/react-router';
 import Sample from './Sample';
-import { titles } from './sections';
+import { docsUrls, titles } from './sections';
 
 // Returns e.g. "Always open" for "alwaysOpen".
 const getTitle = (name: string) =>
@@ -13,10 +13,18 @@ const getTitle = (name: string) =>
 
 function Examples() {
   const { group = '' } = useParams();
+  const docsUrl = docsUrls[group];
 
   return (
     <>
       <Heading size={2}>{titles[group] ?? group}</Heading>
+      {docsUrl && (
+        <Paragraph>
+          <Link to={docsUrl} external>
+            View code and props in the docs
+          </Link>
+        </Paragraph>
+      )}
       {Object.entries(examples)
         .filter(([name]) => name.startsWith(`${group}/`))
         .map(([name, Example]) => (

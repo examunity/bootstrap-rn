@@ -3,8 +3,9 @@
   "private": true,
   "scripts": {
     "build-previews": "node scripts/build-previews.js",
+    "build-app": "node scripts/build-app.js",
     "start": "docusaurus start",
-    "build": "npm run build-previews && docusaurus build",
+    "build": "npm run build-previews && npm run build-app && docusaurus build",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
     "check-types": "tsc --noEmit"

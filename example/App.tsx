@@ -94,7 +94,8 @@ function App() {
   };
 
   return (
-    <Router>
+    // The docs serve the app from a subfolder. Expo sets the variable.
+    <Router basename={process.env.EXPO_BASE_URL || undefined}>
       <BackHandlerSetup />
       {/* The key renders all components again with the styles of the theme. */}
       <Provider key={mode} utilities={utilities} modifiers={modifiers}>

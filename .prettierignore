@@ -3,4 +3,5 @@ lib
 node_modules
 website/.docusaurus
 website/build
+website/static/app
 website/static/preview
