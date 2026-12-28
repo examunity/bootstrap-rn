@@ -1,10 +1,13 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { act } from 'react-test-renderer';
+import Button from '../buttons/Button';
 import Collapse from '../collapse/Collapse';
 import Modal from '../modal/Modal';
 import Offcanvas from '../offcanvas/Offcanvas';
 import PortalHost from '../helpers/PortalHost';
+import injectPopover from '../popover/injectPopover';
+import injectTooltip from '../tooltip/injectTooltip';
 import Text from '../Text';
 import render, { cleanup, mockTransitions, wait } from './render';
 
@@ -169,5 +172,58 @@ describe('Offcanvas', () => {
     result.update(offcanvas(false));
     wait(400);
     expect(getElement(result)).toBeUndefined();
+  });
+});
+
+const PopoverButton = injectPopover(Button);
+const TooltipButton = injectTooltip(Button);
+
+describe.each([
+  [
+    'Popover',
+    1,
+    (visible: boolean) => (
+      <PopoverButton
+        visible={visible}
+        popover={{ title: 'Title', content: <Text>Text</Text> }}
+      />
+    ),
+  ],
+  [
+    'Tooltip',
+    0.9,
+    (visible: boolean) => (
+      <TooltipButton visible={visible} tooltip={{ title: 'Text' }} />
+    ),
+  ],
+])('%s', (_, visibleOpacity, getTarget) => {
+  const overlay = (visible: boolean) => (
+    <>
+      {getTarget(visible)}
+      <PortalHost />
+    </>
+  );
+
+  // The overlay is the only element with an id.
+  const getOpacity = (result: Renderer) => {
+    const [node] = findHosts(result, 'id');
+
+    return node && (StyleSheet.flatten(node.props.style) as Style).opacity;
+  };
+
+  // Native views only support numbers, so animated values must be resolved.
+  it('fades', () => {
+    const result = render(overlay(false));
+    expect(getOpacity(result)).toBeUndefined();
+
+    result.update(overlay(true));
+    expect(getOpacity(result)).toBe(0);
+    wait(400);
+    expect(getOpacity(result)).toBe(visibleOpacity);
+
+    result.update(overlay(false));
+    expect(getOpacity(result)).toBe(visibleOpacity);
+    wait(400);
+    expect(getOpacity(result)).toBeUndefined();
   });
 });

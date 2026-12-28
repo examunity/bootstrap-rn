@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { Platform } from 'react-native';
-import View, { ViewProps, ViewRef } from '../View';
+import AnimatedView from '../helpers/AnimatedView';
+import type { ViewProps, ViewRef } from '../View';
 import StyleSheet from '../../style/StyleSheet';
 import { getStyles } from '../../utils';
 import css from '../../style/css';
@@ -59,7 +60,7 @@ function Tooltip(props: TooltipProps & React.RefAttributes<ViewRef>) {
   const role = Platform.OS === 'web' ? 'tooltip' : undefined;
 
   return (
-    <View
+    <AnimatedView
       {...elementProps}
       ref={ref}
       role={role}
@@ -69,7 +70,7 @@ function Tooltip(props: TooltipProps & React.RefAttributes<ViewRef>) {
       <TooltipContext.Provider value={tooltip}>
         {children}
       </TooltipContext.Provider>
-    </View>
+    </AnimatedView>
   );
 }
 

@@ -3,7 +3,8 @@ import { Platform } from 'react-native';
 import StyleSheet from '../../style/StyleSheet';
 import { getStyles } from '../../utils';
 import css from '../../style/css';
-import View, { ViewProps, ViewRef } from '../View';
+import AnimatedView from '../helpers/AnimatedView';
+import type { ViewProps, ViewRef } from '../View';
 import PopoverArrow from './PopoverArrow';
 import PopoverHeader from './PopoverHeader';
 import PopoverBody from './PopoverBody';
@@ -67,7 +68,7 @@ function Popover(props: PopoverProps & React.RefAttributes<ViewRef>) {
   const role = Platform.OS === 'web' ? 'tooltip' : undefined;
 
   return (
-    <View
+    <AnimatedView
       {...elementProps}
       ref={ref}
       role={role}
@@ -77,7 +78,7 @@ function Popover(props: PopoverProps & React.RefAttributes<ViewRef>) {
       <PopoverContext.Provider value={popover}>
         {children}
       </PopoverContext.Provider>
-    </View>
+    </AnimatedView>
   );
 }
 
