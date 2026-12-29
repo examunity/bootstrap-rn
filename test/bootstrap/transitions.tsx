@@ -8,6 +8,7 @@ import {
   Container,
   injectPopover,
   injectTooltip,
+  Input,
   Modal,
   Navbar,
   Offcanvas,
@@ -84,6 +85,22 @@ function ProgressScene() {
   );
 }
 
+// Renders the navbar again on every change of the input.
+function NavbarOffcanvasScene() {
+  const [value, setValue] = useState('');
+
+  return (
+    <Navbar>
+      <Container>
+        <Navbar.Toggler testID="toggle" />
+        <Offcanvas placement="start" testID="element">
+          <Input value={value} onChangeText={setValue} testID="input" />
+        </Offcanvas>
+      </Container>
+    </Navbar>
+  );
+}
+
 const scenes: Record<string, React.ReactElement> = {
   accordion: (
     <Accordion>
@@ -133,6 +150,7 @@ const scenes: Record<string, React.ReactElement> = {
       </Container>
     </Navbar>
   ),
+  'navbar offcanvas': <NavbarOffcanvasScene />,
   offcanvas: <OffcanvasScene />,
   popover: (
     <PopoverButton popover={{ content: 'Text' }} testID="toggle">

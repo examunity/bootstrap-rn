@@ -226,21 +226,37 @@ test('modal opens and closes', async ({ page }) => {
   expect(last(slide)).toBe(y);
 });
 
-test('offcanvas opens and closes', async ({ page }) => {
-  await open(page, 'offcanvas');
+for (const scene of ['offcanvas', 'navbar offcanvas']) {
+  test(`${scene} opens and closes`, async ({ page }) => {
+    await open(page, scene);
 
-  const opening = await sample(page, ELEMENT, 'x', click(page));
+    const opening = await sample(page, ELEMENT, 'x', click(page));
 
-  expect(between(opening, -400, 0).length).toBeGreaterThan(3);
-  expect(isSorted(opening, 1)).toBe(true);
-  expect(last(opening)).toBe(0);
+    expect(between(opening, -400, 0).length).toBeGreaterThan(3);
+    expect(isSorted(opening, 1)).toBe(true);
+    expect(last(opening)).toBe(0);
 
-  const closing = await sample(page, ELEMENT, 'x', () =>
-    page.keyboard.press('Escape'),
-  );
+    const closing = await sample(page, ELEMENT, 'x', () =>
+      page.keyboard.press('Escape'),
+    );
 
-  expect(between(closing, -400, 0).length).toBeGreaterThan(3);
-  expect(last(closing)).toBe(null);
+    expect(between(closing, -400, 0).length).toBeGreaterThan(3);
+    expect(last(closing)).toBe(null);
+  });
+}
+
+test('offcanvas of a navbar keeps the focus of its inputs', async ({
+  page,
+}) => {
+  await open(page, 'navbar offcanvas');
+  await click(page)();
+
+  const input = page.locator('[data-testid="input"]');
+
+  await input.click();
+  await page.keyboard.type('text');
+
+  await expect(input).toHaveValue('text');
 });
 
 for (const [scene, opacity] of [

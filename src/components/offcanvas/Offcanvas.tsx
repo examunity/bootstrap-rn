@@ -1,4 +1,4 @@
-import React, { useContext, useRef, useState } from 'react';
+import React, { useCallback, useContext, useRef, useState } from 'react';
 import { Dimensions, Platform } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -167,12 +167,12 @@ function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
   const {
     ref,
     children,
-    visible = false,
+    visible: controlledVisible,
     placement = 'top',
     backdrop = true,
     scroll = false,
     expand,
-    onClose: handleClose,
+    onClose,
     style,
     textStyle,
     ...elementProps
@@ -182,6 +182,18 @@ function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
 
   const { viewport, media } = useForcedContext(ViewportContext);
   const navbar = useContext(NavbarContext);
+
+  const isControlled = controlledVisible !== undefined;
+  const visible = controlledVisible ?? navbar?.expanded ?? false;
+
+  // The dialog gets the focus again if the function changes.
+  const handleClose = useCallback(() => {
+    onClose?.();
+
+    if (!isControlled) {
+      navbar?.setExpanded(false);
+    }
+  }, [onClose, isControlled, navbar]);
 
   const offcanvasRef = useRef<ViewRef>(null);
   const backdropRef = useRef<ViewRef>(null);
@@ -226,7 +238,9 @@ function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
       style={[classes, style]}
       textStyle={[textClasses, textStyle]}
     >
-      {children}
+      <OffcanvasContext.Provider value={offcanvas}>
+        {children}
+      </OffcanvasContext.Provider>
     </View>
   );
 
@@ -341,9 +355,12 @@ function Offcanvas(props: OffcanvasProps & React.RefAttributes<ViewRef>) {
         ]}
         textStyle={[textClasses, textStyle]}
       >
-        <OffcanvasContext.Provider value={offcanvas}>
-          {children}
-        </OffcanvasContext.Provider>
+        {/* The portal doesn't keep the context of the navbar on native. */}
+        <NavbarContext.Provider value={navbar}>
+          <OffcanvasContext.Provider value={offcanvas}>
+            {children}
+          </OffcanvasContext.Provider>
+        </NavbarContext.Provider>
       </AnimatedView>
     </Dialog>
   );
