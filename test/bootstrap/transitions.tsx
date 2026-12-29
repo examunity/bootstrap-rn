@@ -1,15 +1,17 @@
 // Components that can be opened and closed, to test their transitions in the
-// browser (see transitions.spec.ts and overlays.spec.ts).
+// browser (see transitions.spec.ts, overlays.spec.ts and dropdowns.spec.ts).
 import React, { useState } from 'react';
 import {
   Accordion,
   Button,
   Collapse,
   Container,
+  Dropdown,
   injectPopover,
   injectTooltip,
   Input,
   Modal,
+  Nav,
   Navbar,
   Offcanvas,
   Progress,
@@ -101,6 +103,38 @@ function NavbarOffcanvasScene() {
   );
 }
 
+// A dropdown with a link below. Without expand the navbar is always collapsed.
+function NavbarDropdownScene({ expand }: { expand?: true }) {
+  const [pressed, setPressed] = useState(0);
+
+  return (
+    <>
+      <Navbar expand={expand}>
+        <Nav>
+          <Dropdown>
+            <Nav.Link toggle={Dropdown} testID="toggle">
+              <Text>Toggle</Text>
+            </Nav.Link>
+            <Dropdown.Menu testID="menu">
+              <Dropdown.Item testID="item">
+                <Text>Item</Text>
+              </Dropdown.Item>
+              <Dropdown.ItemText testID="text">Text</Dropdown.ItemText>
+            </Dropdown.Menu>
+          </Dropdown>
+          <Nav.Link
+            onPress={() => setPressed((value) => value + 1)}
+            testID="link"
+          >
+            <Text>Link</Text>
+          </Nav.Link>
+        </Nav>
+      </Navbar>
+      <Text testID="pressed">{pressed}</Text>
+    </>
+  );
+}
+
 const scenes: Record<string, React.ReactElement> = {
   accordion: (
     <Accordion>
@@ -150,6 +184,8 @@ const scenes: Record<string, React.ReactElement> = {
       </Container>
     </Navbar>
   ),
+  'navbar dropdown': <NavbarDropdownScene />,
+  'navbar dropdown (expanded)': <NavbarDropdownScene expand />,
   'navbar offcanvas': <NavbarOffcanvasScene />,
   offcanvas: <OffcanvasScene />,
   popover: (

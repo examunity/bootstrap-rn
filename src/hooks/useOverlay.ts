@@ -24,6 +24,8 @@ type UseOverlayOptions = {
   align: OverlayAlignment;
   placement: OverlayPlacement;
   trigger?: OverlayTrigger;
+  // Only used on web.
+  outsidePressEvent?: 'pointerdown' | 'click';
 };
 
 const transformAlign = (align: OverlayAlignment) => {

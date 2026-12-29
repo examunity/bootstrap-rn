@@ -32,6 +32,7 @@ type UseOverlayOptions = {
   align: OverlayAlignment;
   placement: OverlayPlacement;
   trigger?: OverlayTrigger;
+  outsidePressEvent?: 'pointerdown' | 'click';
 };
 
 const transformPlacement = (placement: OverlayPlacement) => {
@@ -90,6 +91,7 @@ export default function useOverlay({
   align,
   placement,
   trigger = 'press',
+  outsidePressEvent = 'pointerdown',
 }: UseOverlayOptions) {
   const identifier = useId();
 
@@ -144,7 +146,7 @@ export default function useOverlay({
   const hover = useHover(floating.context, {
     enabled: interactions.includes('hover'),
   });
-  const dismiss = useDismiss(floating.context);
+  const dismiss = useDismiss(floating.context, { outsidePressEvent });
 
   const { getReferenceProps, getFloatingProps } = useInteractions([
     click,

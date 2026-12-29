@@ -36,6 +36,9 @@ export default function useDropdown(
     offset,
     align: center ? 'center' : align || 'start',
     placement: getPlacement(direction),
+    // Like Bootstrap. In a collapsed navbar the menu takes up space, so closing
+    // it on pointer down would move the pressed element away before its click.
+    outsidePressEvent: 'click',
   });
 
   return useMemo(
