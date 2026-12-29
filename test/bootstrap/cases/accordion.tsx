@@ -36,7 +36,7 @@ const accordion = (
           <Accordion.Header testID={`${name}-button`}>
             <Text>Title</Text>
           </Accordion.Header>
-          <Accordion.Body testID="body">
+          <Accordion.Body testID={name === active ? 'body' : undefined}>
             <Text>Text</Text>
           </Accordion.Body>
         </Accordion.Item>

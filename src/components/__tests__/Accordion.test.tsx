@@ -1,10 +1,12 @@
 import React from 'react';
+import { StyleSheet } from 'react-native';
+import type { ReactTestInstance } from 'react-test-renderer';
 import Accordion from '../accordion/Accordion';
 import type { AccordionProps } from '../accordion/Accordion';
 import Text from '../Text';
 import render, { cleanup, mockTransitions, press, wait } from './render';
 
-// Closed items are removed after the transition.
+// Closed items are hidden after the transition.
 const DURATION = 400;
 
 beforeEach(mockTransitions);
@@ -13,6 +15,11 @@ afterEach(() => {
   cleanup();
   jest.useRealTimers();
 });
+
+const isHidden = (node: ReactTestInstance | null): boolean =>
+  !!node &&
+  (StyleSheet.flatten(node.props.style)?.display === 'none' ||
+    isHidden(node.parent));
 
 const accordion = (props: Partial<AccordionProps> = {}) => (
   <Accordion {...props}>
@@ -42,7 +49,12 @@ const setup = (props?: Partial<AccordionProps>) => {
       result.update(element);
       wait(DURATION);
     },
-    getOpen: () => result.getTexts().filter((text) => text !== 'Title'),
+    getOpen: () =>
+      result.root
+        .findAll((node) => (node.type as unknown) === 'Text')
+        .filter((node) => !isHidden(node))
+        .flatMap((node) => node.children)
+        .filter((text) => text !== 'Title'),
   };
 };
 
@@ -57,6 +69,13 @@ describe('Accordion', () => {
     expect(getOpen()).toEqual(['b']);
     toggle('b');
     expect(getOpen()).toEqual([]);
+  });
+
+  it('keeps the content of closed items', () => {
+    const { getTexts, getOpen } = setup();
+
+    expect(getOpen()).toEqual([]);
+    expect(getTexts()).toEqual(['Title', 'a', 'Title', 'b']);
   });
 
   it('keeps items open with alwaysOpen', () => {

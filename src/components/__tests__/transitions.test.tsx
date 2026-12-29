@@ -22,6 +22,7 @@ afterEach(() => {
 type Style = {
   opacity?: number;
   height?: number;
+  display?: string;
   transform?: Record<string, number>[];
 };
 
@@ -55,7 +56,7 @@ describe('Collapse', () => {
   );
 
   // The height is set on the element around the content.
-  const getHeight = (result: Renderer) => {
+  const getWrapperStyle = (result: Renderer) => {
     const [content] = findHosts(result, 'onLayout');
     let node = content.parent;
 
@@ -63,14 +64,21 @@ describe('Collapse', () => {
       node = node.parent;
     }
 
-    return (StyleSheet.flatten(node?.props.style) as Style)?.height;
+    return StyleSheet.flatten(node?.props.style) as Style | undefined;
   };
+
+  const getHeight = (result: Renderer) => getWrapperStyle(result)?.height;
+  const getDisplay = (result: Renderer) => getWrapperStyle(result)?.display;
 
   it('opens after the content is measured', () => {
     const result = render(collapse(false));
-    expect(getElement(result)).toBeUndefined();
+    expect(getElement(result)).toBeDefined();
+    expect(getDisplay(result)).toBe('none');
+    // Hidden elements have no height.
+    layout(result, { height: 0 });
 
     result.update(collapse(true));
+    expect(getDisplay(result)).toBeUndefined();
     wait(1000);
     expect(getHeight(result)).toBe(0);
 
@@ -84,7 +92,7 @@ describe('Collapse', () => {
     expect(getHeight(result)).toBeUndefined();
   });
 
-  it('is removed after it closed', () => {
+  it('is hidden after it closed', () => {
     const result = render(collapse(true));
     layout(result, { height: 200 });
     expect(getHeight(result)).toBeUndefined();
@@ -94,8 +102,16 @@ describe('Collapse', () => {
     wait(175);
     expect(getHeight(result)).toBeLessThan(200);
     expect(getHeight(result)).toBeGreaterThan(0);
+    expect(getDisplay(result)).toBeUndefined();
     wait(400);
-    expect(getElement(result)).toBeUndefined();
+    expect(getElement(result)).toBeDefined();
+    expect(getDisplay(result)).toBe('none');
+
+    // The layout of the hidden element doesn't change the measured height.
+    layout(result, { height: 0 });
+    result.update(collapse(true));
+    wait(175);
+    expect(getHeight(result)).toBeGreaterThan(20);
   });
 
   it('can be opened again while it closes', () => {

@@ -8,7 +8,6 @@ import useForcedContext from '../../hooks/useForcedContext';
 import { GRID_BREAKPOINTS } from '../../theme/proxies';
 import { infix, next } from '../../theme/breakpoints';
 import { getStyles, each } from '../../utils';
-import Breakpoint from '../Breakpoint';
 import ViewportContext from '../../ViewportContext';
 import NavbarContext from './NavbarContext';
 
@@ -58,22 +57,16 @@ function NavbarCollapse(
     return element;
   }
 
-  const isWeb = Platform.OS === 'web';
-
   // The viewport is unknown on web before mounting.
   const isExpandedByViewport =
     !!expand && viewport !== null && media.up(expand);
 
-  if (!isWeb && isExpandedByViewport) {
+  if (Platform.OS !== 'web' && isExpandedByViewport) {
     return element;
   }
 
   // On web css media queries decide whether it is expanded, because the
-  // viewport is unknown before mounting (server-side rendering). This also
-  // keeps the element tree the same after mounting.
-  const fallback =
-    isWeb && expand ? <Breakpoint up={expand}>{element}</Breakpoint> : null;
-
+  // viewport is unknown before mounting (server-side rendering).
   return (
     <CollapseView
       {...elementProps}
@@ -82,7 +75,6 @@ function NavbarCollapse(
       animated={!isExpandedByViewport}
       wrapperStyle={classes}
       style={style}
-      fallback={fallback}
     >
       {children}
     </CollapseView>

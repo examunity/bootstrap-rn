@@ -1,5 +1,5 @@
 // Tests the transitions in the browser: The values between the start and the
-// end, and that closed elements are removed afterwards.
+// end, and that closed elements are hidden or removed afterwards.
 import { expect, test, type Page } from '@playwright/test';
 import { bundlePath } from './globalSetup';
 import type { PageApi } from './page';
@@ -27,7 +27,7 @@ const open = async (page: Page, scene: string) => {
 };
 
 // Returns the values of an element in every frame while the action runs, null
-// if the element doesn't exist.
+// if the element doesn't exist or isn't displayed.
 const sample = async (
   page: Page,
   selector: string,
@@ -51,6 +51,10 @@ const sample = async (
         }
 
         const style = getComputedStyle(element);
+
+        if (style.display === 'none') {
+          return null;
+        }
 
         if (name === 'opacity') {
           return Number(style.opacity);
@@ -138,6 +142,9 @@ for (const [scene, selector, viewport] of [
     await page.setViewportSize({ width: viewport, height: 900 });
     await open(page, scene);
 
+    await expect(page.locator(selector)).toBeHidden();
+    await expect(page.locator(selector)).toHaveCount(1);
+
     const opening = await sample(page, selector, 'height', click(page));
     const height = last(opening) as number;
 
@@ -159,14 +166,29 @@ for (const [scene, selector, viewport] of [
     expect(between(closing, 1, height - 1).length).toBeGreaterThan(3);
     expect(isSorted(closing, -1)).toBe(true);
 
-    if (scene === 'navbar') {
-      // The element for larger viewports, which is hidden by css.
-      await expect(page.locator(selector)).toBeHidden();
-    } else {
-      expect(last(closing)).toBe(null);
-    }
+    expect(last(closing)).toBe(null);
+    await expect(page.locator(selector)).toBeHidden();
+    await expect(page.locator(selector)).toHaveCount(1);
   });
 }
+
+test('navbar keeps its content mounted', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 900 });
+  await open(page, 'navbar input');
+
+  const input = page.locator('[data-testid="input"]');
+
+  await click(page)();
+  await input.fill('Text');
+  await click(page)();
+  await expect(input).toBeHidden();
+  await expect(input).toHaveValue('Text');
+
+  // Expanded by the viewport.
+  await page.setViewportSize({ width: 1300, height: 900 });
+  await expect(input).toBeVisible();
+  await expect(input).toHaveValue('Text');
+});
 
 test('collapse that is visible from the beginning only closes with a transition', async ({
   page,

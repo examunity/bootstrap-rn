@@ -184,6 +184,16 @@ const scenes: Record<string, React.ReactElement> = {
       </Container>
     </Navbar>
   ),
+  'navbar input': (
+    <Navbar expand="lg">
+      <Container>
+        <Navbar.Toggler testID="toggle" />
+        <Navbar.Collapse testID="element">
+          <Input testID="input" />
+        </Navbar.Collapse>
+      </Container>
+    </Navbar>
+  ),
   'navbar dropdown': <NavbarDropdownScene />,
   'navbar dropdown (expanded)': <NavbarDropdownScene expand />,
   'navbar offcanvas': <NavbarOffcanvasScene />,

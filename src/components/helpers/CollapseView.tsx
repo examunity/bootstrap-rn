@@ -11,35 +11,31 @@ export interface CollapseViewProps extends ViewProps {
   wrapperStyle?: ViewProps['style'];
   // Whether the height changes with a transition.
   animated?: boolean;
-  // Element that is rendered while the view is hidden.
-  fallback?: React.ReactNode;
 }
 
 // Shows and hides its children by changing the height.
 //
 // Native: The height of the content has to be measured, also while the visible
-// height is zero, so the content has its own element.
+// height is zero, so the content has its own element. It has no height while the
+// view is hidden, so it is measured (again) when the view opens.
 function CollapseView(props: CollapseViewProps & React.RefAttributes<ViewRef>) {
   const {
     ref,
     visible,
     wrapperStyle,
     animated = true,
-    fallback = null,
     ...elementProps
   } = props;
 
   const [height, setHeight] = useState<number | null>(null);
 
-  const { mounted, phase, progress } = useTransition(visible, {
+  const { phase, progress } = useTransition(visible, {
     transition: animated && StyleSheet.value('transition-collapse'),
     property: 'height',
     ready: height !== null,
   });
 
-  if (!mounted) {
-    return fallback;
-  }
+  const hidden = phase === 'hidden';
 
   const animatedStyle = phase !== 'visible' && {
     height: progress.interpolate({
@@ -50,10 +46,14 @@ function CollapseView(props: CollapseViewProps & React.RefAttributes<ViewRef>) {
   };
 
   return (
-    <AnimatedView style={[wrapperStyle, animatedStyle]}>
+    <AnimatedView
+      style={[wrapperStyle, animatedStyle, hidden && { display: 'none' }]}
+    >
       <BaseView
         onLayout={(event) => {
-          setHeight(event.nativeEvent.layout.height);
+          if (!hidden) {
+            setHeight(event.nativeEvent.layout.height);
+          }
         }}
       >
         <View {...elementProps} ref={ref} />

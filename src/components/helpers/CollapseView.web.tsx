@@ -24,7 +24,6 @@ function CollapseView(props: CollapseViewProps & React.RefAttributes<ViewRef>) {
     visible,
     wrapperStyle,
     animated = true,
-    fallback = null,
     style,
     ...elementProps
   } = props;
@@ -33,7 +32,7 @@ function CollapseView(props: CollapseViewProps & React.RefAttributes<ViewRef>) {
   // Undefined for the automatic height of the visible element.
   const [height, setHeight] = useState(visible ? undefined : 0);
 
-  const { mounted, phase } = useTransition(visible, {
+  const { phase } = useTransition(visible, {
     transition: animated && StyleSheet.value('transition-collapse'),
     property: 'height',
   });
@@ -58,18 +57,19 @@ function CollapseView(props: CollapseViewProps & React.RefAttributes<ViewRef>) {
     }
   }, [phase]);
 
-  if (!mounted) {
-    return fallback;
-  }
-
   return (
     <View
       {...elementProps}
       ref={concatRefs(ref, elementRef)}
       style={[
+        // First, so that an expanded navbar can show it with a media query.
+        phase === 'hidden' && { display: 'none' },
         wrapperStyle,
         style,
-        phase !== 'visible' && [getStyles(styles, ['.collapsing']), { height }],
+        (phase === 'opening' || phase === 'closing') && [
+          getStyles(styles, ['.collapsing']),
+          { height },
+        ],
       ]}
     />
   );

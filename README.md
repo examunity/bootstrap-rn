@@ -46,7 +46,7 @@ The styles are the same as in Bootstrap as far as React Native supports them. Kn
 - There is no color input, as React Native has none, and no Scrollspy, which has no styles of its own and only follows the scroll position with JavaScript.
 - All columns of a table have the same width. Set `flex` or `width` on the cells of a column to change it. A `responsive` table needs a `minWidth`, otherwise its columns shrink instead of scrolling.
 - Images don't get their height from the file. Set a size, or an `aspectRatio` together with `fluid`.
-- Modals, offcanvas, collapses, accordions, navbars, tooltips and popovers open and close with a transition, so their content is removed shortly after closing. Other changes, e.g. the color of a pressed button or the width of a progress bar, only have a transition on web. Set the variable of a transition to `none` to disable it, e.g. `$transition-collapse`. There are no transitions if the user prefers reduced motion.
+- Modals, offcanvas, tooltips and popovers open and close with a transition, so their content is removed shortly after closing. Collapses, accordions and navbars also have a transition, but only hide their content. Other changes, e.g. the color of a pressed button or the width of a progress bar, only have a transition on web. Set the variable of a transition to `none` to disable it, e.g. `$transition-collapse`. There are no transitions if the user prefers reduced motion.
 - The `wave` animation of placeholders is drawn with the background color of the body on iOS and Android, so it is visible on other backgrounds.
 - React Native has no `em` and `vh` units, so these sizes are calculated from the font size or fixed.
 - There are no CSS variables. Override the variables of the theme instead.
