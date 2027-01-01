@@ -81,8 +81,6 @@ To see changes in the previews immediately, start the example app with `npm run 
 
 "Open in Snack" uses the version of `package.json` from npm, so examples with new features only work there after a release.
 
-Every push to `master` that changes the docs or the library deploys them to [GitHub Pages](https://examunity.github.io/bootstrap-rn/), together with the [example app](https://examunity.github.io/bootstrap-rn/app/), see [docs.yml](.github/workflows/docs.yml).
-
 ### Update Bootstrap
 
 1. Change the version of `bootstrap` in `package.json` and install it.

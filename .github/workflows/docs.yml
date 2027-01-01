@@ -2,7 +2,7 @@ name: Docs
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - .github/workflows/docs.yml
       - example/**
@@ -43,8 +43,8 @@ jobs:
           path: website/build
 
   deploy:
-    # Only master may be deployed, also when started manually.
-    if: github.ref == 'refs/heads/master'
+    # Only main may be deployed, also when started manually.
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
