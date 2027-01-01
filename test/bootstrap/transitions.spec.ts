@@ -204,6 +204,28 @@ test('collapse that is visible from the beginning only closes with a transition'
   expect(last(closing)).toBe(null);
 });
 
+test('collapse with spacing opens and closes without a jump', async ({
+  page,
+}) => {
+  await open(page, 'collapse (spacing)');
+
+  const parent = '[data-testid="parent"]';
+  const closing = await sample(page, parent, 'height', click(page));
+  const opening = await sample(page, parent, 'height', click(page));
+  const [max, min] = [closing[0] as number, last(closing) as number];
+
+  // Content, margin, paddings and borders.
+  expect(max - min).toBe(170);
+  expect(isSorted(closing, -1)).toBe(true);
+  // The transition ends slowly, so there is only a small change at the end.
+  expect(between(closing, min, min + 10).length).toBeGreaterThan(1);
+
+  expect(opening[0]).toBe(min);
+  expect(last(opening)).toBe(max);
+  expect(isSorted(opening, 1)).toBe(true);
+  expect(between(opening, max - 10, max).length).toBeGreaterThan(1);
+});
+
 test('collapse can be closed while it opens', async ({ page }) => {
   await open(page, 'collapse');
 

@@ -6,6 +6,8 @@ export type ParsedTransition = {
   duration: number;
   delay: number;
   easing: EasingFunction;
+  // The easing as css value.
+  timingFunction: string;
 };
 
 // Easing.ease of React Native is "ease-in" in css.
@@ -21,6 +23,7 @@ const NONE: ParsedTransition = {
   duration: 0,
   delay: 0,
   easing: EASINGS.ease,
+  timingFunction: 'ease',
 };
 
 const TIME = /^([+-]?[\d.]+)(ms|s)$/;
@@ -43,8 +46,10 @@ const parseSingle = (value: string) => {
     } else if (bezier) {
       const [x1, y1, x2, y2] = bezier[1].split(',').map(Number);
       result.easing = Easing.bezier(x1, y1, x2, y2);
+      result.timingFunction = part;
     } else if (EASINGS[part]) {
       result.easing = EASINGS[part];
+      result.timingFunction = part;
     } else {
       result.property = part;
     }
@@ -78,7 +83,7 @@ export default function parseTransition(
     return NONE;
   }
 
-  const { duration, delay, easing } = match;
+  const { duration, delay, easing, timingFunction } = match;
 
-  return { duration, delay, easing };
+  return { duration, delay, easing, timingFunction };
 }

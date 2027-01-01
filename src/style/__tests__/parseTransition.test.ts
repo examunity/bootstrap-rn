@@ -27,6 +27,14 @@ describe('parseTransition', () => {
     expect(parse(value, 'height')[0]).toBe(0);
   });
 
+  it.each([
+    ['height 1s', 'ease'],
+    ['height 1s ease-out', 'ease-out'],
+    ['height 1s cubic-bezier(0, 0, 1, 1)', 'cubic-bezier(0, 0, 1, 1)'],
+  ])('returns the timing function of %s', (value, expected) => {
+    expect(parseTransition(value, 'height').timingFunction).toBe(expected);
+  });
+
   it.each(['none', 'null', null, undefined, false])(
     'has no duration for %s',
     (value) => {

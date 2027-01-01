@@ -21,6 +21,7 @@ import {
 import { LONG_TEXT } from './helpers';
 
 const content = { height: 100 };
+const spacing = { marginTop: 20, padding: 20, borderWidth: 5, minHeight: 50 };
 
 const PopoverButton = injectPopover(Button);
 const TooltipButton = injectTooltip(Button);
@@ -172,6 +173,19 @@ const scenes: Record<string, React.ReactElement> = {
         <View style={content} />
       </Collapse>
     </Collapse.Provider>
+  ),
+  // The space around the content has to change with the height.
+  'collapse (spacing)': (
+    <View testID="parent">
+      <Collapse.Provider defaultVisible>
+        <Button toggle={Collapse} testID="toggle">
+          <Text>Toggle</Text>
+        </Button>
+        <Collapse testID="element" style={spacing}>
+          <View style={content} />
+        </Collapse>
+      </Collapse.Provider>
+    </View>
   ),
   modal: <ModalScene />,
   navbar: (
