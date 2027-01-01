@@ -23,6 +23,7 @@ type Style = {
   opacity?: number;
   height?: number;
   display?: string;
+  overflow?: string;
   transform?: Record<string, number>[];
 };
 
@@ -81,6 +82,8 @@ describe('Collapse', () => {
     expect(getDisplay(result)).toBeUndefined();
     wait(1000);
     expect(getHeight(result)).toBe(0);
+    // With hidden the content would be squeezed into the current height.
+    expect(getWrapperStyle(result)?.overflow).toBe('scroll');
 
     layout(result, { height: 200 });
     wait(175);

@@ -42,7 +42,9 @@ function CollapseView(props: CollapseViewProps & React.RefAttributes<ViewRef>) {
       inputRange: [0, 1],
       outputRange: [0, height ?? 0],
     }) as unknown as number,
-    overflow: 'hidden' as const,
+    // Clips the content like hidden. But with hidden the content would be laid
+    // out within the current height, so texts would be squeezed or missing.
+    overflow: 'scroll' as const,
   };
 
   return (
