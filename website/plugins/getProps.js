@@ -31,7 +31,7 @@ const getOrder = (type) =>
   type.isStringLiteral() ? BREAKPOINTS.indexOf(type.value.split('-')[0]) : -1;
 
 const isLiteral = (type) =>
-  !!(type.flags & (ts.TypeFlags.Literal | ts.TypeFlags.Boolean)); // eslint-disable-line no-bitwise
+  !!(type.flags & (ts.TypeFlags.Literal | ts.TypeFlags.Boolean));
 
 // Lists the values of literal types, and keeps the source of all other types.
 const getType = (node, checker) => {

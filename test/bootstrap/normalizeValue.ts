@@ -37,7 +37,6 @@ export default function normalizeValue(value: unknown) {
   }
 
   parsed.walk((node) => {
-    /* eslint-disable no-param-reassign */
     if (node.type === 'function' && COLOR_FUNCTIONS.includes(node.value)) {
       Object.assign(node, {
         type: 'word',
@@ -73,7 +72,6 @@ export default function normalizeValue(value: unknown) {
     }
 
     return undefined;
-    /* eslint-enable no-param-reassign */
   });
 
   return valueParser.stringify(parsed.nodes);

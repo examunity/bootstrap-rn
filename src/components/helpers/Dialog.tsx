@@ -6,14 +6,11 @@ import type { ViewRef } from '../View';
 type DialogProps = {
   children: React.ReactNode;
   id: string;
-  // eslint-disable-next-line react/no-unused-prop-types
   dialogRef: React.RefObject<ViewRef | null>;
-  // eslint-disable-next-line react/no-unused-prop-types
   backgroundRef: React.RefObject<ViewRef | null>;
   onClose?: () => void;
   backdrop: boolean | 'static';
   backdropElement: React.ReactNode;
-  // eslint-disable-next-line react/no-unused-prop-types
   scroll?: boolean;
 };
 

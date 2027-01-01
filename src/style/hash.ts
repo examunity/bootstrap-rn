@@ -1,4 +1,3 @@
-/* eslint-disable no-bitwise */
 // MurmurHash2 (32 bit), the hash react-native-web uses for its class names.
 // Based on https://github.com/garycourt/murmurhash-js (MIT).
 const multiply = (value: number) =>

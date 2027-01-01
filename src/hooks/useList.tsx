@@ -33,7 +33,6 @@ const wrapChildren = (
     }
 
     if (React.isValidElement(child) && typeof child === 'object') {
-      // eslint-disable-next-line no-param-reassign
       cache.count += 1;
 
       const pos = cache.count;

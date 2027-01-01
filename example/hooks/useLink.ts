@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks -- We expect that "to" is always or never set. */
 import { useHref, useLinkClickHandler } from 'react-router-dom';
 import type { UseActionableProps } from 'bootstrap-rn';
 import type { GestureResponderEvent } from 'react-native';

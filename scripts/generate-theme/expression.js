@@ -1,9 +1,6 @@
 // Parses the Sass expressions used by Bootstrap's variables, maps and utilities
 // and converts them to code for our theme (see index.js).
 
-// The parser and the printers are recursive.
-/* eslint-disable no-use-before-define */
-
 const valueParser = require('postcss-value-parser');
 
 const NUMBER_RE = /^([+-]?(?:\d+\.?\d*|\.\d+))([a-z]+|%)?$/i;

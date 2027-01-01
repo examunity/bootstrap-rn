@@ -113,7 +113,6 @@ function DefaultMenu({
     </NavbarContext.Provider>
   );
 }
-/* eslint-enable */
 
 function Picker(props: BasePickerProps & React.RefAttributes<PressableRef>) {
   const {

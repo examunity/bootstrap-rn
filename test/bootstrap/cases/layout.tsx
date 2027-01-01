@@ -45,7 +45,6 @@ const row = (
     <Container>
       <Row testID="row">
         {props.map((item, i) => (
-          // eslint-disable-next-line react/no-array-index-key
           <Col {...item} key={i} testID={`col${i}`}>
             <Text>1</Text>
           </Col>

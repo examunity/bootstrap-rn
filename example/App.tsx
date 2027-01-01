@@ -60,6 +60,7 @@ const modifiers = {
   },
 };
 
+/* eslint-disable react-hooks/rules-of-hooks -- The platform never changes. */
 function BackHandlerSetup() {
   if (Platform.OS === 'web') {
     return null;
@@ -82,6 +83,7 @@ function BackHandlerSetup() {
 
   return null;
 }
+/* eslint-enable react-hooks/rules-of-hooks */
 
 function App() {
   const [mode, setMode] = useState<Mode>('light');

@@ -47,7 +47,6 @@ export default function useStyle<T extends BaseStyle>(
 
     return styleName.split(' ').filter((name) => {
       if (!utilitiesStyles[name]) {
-        // eslint-disable-next-line no-console
         console.warn(`Unknown utility style "${name}".`);
 
         return false;

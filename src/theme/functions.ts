@@ -14,8 +14,6 @@ export const fn =
     return handle(input, t);
   };
 
-/* eslint-disable arrow-body-style */
-
 const escapedCharacters = {
   '<': '%3c',
   '>': '%3e',
@@ -99,7 +97,6 @@ export const colorContrast = fn(([background]: [background: string], t) => {
     return result;
   }
 
-  // eslint-disable-next-line no-console
   console.warn(
     `Found no color leading to ${t['min-contrast-ratio']}:1 contrast ratio against ${background}...`,
   );
@@ -208,5 +205,3 @@ export const divide = fn(
     return calculate(dividend, '/', divisor);
   },
 );
-
-/* eslint-enable */

@@ -73,6 +73,7 @@ export default function useAction<P extends { ref?: React.Ref<unknown> }>(
   }
 
   // TODO: Remove as and define return type on ActionFunction
+  // eslint-disable-next-line react-hooks/rules-of-hooks -- The action of a component is not expected to change.
   const { ref: actionRef, ...actionProps } = useActionHook(restProps) as P & {
     ref?: React.Ref<unknown>;
   };

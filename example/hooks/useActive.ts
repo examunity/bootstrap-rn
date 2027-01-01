@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks -- We expect that "to" is always or never set. */
 import type { UseTabbableProps } from 'bootstrap-rn';
 import { useResolvedPath, useMatch } from '../libs/react-router';
 

@@ -37,14 +37,12 @@ async function run() {
     fs.writeFileSync(path.join(output, name), files[name]);
   });
 
-  // eslint-disable-next-line no-console
   console.log(
     changed.length > 0 ? `Updated ${changed.join(', ')}.` : 'No changes.',
   );
 }
 
 run().catch((error) => {
-  // eslint-disable-next-line no-console
   console.error(error.message);
   process.exitCode = 1;
 });

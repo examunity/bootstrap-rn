@@ -97,7 +97,6 @@ export default function useOverlay({
 
   const nativePlacement = getNativePlacement(placement);
 
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const positionStyle = useRelativePosition({
     avoidCollisions: true,
     triggerPosition,

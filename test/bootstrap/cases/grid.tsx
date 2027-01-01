@@ -41,10 +41,8 @@ const grid = (
   element: (
     <Container>
       {rows.map(({ props, cols }, i) => (
-        // eslint-disable-next-line react/no-array-index-key
         <Row {...props} key={i} testID={`row${i}`}>
           {cols.map(([, colProps], j) => (
-            // eslint-disable-next-line react/no-array-index-key
             <Col {...colProps} key={j} testID={`row${i}-col${j}`}>
               <Text>1</Text>
             </Col>

@@ -31,7 +31,6 @@ function Portal({
       if (host) {
         setElement(host);
       } else {
-        // eslint-disable-next-line no-console
         console.warn(
           `Portal: No host element found with id "${hostName}". Make sure <PortalHost /> is rendered in the component tree.`,
         );

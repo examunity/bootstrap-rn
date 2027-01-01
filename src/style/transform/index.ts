@@ -28,7 +28,6 @@ export type StyleScope = SelectorStyleScope | MixinStyleScope;
 
 export type RootNode = {
   type: 'root';
-  // eslint-disable-next-line no-use-before-define
   children: Node[];
 };
 
@@ -43,7 +42,6 @@ export type DeclarationNode = {
 export type BlockNode = {
   type: 'block';
   scopes: StyleScope[];
-  // eslint-disable-next-line no-use-before-define
   children: Node[];
 };
 

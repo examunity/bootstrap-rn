@@ -153,7 +153,7 @@ async function generate(
 
       return result;
     } catch (error) {
-      throw new Error(`$${variable.name}: ${error.message}`);
+      throw new Error(`$${variable.name}: ${error.message}`, { cause: error });
     }
   });
 
@@ -413,7 +413,9 @@ ${mapDeclarations}
       try {
         return printUtility(entry);
       } catch (error) {
-        throw new Error(`Utility "${entry.key}": ${error.message}`);
+        throw new Error(`Utility "${entry.key}": ${error.message}`, {
+          cause: error,
+        });
       }
     })
     .join(',\n');

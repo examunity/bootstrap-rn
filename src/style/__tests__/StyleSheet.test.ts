@@ -5,7 +5,7 @@ let StyleSheet: typeof StyleSheetType;
 // The active theme is module state, so each test gets its own module.
 beforeEach(() => {
   jest.isolateModules(() => {
-    // eslint-disable-next-line global-require, @typescript-eslint/no-var-requires
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     StyleSheet = require('../StyleSheet').default;
   });
 });

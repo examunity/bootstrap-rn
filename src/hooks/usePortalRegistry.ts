@@ -17,7 +17,6 @@ export default function usePortalRegistry(
     }
 
     if (names.has(name)) {
-      // eslint-disable-next-line no-console
       console.warn(
         `Portal: A portal with name "${name}" is already registered on host "${hostName}".`,
       );

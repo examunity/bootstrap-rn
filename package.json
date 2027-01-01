@@ -26,7 +26,7 @@
     "test:render": "playwright test --config test/bootstrap/playwright.config.ts",
     "build": "bob build",
     "generate-theme": "node scripts/generate-theme",
-    "prepare": "packsy validate && npm run build",
+    "prepare": "husky && packsy validate && npm run build",
     "lint": "packsy pre-commit && npm run check-types"
   },
   "files": [
@@ -51,8 +51,9 @@
     "@types/react-test-renderer": "19.1.0",
     "bootstrap": "5.3.9",
     "esbuild": "0.28.2",
+    "eslint": "^10.17.0",
     "jest": "^29.7.0",
-    "packsy": "^0.2.5",
+    "packsy": "^0.3.1",
     "postcss": "8.5.35",
     "postcss-scss": "4.0.9",
     "postcss-value-parser": "4.2.0",
@@ -68,6 +69,14 @@
     "sass": "1.78.0",
     "typescript": "~5.9.2"
   },
+  "overrides": {
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-react": {
+      "eslint": "$eslint"
+    }
+  },
   "peerDependencies": {
     "react": ">=19",
     "react-dom": ">=19",
@@ -82,11 +91,6 @@
     },
     "react-native-web": {
       "optional": true
-    }
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "packsy pre-commit"
     }
   },
   "react-native-builder-bob": {

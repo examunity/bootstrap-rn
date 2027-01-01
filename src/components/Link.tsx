@@ -95,10 +95,8 @@ function Link(props: LinkProps & React.RefAttributes<TextRef>) {
     // Filter hover handlers, because Text component does not have hover
     // handlers. Instead we use mouse enter/leave handlers.
     // @ts-expect-error see comment above
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     onHoverIn,
     // @ts-expect-error see comment above
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     onHoverOut,
     onMouseEnter: handleMouseEnter = () => {},
     onMouseLeave: handleMouseLeave = () => {},

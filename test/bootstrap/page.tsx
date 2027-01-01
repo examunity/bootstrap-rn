@@ -1,5 +1,4 @@
 // Renders the cases with react-native-web in the browser.
-// eslint-disable-next-line import/order
 import { definedStyles, usedStyles } from './trackStyles';
 import React from 'react';
 import { createRoot } from 'react-dom/client';

@@ -14,6 +14,7 @@ export default function useModifier<T extends { ref?: React.Ref<unknown> }>(
     return props;
   }
 
+  // eslint-disable-next-line react-hooks/rules-of-hooks -- The modifiers are not expected to change.
   const { ref: modifierRef, ...modifierProps } = useModifierHook(props);
 
   return {

@@ -8,7 +8,7 @@ const isPreview =
 
 // Only load one of them, because both build their own theme.
 registerRootComponent(
-  /* eslint-disable global-require, @typescript-eslint/no-var-requires */
+  /* eslint-disable @typescript-eslint/no-require-imports */
   isPreview ? require('./Preview').default : require('./App').default,
   /* eslint-enable */
 );

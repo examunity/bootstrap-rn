@@ -73,7 +73,6 @@ const COLOR_PROPS = new Set([
   'textShadowColor',
 ]);
 
-/* eslint-disable no-bitwise */
 // Numbers are react native colors (0xRRGGBBAA).
 const normalizeColor = (color: unknown, opacity = 1) => {
   if (color == null) {
@@ -95,7 +94,6 @@ const normalizeColor = (color: unknown, opacity = 1) => {
 
   return `color-mix(in srgb, ${value} ${percentage}%, transparent)`;
 };
-/* eslint-enable no-bitwise */
 
 const normalizeValue = (value: unknown, prop?: string) => {
   if (prop && COLOR_PROPS.has(prop)) {

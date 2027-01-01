@@ -85,7 +85,6 @@ const getRole = (header: boolean, isHead: boolean): Role | undefined => {
 
 function TableCell(
   props: TableCellProps & {
-    // eslint-disable-next-line react/no-unused-prop-types
     header?: boolean;
   } & React.RefAttributes<ViewRef>,
 ) {

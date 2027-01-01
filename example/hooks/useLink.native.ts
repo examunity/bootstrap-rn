@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks -- We expect that "to" is always or never set. */
 import { Linking, GestureResponderEvent } from 'react-native';
 import { useNavigate } from 'react-router-native';
 import type { UseActionableProps } from 'bootstrap-rn';
